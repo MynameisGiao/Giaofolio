@@ -7,7 +7,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const base = lang === 'en' ? '' : '/vi';
 const L = (en: string, vi: string) => (lang === 'en' ? en : vi);
-const first = (s: string) => (s.match(/^.*?[.!?](\s|$)/)?.[0] ?? s).trim();
+// First sentence, without stopping at abbreviations such as "vs." or "e.g."
+const first = (s: string) => (s.replace(/^“[^”]*”\s*/, '').match(/^.*?(?<!\bvs|\be\.g|\bi\.e)[.!?](?=\s|$)/)?.[0] ?? s.replace(/^“[^”]*”\s*/, '')).trim();
 const img = async (src: ImageMetadata) => (await getImage({ src, width: 480, format: 'webp' })).src;
 
 const order = ['citadel-defense', 'shooting-game', 'goods-match', 'production-planner', 'midi-parser', 'prompt-enhancer'];
