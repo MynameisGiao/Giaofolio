@@ -24,7 +24,7 @@ const kindLabel = tr(p.category, lang);
     </div>
     <div class="head-media">
       {p.cover ? (
-        <div class="glass shot"><div class="frame"><Image src={p.cover} alt={tr(p.coverAlt, lang)} widths={[480, 720, 1080]} sizes="(max-width: 860px) 92vw, 560px" loading="eager" /></div></div>
+        <div class="glass shot"><div class:list={["frame", p.cover.height > p.cover.width && "tall"]}><Image src={p.cover} alt={tr(p.coverAlt, lang)} widths={[480, 720, 1080]} sizes="(max-width: 860px) 92vw, 560px" loading="eager" /></div></div>
       ) : (
         <div class="code glass-dark" aria-label={tr(p.coverAlt, lang)} role="img">
           <span class="k">ParseResult</span>
@@ -102,6 +102,8 @@ const kindLabel = tr(p.category, lang);
   .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .shot { border-radius: 30px; padding: 12px; transform: rotate(1.5deg); }
   .shot .frame { aspect-ratio: 16 / 10; }
+  .shot .frame.tall { aspect-ratio: auto; max-height: 640px; background: #1e1e1e; }
+  .shot .frame.tall img { object-fit: contain; max-height: 626px; }
   .code { background: #10204f; color: #dce4ff; border-radius: 28px; padding: clamp(20px, 3vw, 32px); font-family: ui-monospace, Menlo, monospace; font-size: clamp(13px, 1.5vw, 16px); line-height: 2; display: flex; flex-direction: column; white-space: pre; overflow-x: auto; box-shadow: var(--shadow-soft); }
   .code .k { color: #ffc07a; }
   .code i { color: #8fa4e8; font-style: normal; }
@@ -120,6 +122,9 @@ const kindLabel = tr(p.category, lang);
   .list-card h2 { font-size: 24px; margin-bottom: 12px; }
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
   .gallery.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+  .gallery.wide .frame { aspect-ratio: auto; }
+  .gallery.wide .frame img { height: auto; }
+  .gallery.wide figure:only-child { max-width: 720px; }
   .gallery figure { margin: 0; border-radius: 24px; padding: 10px; transform: rotate(var(--rot)); }
   .gallery .frame { aspect-ratio: 16 / 10; padding: 6px; }
   .note { margin-top: 40px; display: flex; align-items: center; gap: 14px; background: #ffebd8; border-radius: 18px; padding: 14px 18px; line-height: 1.6; }

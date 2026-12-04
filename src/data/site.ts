@@ -22,6 +22,8 @@ import ppFeatures from '../assets/tools/planner-features.jpg';
 import ppQa from '../assets/tools/planner-qa.jpg';
 import peMain from '../assets/tools/prompt-enhancer.jpg';
 import peInput from '../assets/tools/prompt-enhancer-input.jpg';
+import midiSelector from '../assets/tools/midi-track-selector.png';
+import midiBytes from '../assets/tools/midi-bytes-converter.png';
 
 export type Lang = 'en' | 'vi';
 export type T = { en: string; vi: string };
@@ -311,7 +313,8 @@ export const PROJECTS: Project[] = [
     title: 'Unity MIDI Parser',
     category: { en: 'Unity Tool', vi: 'Công cụ Unity' },
     short: { en: '.mid files → gameplay-ready note data', vi: 'File .mid → dữ liệu note cho gameplay' },
-    coverAlt: { en: 'MIDI Parser output structure', vi: 'Cấu trúc dữ liệu đầu ra của MIDI Parser' },
+    cover: midiSelector,
+    coverAlt: { en: 'MIDI Track Selector editor window: config, parsed tracks and note details', vi: 'Cửa sổ MIDI Track Selector: config, danh sách track và chi tiết note' },
     tone: 'orange',
     meta: [
       { label: UI.role, value: { en: 'Solo — internal tool', vi: 'Một mình — tool nội bộ' } },
@@ -320,30 +323,31 @@ export const PROJECTS: Project[] = [
     ],
     links: [],
     overview: {
-      en: 'A custom Unity tool that parses MIDI (.mid) files into structured, gameplay-ready data for music and rhythm games. Built to make music-based playable ads faster to produce and more accurate to the beat.',
-      vi: 'Công cụ Unity tự viết, chuyển file MIDI (.mid) thành dữ liệu có cấu trúc dùng ngay cho game nhạc và nhịp điệu. Làm ra để sản xuất playable theo nhạc nhanh hơn và khớp nhịp chính xác hơn.',
+      en: 'A Unity package that reads MIDI (.mid) files and turns them into structured, gameplay-ready data for music and rhythm games — note pitch, timing, duration and velocity per track, plus tempo changes. Built to make music-based playable ads faster to produce and more accurate to the beat.',
+      vi: 'Package Unity đọc file MIDI (.mid) và chuyển thành dữ liệu có cấu trúc dùng ngay cho game nhạc và nhịp điệu — cao độ, thời điểm, độ dài và velocity của từng note theo track, cùng các thay đổi tempo. Làm ra để sản xuất playable theo nhạc nhanh hơn và khớp nhịp chính xác hơn.',
     },
     steps: [
-      { title: { en: 'Load', vi: 'Mở' }, text: { en: 'Open a .mid file in the Editor window', vi: 'Mở file .mid trong cửa sổ Editor' } },
-      { title: { en: 'Preview', vi: 'Xem trước' }, text: { en: 'Check tracks and note data', vi: 'Kiểm tra track và dữ liệu note' } },
-      { title: { en: 'Parse', vi: 'Phân tích' }, text: { en: 'Split gameplay notes from marker tracks', vi: 'Tách note gameplay khỏi track marker' } },
-      { title: { en: 'Export', vi: 'Xuất' }, text: { en: '.json for tuning, .bytes for runtime', vi: '.json để tinh chỉnh, .bytes cho runtime' } },
+      { title: { en: 'Configure', vi: 'Cấu hình' }, text: { en: 'Pick tracks by exact name or regex in a ScriptableObject', vi: 'Chọn track theo tên chính xác hoặc regex trong một ScriptableObject' } },
+      { title: { en: 'Load & parse', vi: 'Mở & phân tích' }, text: { en: 'Tools → MIDI Track Selector, browse a .mid file', vi: 'Tools → MIDI Track Selector, chọn file .mid' } },
+      { title: { en: 'Inspect', vi: 'Kiểm tra' }, text: { en: 'Toggle tracks, read every note per track', vi: 'Bật/tắt track, xem từng note theo track' } },
+      { title: { en: 'Export', vi: 'Xuất' }, text: { en: 'Copy / save JSON, or convert to .bytes for runtime', vi: 'Copy / lưu JSON, hoặc chuyển sang .bytes cho runtime' } },
     ],
     lists: [
       { title: UI.features, items: [
-        { en: 'Parsing powered by DryWetMIDI', vi: 'Phân tích bằng DryWetMIDI' },
-        { en: 'Gameplay notes and relation markers in separate tracks', vi: 'Note gameplay và marker nằm ở track riêng' },
-        { en: 'Works in Editor tools and at runtime', vi: 'Dùng được trong Editor và lúc runtime' },
-        { en: 'Loads from local files, StreamingAssets, a URL or a TextAsset', vi: 'Đọc từ file local, StreamingAssets, URL hoặc TextAsset' },
+        { en: 'Parsing powered by DryWetMIDI, with real-time seconds from the tempo map', vi: 'Phân tích bằng DryWetMIDI, quy đổi ra giây theo tempo map' },
+        { en: 'Track filter by exact names and regex patterns (MidiParserConfig)', vi: 'Lọc track theo tên chính xác và regex (MidiParserConfig)' },
+        { en: 'Per note: pitch (e.g. C4), note number, start / end / duration, velocity, channel, track', vi: 'Mỗi note: cao độ (vd. C4), note number, bắt đầu / kết thúc / độ dài, velocity, channel, track' },
+        { en: 'Tempo changes (BPM + time) and ticks per quarter note', vi: 'Các lần đổi tempo (BPM + thời điểm) và ticks per quarter note' },
       ] },
-      { title: { en: 'Impact', vi: 'Hiệu quả' }, items: [
-        { en: 'Faster music-based playables', vi: 'Làm playable theo nhạc nhanh hơn' },
-        { en: 'Less manual timing setup', vi: 'Giảm công căn timing thủ công' },
-        { en: 'More accurate, consistent rhythm', vi: 'Nhịp chính xác và đồng đều hơn' },
-        { en: 'Reusable across projects', vi: 'Tái sử dụng cho nhiều dự án' },
+      { title: { en: 'Runtime', vi: 'Runtime' }, items: [
+        { en: 'Load from StreamingAssets (Android-safe via UnityWebRequest)', vi: 'Đọc từ StreamingAssets (an toàn trên Android qua UnityWebRequest)' },
+        { en: 'Download and parse from a URL', vi: 'Tải và phân tích từ URL' },
+        { en: 'Parse a TextAsset or raw bytes', vi: 'Phân tích từ TextAsset hoặc byte thô' },
+        { en: 'Sample scene with test scripts for each source', vi: 'Scene mẫu có script test cho từng nguồn' },
       ] },
     ],
-    gallery: [],
+    gallery: [{ img: midiBytes, alt: { en: 'MIDI to Bytes converter window', vi: 'Cửa sổ chuyển MIDI sang Bytes' } }],
+    note: { en: 'Editor windows recreated from the tool’s EditorWindow code — sample song and track names are illustrative.', vi: 'Giao diện Editor được dựng lại từ code EditorWindow của tool — tên bài hát và track chỉ là ví dụ.' },
   },
   {
     slug: 'prompt-enhancer',

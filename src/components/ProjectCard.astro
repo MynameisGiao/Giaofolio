@@ -8,7 +8,7 @@ const [kind, genre] = tr(p.category, lang).split(' · ');
 <a href={href} class:list={['card glass pcard', `tone-${p.tone}`]} style={`--rot:${rot}deg`} data-tilt data-react>
   <div class="media">
     {p.cover ? (
-      <div class="frame"><Image src={p.cover} alt={tr(p.coverAlt, lang)} widths={[360, 560, 720]} sizes="(max-width: 700px) 90vw, 360px" /></div>
+      <div class="frame"><Image src={p.cover} alt={tr(p.coverAlt, lang)} style={p.cover.height > p.cover.width ? "object-position: top" : undefined} widths={[360, 560, 720]} sizes="(max-width: 700px) 90vw, 360px" /></div>
     ) : (
       <div class="code" aria-hidden="true"><span>ParseResult</span><span>├─ gameplayNotes</span><span>├─ relationMarkers</span><span>└─ music · tempo · ticks</span></div>
     )}
