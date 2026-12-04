@@ -37,7 +37,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
       <div class="frame"><Image src={gmCover} alt="Goods Match: Sort n Ship" widths={[260, 400]} sizes="(max-width: 700px) 45vw, 250px" loading="eager" /></div>
       <strong>Goods Match</strong>
     </a>
-    <Bip pose="wave" reactive class="hero-bip" label="Bip, the Giaofolio robot mascot" />
+    <Bip pose="wave" reactive class="hero-bip" label={lang === 'en' ? 'Bip, the Giaofolio robot mascot' : 'Bíp, linh vật robot của Giaofolio'} />
     <span class="bubble glass" aria-hidden="true">{tr(UI.pickCard, lang)}</span>
     <svg class="star twinkle" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#FF9A3C" /></svg>
   </div>

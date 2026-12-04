@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Planner — From Creative Brief to QA-ready Iteration</title>
+<meta name="description" content="An AI-powered production workspace for playable ads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d0f; --s1:#121316; --s2:#17181c; --s3:#1e1f24; --s4:#26272d;
+  --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.11);
+  --text:#ededf0; --text-2:#a9aab2; --text-3:#76777f; --text-4:#4f5058;
+  --ai-1:#a593ff; --ai-2:#62d4f0; --ai:#b4a7ff; --ai-bg:rgba(165,147,255,.08); --ai-line:rgba(165,147,255,.35);
+  --grad:linear-gradient(90deg,var(--ai-1),var(--ai-2));
+  --green:#5cc492; --amber:#e6b052; --red:#ee6c63;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.006em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ai-line);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.nowrap{white-space:nowrap}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spark{display:inline-block;width:12px;height:12px;flex:none;background:var(--grad);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.logo{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg,#a593ff,#62d4f0,#a593ff);position:relative;flex:none}
+.logo:after{content:"";position:absolute;inset:6px;border-radius:3px;background:var(--bg)}
+.logo:before{content:"";position:absolute;left:10px;top:10px;width:6px;height:6px;border-radius:2px;background:var(--text);z-index:1}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,13,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .2s var(--ease)}
+.nav.scrolled{box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:8px}
+.links a{padding:6px 10px;border-radius:7px;color:var(--text-3);font-size:14px;transition:color .15s var(--ease),background .15s var(--ease);white-space:nowrap}
+.links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav .sp{flex:1}
+.lang{display:inline-flex;padding:3px;border-radius:9px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.lang button{border:0;background:none;padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--text-3);cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:10px;font-size:14.5px;font-weight:500;white-space:nowrap;transition:transform .14s var(--ease),background .15s var(--ease),box-shadow .15s var(--ease);border:0;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--text);color:var(--bg)}
+.btn.primary:hover{background:#fff;box-shadow:0 6px 24px rgba(165,147,255,.18)}
+.btn.ghost{background:none;color:var(--text-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.ghost:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.btn.sm{height:34px;padding:0 14px;font-size:13.5px;border-radius:9px}
+.btn svg{width:15px;height:15px;transition:transform .15s var(--ease)}
+.btn:hover svg{transform:translateX(2px)}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;overflow:hidden}
+.hero:before{content:"";position:absolute;left:50%;top:-260px;width:1100px;height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(165,147,255,.16),rgba(98,212,240,.06) 55%,transparent 75%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--ai-bg);box-shadow:inset 0 0 0 1px var(--ai-line);color:var(--ai);font-size:13px;font-weight:500}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.045em;margin:22px 0 0;max-width:900px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--text-2);max-width:640px;margin-top:24px}
+.hero .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hero .note{margin-top:18px;color:var(--text-3);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
+.hero .note span{display:inline-flex;align-items:center;gap:7px}
+.hero .note i{width:5px;height:5px;border-radius:50%;background:var(--green)}
+
+/* hero illustration (CSS/SVG — a schematic, not a screenshot) */
+.flow{position:relative;margin-top:72px;display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:18px;align-items:stretch}
+.panel{position:relative;border-radius:16px;background:linear-gradient(180deg,var(--s2),var(--s1));box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.6);padding:20px 20px 22px;min-width:0}
+.panel .ph{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-3);margin-bottom:16px;font-weight:500}
+.panel .ph b{color:var(--text-2);font-weight:500}
+.panel.ai:before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--grad);opacity:.6}
+.doc .ln{height:7px;border-radius:4px;background:var(--s4);margin:10px 0}
+.doc .ln.h{height:9px;width:55%;background:#34353c;margin-bottom:14px}
+.doc .ln.hl{background:linear-gradient(90deg,rgba(165,147,255,.45),rgba(98,212,240,.25))}
+.flow .arrow{position:absolute;top:50%;width:18px;height:2px;background:var(--line-2)}
+.mini-graph{width:100%;height:auto;display:block}
+.mini-graph rect{fill:var(--s4)}
+.mini-graph text{fill:var(--text-2);font:500 10.5px var(--sans)}
+.mini-graph .e{fill:none;stroke:#55565e;stroke-width:1.4}
+.mini-graph .e.s{stroke:var(--ai);stroke-dasharray:4 4}
+.mini-graph .hot rect{fill:rgba(238,108,99,.14);stroke:rgba(238,108,99,.6)}
+.mini-graph .hot text{fill:var(--text)}
+.issue{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:12.5px;color:var(--text-2)}
+.issue + .issue{margin-top:4px}
+.issue.on{background:var(--s3);color:var(--text)}
+.issue .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sev{display:inline-flex;gap:2px;align-items:flex-end;height:11px;flex:none}
+.sev i{width:3px;border-radius:1px;background:var(--text-4)}
+.sev i:nth-child(1){height:4px}.sev i:nth-child(2){height:7px}.sev i:nth-child(3){height:10px}
+.sev.m i:nth-child(-n+2){background:var(--amber)} .sev.h i{background:var(--red)} .sev.l i:nth-child(1){background:var(--text-2)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;white-space:nowrap}
+.st:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.g{color:var(--green)} .st.a{color:var(--amber)} .st.r{color:var(--red)}
+.lnk{font-size:11px;color:var(--red);font-family:var(--mono);flex:none}
+.review{display:flex;align-items:center;gap:6px;margin-top:14px;padding:10px;border-radius:10px;background:var(--bg);flex-wrap:wrap}
+.pill{height:26px;padding:0 10px;border-radius:7px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.pill.ok{color:var(--green);background:rgba(92,196,146,.1)} .pill.no{color:var(--red)} .pill.ed{color:var(--text-2)}
+.caption{margin-top:14px;text-align:center;color:var(--text-4);font-size:12.5px}
+
+/* sections */
+section.s{padding:128px 0 0}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ai);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:18px;height:1.5px;background:var(--grad)}
+.s h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.035em;max-width:800px}
+.s .intro{font-size:18px;color:var(--text-2);max-width:660px;margin-top:20px;line-height:1.65}
+
+/* challenge */
+.scatter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:64px}
+.frag .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);color:var(--text-2);margin-bottom:18px}
+.frag .ic svg{width:18px;height:18px}
+.frag h3{font-size:17px;letter-spacing:-.015em}
+.frag p{color:var(--text-3);font-size:15px;margin-top:8px;line-height:1.6}
+.cost{margin-top:56px;padding:30px 34px;border-radius:18px;background:linear-gradient(120deg,rgba(238,108,99,.08),rgba(230,176,82,.04) 60%,transparent);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.cost .chain{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--text-2);flex-wrap:wrap}
+.cost .chain b{padding:6px 10px;border-radius:8px;background:var(--s2);font-weight:500;white-space:nowrap}
+.cost .chain b.bad{color:var(--red);background:rgba(238,108,99,.1)}
+.cost .chain i{color:var(--text-4);font-style:normal}
+.cost p{color:var(--text-2);font-size:16px}
+
+/* workflow */
+.track{position:relative;margin-top:72px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.track:before{content:"";position:absolute;left:4%;right:4%;top:21px;height:2px;background:linear-gradient(90deg,var(--line-2),var(--ai-line),var(--line-2),var(--ai-line),var(--line-2))}
+.step{position:relative;text-align:left}
+.step .dot{position:relative;z-index:1;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line-2),0 0 0 6px var(--bg);font-family:var(--mono);font-size:13px;color:var(--text-2);transition:transform .2s var(--ease-out),background .2s var(--ease)}
+.step.ai .dot{background:linear-gradient(180deg,rgba(165,147,255,.18),rgba(98,212,240,.08)),var(--s2);box-shadow:inset 0 0 0 1px var(--ai-line),0 0 0 6px var(--bg);color:var(--ai)}
+.step:hover .dot{transform:translateY(-3px)}
+.step h3{font-size:15px;margin-top:20px;letter-spacing:-.01em;line-height:1.3}
+.step p{color:var(--text-3);font-size:13.5px;margin-top:6px;line-height:1.5}
+.step .who{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-4)}
+.step.ai .who{color:var(--ai)}
+.loop{margin-top:40px;display:flex;align-items:center;gap:12px;color:var(--text-3);font-size:14.5px}
+.loop svg{width:18px;height:18px;color:var(--ai);flex:none}
+
+/* capabilities */
+.groups{margin-top:72px;display:flex;flex-direction:column;gap:96px}
+.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.group.flip .gtext{order:2}
+.gtext .gk{font-family:var(--mono);font-size:12.5px;color:var(--text-4);margin-bottom:10px}
+.gtext h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.15}
+.feat-list{margin-top:28px;display:flex;flex-direction:column;gap:22px}
+.feat{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.feat .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--ai-bg);color:var(--ai)}
+.feat .ic svg{width:15px;height:15px}
+.feat b{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.feat p{color:var(--text-3);font-size:15px;margin-top:3px;line-height:1.6}
+.visual{position:relative;border-radius:20px;padding:28px;background:radial-gradient(120% 90% at 100% 0%,rgba(165,147,255,.09),transparent 60%),linear-gradient(180deg,var(--s2),var(--s1));box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.vlabel{font-size:12px;color:var(--text-3);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--text-3)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:18px;height:0;border-top:1.5px solid #6a6b73}
+.legend i.s{border-top:1.5px dashed var(--ai)}
+.legend b{width:10px;height:10px;border-radius:3px;background:rgba(238,108,99,.25);box-shadow:inset 0 0 0 1px rgba(238,108,99,.6)}
+.imp{display:flex;flex-direction:column;gap:10px}
+.imp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;font-size:14px;color:var(--text-2)}
+.imp-row .dots{display:flex;gap:4px}
+.imp-row .dots i{width:10px;height:10px;border-radius:3px}
+.cert{display:flex;flex-direction:column;gap:10px;margin-top:22px;padding-top:20px;box-shadow:0 -1px 0 var(--line)}
+.ce{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text-2)}
+.ce .k{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;margin-top:1px}
+.ce .k.c{color:var(--green);background:rgba(92,196,146,.12)} .ce .k.s{color:var(--amber);background:rgba(230,176,82,.12)} .ce .k.g{color:var(--ai);background:var(--ai-bg)} .ce .k.u{color:var(--text-3);background:var(--s3)}
+.strip{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px}
+.rn{height:32px;padding:0 14px;border-radius:16px;background:var(--s3);display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.rn.on{background:var(--text);color:var(--bg)}
+.rn i{width:6px;height:6px;border-radius:50%}
+.rl{width:36px;height:2px;background:var(--line-2)}
+.rl.red{background:var(--red)}
+.lineage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:22px}
+.lin{padding:14px;border-radius:12px;background:var(--bg);font-size:13px;color:var(--text-2);min-width:0}
+.lin .k{font-family:var(--mono);font-size:11px;color:var(--text-4)}
+.lin b{display:block;color:var(--text);font-weight:500;margin-top:3px}
+.edge{font-size:11.5px;font-weight:600;color:var(--red);display:flex;flex-direction:column;align-items:center;gap:6px}
+.edge:after{content:"";width:56px;height:2px;background:var(--red);border-radius:1px}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:64px;border-radius:20px;overflow:hidden;background:var(--line)}
+.role{background:var(--bg);padding:30px 26px 34px;transition:background .2s var(--ease)}
+.role:hover{background:var(--s1)}
+.role .tag{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-4)}
+.role h3{font-size:19px;margin-top:12px;letter-spacing:-.02em}
+.role ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.role li{position:relative;padding-left:18px;color:var(--text-2);font-size:14.5px;line-height:1.55}
+.role li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--grad)}
+.connect{margin-top:40px;color:var(--text-3);font-size:15.5px;max-width:760px}
+
+/* human in the loop */
+.hitl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;margin-top:64px}
+.principles{display:flex;flex-direction:column;gap:26px}
+.pr{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.pr .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:13px;color:var(--text-2)}
+.pr b{font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+.pr p{color:var(--text-3);font-size:15px;margin-top:4px;line-height:1.6}
+.decide .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:14px;color:var(--text-2)}
+.decide .row + .row{margin-top:6px}
+.decide .row .t{flex:1;min-width:0}
+.decide .row.p{background:var(--s3);color:var(--text)}
+.applybar{margin-top:18px;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 16px;border-radius:12px;background:var(--bg);flex-wrap:wrap}
+.applybar .tr{flex:1;min-width:140px}
+.applybar .tr small{color:var(--text-3);font-size:12.5px}
+.applybar .tr div{height:4px;border-radius:2px;background:var(--s4);margin-top:6px;overflow:hidden}
+.applybar .tr div i{display:block;height:100%;width:75%;background:var(--green)}
+.facts{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.fact b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.fact p{color:var(--text-3);font-size:14px;margin-top:6px;line-height:1.55}
+.fact .ic{color:var(--green);margin-bottom:12px}
+.fact .ic svg{width:18px;height:18px}
+
+/* closing */
+.closing{padding:160px 0 120px;text-align:center;position:relative;overflow:hidden}
+.closing:before{content:"";position:absolute;left:50%;bottom:-320px;width:1000px;height:620px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(165,147,255,.14),rgba(98,212,240,.05) 55%,transparent 75%);pointer-events:none}
+.closing h2{font-size:clamp(34px,5vw,60px);line-height:1.06;letter-spacing:-.04em;max-width:860px;margin:0 auto}
+.closing p{color:var(--text-2);font-size:18px;max-width:600px;margin:22px auto 0}
+.closing .cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+footer{padding:28px 0 40px;box-shadow:0 -1px 0 var(--line);color:var(--text-4);font-size:13px}
+footer .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+footer .sp{flex:1}
+
+/* svg icon */
+svg.i{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--d,0) * 70ms)}
+.rv.in{opacity:1;transform:none}
+[data-i18n]{transition:opacity .18s var(--ease)}
+body.switching [data-i18n]{opacity:0}
+
+/* responsive */
+@media (max-width:1020px){
+  .links{display:none}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow .panel:first-child{display:none}
+  .track{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:44px}
+  .track:before{display:none}
+  .scatter,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .group,.hitl{grid-template-columns:minmax(0,1fr);gap:36px}
+  .group.flip .gtext{order:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav .wrap{gap:12px}
+  .nav .btn.sm{display:none}
+  .hero{padding-top:56px}
+  .flow{grid-template-columns:1fr;margin-top:48px}
+  .flow .panel:nth-child(2){display:none}
+  section.s{padding-top:92px}
+  .scatter,.facts,.roles{grid-template-columns:minmax(0,1fr)}
+  .track{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px;column-gap:18px}
+  .cost{grid-template-columns:minmax(0,1fr);padding:24px}
+  .visual{padding:20px}
+  .lineage{grid-template-columns:minmax(0,1fr)}
+  .edge{flex-direction:row}
+  .closing{padding:110px 0 90px}
+}
+.shots{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.shot{margin:0;min-width:0}
+.shot.big{grid-column:1 / -1}
+.shot .frame{border-radius:14px;overflow:hidden;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line-2),0 30px 60px -30px rgba(0,0,0,.7)}
+.shot .bar{display:flex;gap:6px;padding:10px 12px;background:var(--s2);border-bottom:1px solid var(--line)}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--s4)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:14px;color:var(--text-2);font-size:15px;line-height:1.55}
+.shot figcaption b{color:var(--text);font-weight:600}
+@media (max-width:640px){ .shots{grid-template-columns:minmax(0,1fr)} }
+/* impact + limits */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:56px;border-radius:20px;overflow:hidden;background:var(--line)}
+.metric{background:var(--bg);padding:28px 24px 30px}
+.metric .num{font-size:clamp(34px,4vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric b{display:block;margin-top:14px;font-size:15.5px;letter-spacing:-.01em}
+.metric .ba{margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--text-3)}
+.metric .ba s{color:var(--text-4)}
+.metric p{margin-top:10px;color:var(--text-3);font-size:14px;line-height:1.55}
+.est{margin-top:22px;color:var(--text-4);font-size:13.5px;max-width:820px;line-height:1.6}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px}
+.rcard{border-radius:16px;padding:24px 22px;background:linear-gradient(180deg,var(--s2),var(--s1));box-shadow:inset 0 0 0 1px var(--line)}
+.rcard .tag{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ai)}
+.rcard h3{font-size:17px;margin-top:10px;letter-spacing:-.02em}
+.rcard p{margin-top:8px;color:var(--text-3);font-size:14px;line-height:1.55}
+.lims{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;list-style:none;padding:0}
+.lims li{position:relative;padding-left:20px;color:var(--text-2);font-size:15px;line-height:1.55}
+.lims li:before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--amber,#e6b052)}
+@media (max-width:1020px){ .metrics,.res{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .metrics,.res,.lims{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important;transition-delay:0ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px;text-align:center;color:#a9aab2">This page needs JavaScript to display its content. / Trang này cần bật JavaScript để hiển thị nội dung.</p></noscript>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Production Planner</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#challenge" data-i18n="nav.challenge"></a>
+      <a href="#workflow" data-i18n="nav.workflow"></a>
+      <a href="#capabilities" data-i18n="nav.capabilities"></a>
+      <a href="#human" data-i18n="nav.human"></a>
+      <a href="#impact" data-i18n="nav.impact"></a>
+    </nav>
+    <span class="sp"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+    </div>
+    <a class="btn primary sm" href="/projects/production-planner/" target="_top" data-back data-i18n="nav.open"></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="rv"><span class="eyebrow"><span class="spark"></span><span data-i18n="hero.eyebrow"></span></span></div>
+      <h1 class="rv" style="--d:1" data-i18n="hero.title"></h1>
+      <p class="lead rv" style="--d:2" data-i18n="hero.lead"></p>
+      <div class="cta rv" style="--d:3">
+        <a class="btn primary" href="#workflow"><span data-i18n="hero.cta2"></span><svg class="i" viewBox="0 0 16 16"><path d="M3.5 8h9M9 4.5 12.5 8 9 11.5"/></svg></a>
+      </div>
+      <div class="note rv" style="--d:4"><span><i></i><span data-i18n="hero.n1"></span></span><span><i></i><span data-i18n="hero.n2"></span></span><span><i></i><span data-i18n="hero.n3"></span></span></div>
+
+      <div class="flow rv" style="--d:3" aria-hidden="true">
+        <div class="panel doc">
+          <div class="ph"><b data-i18n="ill.brief"></b></div>
+          <div class="ln h"></div><div class="ln"></div><div class="ln hl" style="width:82%"></div><div class="ln" style="width:90%"></div><div class="ln hl" style="width:64%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:58%"></div>
+        </div>
+        <div class="panel ai">
+          <div class="ph"><span class="spark"></span><b data-i18n="ill.features"></b></div>
+          <svg class="mini-graph" viewBox="0 0 300 168">
+            <path class="e" d="M110,30 C135,30 135,62 160,62"/><path class="e" d="M110,92 C135,92 135,62 160,62"/>
+            <path class="e s" d="M110,92 C135,92 135,128 160,128"/><path class="e" d="M110,150 C135,150 135,128 160,128"/>
+            <g transform="translate(6,14)"><rect width="104" height="32" rx="7"/><text x="10" y="20" data-i18n="ill.n1"></text></g>
+            <g transform="translate(6,76)"><rect width="104" height="32" rx="7"/><text x="10" y="20" data-i18n="ill.n2"></text></g>
+            <g transform="translate(6,134)"><rect width="104" height="32" rx="7"/><text x="10" y="20" data-i18n="ill.n3"></text></g>
+            <g class="hot" transform="translate(160,46)"><rect width="128" height="32" rx="7"/><text x="10" y="20" data-i18n="ill.n4"></text></g>
+            <g transform="translate(160,112)"><rect width="128" height="32" rx="7"/><text x="10" y="20" data-i18n="ill.n5"></text></g>
+          </svg>
+        </div>
+        <div class="panel ai">
+          <div class="ph"><span class="spark"></span><b data-i18n="ill.qa"></b></div>
+          <div class="issue on"><span class="sev h"><i></i><i></i><i></i></span><span class="t" data-i18n="ill.i1"></span><span class="lnk">↩ R1</span></div>
+          <div class="issue"><span class="sev m"><i></i><i></i><i></i></span><span class="t" data-i18n="ill.i2"></span><span class="st a" data-i18n="st.pending"></span></div>
+          <div class="issue"><span class="sev l"><i></i><i></i><i></i></span><span class="t" data-i18n="ill.i3"></span><span class="st g" data-i18n="st.accepted"></span></div>
+          <div class="review"><span class="pill ok">✓ <span data-i18n="act.accept"></span></span><span class="pill ed" data-i18n="act.edit"></span><span class="pill no" data-i18n="act.reject"></span></div>
+        </div>
+      </div>
+      <p class="caption rv" data-i18n="ill.caption"></p>
+    </div>
+  </section>
+
+  <!-- PRODUCT SCREENSHOTS -->
+  <section class="s" id="product">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="pd.kicker"></div>
+      <h2 class="rv" data-i18n="pd.title"></h2>
+      <p class="intro rv" data-i18n="pd.intro"></p>
+      <div class="shots">
+        <figure class="shot big rv"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="shot-1.jpg" alt="QA round 2 with a possible regression flagged" loading="lazy" width="2000" height="1250"></div><figcaption data-i18n="pd.c1"></figcaption></figure>
+        <figure class="shot rv"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="shot-2.jpg" alt="Feature detail with its dependencies and QA issues" loading="lazy" width="2000" height="1250"></div><figcaption data-i18n="pd.c2"></figcaption></figure>
+        <figure class="shot rv"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="shot-3.jpg" alt="Fix Brief with confirmed facts, suspected causes and the Fix tab" loading="lazy" width="2000" height="1250"></div><figcaption data-i18n="pd.c3"></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="s" id="challenge">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="ch.kicker"></div>
+      <h2 class="rv" data-i18n="ch.title"></h2>
+      <p class="intro rv" data-i18n="ch.intro"></p>
+      <div class="scatter">
+        <div class="frag rv" style="--d:0"><div class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12M6 8.2h4M6 10.7h3"/></svg></div><h3 data-i18n="ch.f1t"></h3><p data-i18n="ch.f1p"></p></div>
+        <div class="frag rv" style="--d:1"><div class="ic"><svg class="i" viewBox="0 0 16 16"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="8" cy="12" r="1.8"/><path d="M5.6 4h4.8M5 5.5l2.2 4.8"/></svg></div><h3 data-i18n="ch.f2t"></h3><p data-i18n="ch.f2p"></p></div>
+        <div class="frag rv" style="--d:2"><div class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h10M3 11.5h6"/></svg></div><h3 data-i18n="ch.f3t"></h3><p data-i18n="ch.f3p"></p></div>
+        <div class="frag rv" style="--d:3"><div class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M3 12.5V4a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 13 4v5a1.5 1.5 0 0 1-1.5 1.5H6z"/></svg></div><h3 data-i18n="ch.f4t"></h3><p data-i18n="ch.f4p"></p></div>
+      </div>
+      <div class="cost rv">
+        <div class="chain" aria-hidden="true"><b>R1 · <span data-i18n="ch.c1"></span></b><i>→</i><b><span data-i18n="ch.c2"></span></b><i>→</i><b class="bad">R2 · <span data-i18n="ch.c3"></span></b></div>
+        <p data-i18n="ch.cost"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="s" id="workflow">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="wf.kicker"></div>
+      <h2 class="rv" data-i18n="wf.title"></h2>
+      <p class="intro rv" data-i18n="wf.intro"></p>
+      <div class="track">
+        <div class="step rv" style="--d:0"><div class="dot">01</div><h3 data-i18n="wf.s1t"></h3><p data-i18n="wf.s1p"></p><div class="who" data-i18n="who.you"></div></div>
+        <div class="step ai rv" style="--d:1"><div class="dot">02</div><h3 data-i18n="wf.s2t"></h3><p data-i18n="wf.s2p"></p><div class="who"><span class="spark"></span><span data-i18n="who.ai"></span></div></div>
+        <div class="step rv" style="--d:2"><div class="dot">03</div><h3 data-i18n="wf.s3t"></h3><p data-i18n="wf.s3p"></p><div class="who" data-i18n="who.you"></div></div>
+        <div class="step rv" style="--d:3"><div class="dot">04</div><h3 data-i18n="wf.s4t"></h3><p data-i18n="wf.s4p"></p><div class="who" data-i18n="who.tools"></div></div>
+        <div class="step rv" style="--d:4"><div class="dot">05</div><h3 data-i18n="wf.s5t"></h3><p data-i18n="wf.s5p"></p><div class="who" data-i18n="who.qa"></div></div>
+        <div class="step ai rv" style="--d:5"><div class="dot">06</div><h3 data-i18n="wf.s6t"></h3><p data-i18n="wf.s6p"></p><div class="who"><span class="spark"></span><span data-i18n="who.ai"></span></div></div>
+        <div class="step rv" style="--d:6"><div class="dot">07</div><h3 data-i18n="wf.s7t"></h3><p data-i18n="wf.s7p"></p><div class="who" data-i18n="who.you"></div></div>
+        <div class="step rv" style="--d:7"><div class="dot">08</div><h3 data-i18n="wf.s8t"></h3><p data-i18n="wf.s8p"></p><div class="who" data-i18n="who.loop"></div></div>
+      </div>
+      <div class="loop rv"><svg class="i" viewBox="0 0 16 16"><path d="M12.6 6.6A4.7 4.7 0 0 0 4 5.1M3.4 9.4A4.7 4.7 0 0 0 12 10.9"/><path d="M3.8 2.6v2.7h2.7M12.2 13.4v-2.7H9.5"/></svg><span data-i18n="wf.loop"></span></div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="s" id="capabilities">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="cap.kicker"></div>
+      <h2 class="rv" data-i18n="cap.title"></h2>
+      <div class="groups">
+        <!-- Understand -->
+        <div class="group">
+          <div class="gtext rv">
+            <div class="gk">01</div><h3 data-i18n="cap.g1"></h3>
+            <div class="feat-list">
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M6 8.2h4M6 10.7h3"/></svg></span><div><b data-i18n="cap.f1t"></b><p data-i18n="cap.f1p"></p></div></div>
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1.2"/><rect x="9" y="9" width="4.5" height="4.5" rx="1.2"/></svg></span><div><b data-i18n="cap.f2t"></b><p data-i18n="cap.f2p"></p></div></div>
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="8" cy="12" r="1.8"/><path d="M5.6 4h4.8M5 5.5l2.2 4.8M11 5.5l-2.2 4.8"/></svg></span><div><b data-i18n="cap.f3t"></b><p data-i18n="cap.f3p"></p></div></div>
+            </div>
+          </div>
+          <div class="visual rv" style="--d:1" aria-hidden="true">
+            <div class="vlabel" data-i18n="cap.v1"></div>
+            <svg class="mini-graph" viewBox="0 0 420 200">
+              <path class="e" d="M128,36 C156,36 156,72 184,72"/><path class="e" d="M128,108 C156,108 156,72 184,72"/>
+              <path class="e" d="M310,72 C330,72 330,108 350,108"/><path class="e s" d="M128,108 C156,108 156,152 184,152"/>
+              <path class="e" d="M128,176 C156,176 156,152 184,152"/>
+              <g transform="translate(8,18)"><rect width="120" height="36" rx="8"/><text x="12" y="22" data-i18n="ill.n1"></text></g>
+              <g transform="translate(8,90)"><rect width="120" height="36" rx="8"/><text x="12" y="22" data-i18n="ill.n2"></text></g>
+              <g transform="translate(8,158)"><rect width="120" height="36" rx="8"/><text x="12" y="22" data-i18n="ill.n3"></text></g>
+              <g transform="translate(184,54)"><rect width="126" height="36" rx="8"/><text x="12" y="22" data-i18n="ill.n4"></text></g>
+              <g transform="translate(184,134)"><rect width="126" height="36" rx="8"/><text x="12" y="22" data-i18n="ill.n5"></text></g>
+              <g transform="translate(350,90)"><rect width="64" height="36" rx="8"/><text x="12" y="22" data-i18n="ill.n6"></text></g>
+            </svg>
+            <div class="legend"><span><i></i><span data-i18n="lg.confirmed"></span></span><span><i class="s"></i><span data-i18n="lg.suggested"></span></span></div>
+          </div>
+        </div>
+        <!-- Analyze -->
+        <div class="group flip">
+          <div class="gtext rv">
+            <div class="gk">02</div><h3 data-i18n="cap.g2"></h3>
+            <div class="feat-list">
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M5.7 8.2l1.6 1.6 3-3.3"/></svg></span><div><b data-i18n="cap.f4t"></b><p data-i18n="cap.f4p"></p></div></div>
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><circle cx="8" cy="8" r="5.6"/></svg></span><div><b data-i18n="cap.f5t"></b><p data-i18n="cap.f5p"></p></div></div>
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M10.5 3 13 5.5 6 12.5H3.5V10z"/></svg></span><div><b data-i18n="cap.f6t"></b><p data-i18n="cap.f6p"></p></div></div>
+            </div>
+          </div>
+          <div class="visual rv" style="--d:1" aria-hidden="true">
+            <div class="vlabel" data-i18n="cap.v2"></div>
+            <div class="imp">
+              <div class="imp-row"><span data-i18n="ill.n4"></span><span class="dots"><i style="background:var(--red)"></i><i style="background:var(--amber)"></i><i style="box-shadow:inset 0 0 0 1.2px #55565e"></i></span></div>
+              <div class="imp-row"><span data-i18n="ill.n5"></span><span class="dots"><i style="background:var(--amber)"></i></span></div>
+              <div class="imp-row"><span data-i18n="ill.n2"></span><span class="dots"><i style="box-shadow:inset 0 0 0 1.2px #55565e"></i><i style="box-shadow:inset 0 0 0 1.2px #55565e"></i></span></div>
+            </div>
+            <div class="cert">
+              <div class="ce"><span class="k c">✓</span><span data-i18n="cap.c1"></span></div>
+              <div class="ce"><span class="k s">?</span><span data-i18n="cap.c2"></span></div>
+              <div class="ce"><span class="k g">→</span><span data-i18n="cap.c3"></span></div>
+              <div class="ce"><span class="k u">…</span><span data-i18n="cap.c4"></span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Decide & remember -->
+        <div class="group">
+          <div class="gtext rv">
+            <div class="gk">03</div><h3 data-i18n="cap.g3"></h3>
+            <div class="feat-list">
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><div><b data-i18n="cap.f7t"></b><p data-i18n="cap.f7p"></p></div></div>
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M8 5v3.1l2 1.3"/></svg></span><div><b data-i18n="cap.f8t"></b><p data-i18n="cap.f8p"></p></div></div>
+              <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M8 2.5 13.5 5.5 8 8.5 2.5 5.5z"/><path d="M2.5 8.2 8 11.2l5.5-3M2.5 10.8 8 13.8l5.5-3"/></svg></span><div><b data-i18n="cap.f9t"></b><p data-i18n="cap.f9p"></p></div></div>
+            </div>
+          </div>
+          <div class="visual rv" style="--d:1" aria-hidden="true">
+            <div class="vlabel" data-i18n="cap.v3"></div>
+            <div class="strip"><span class="rn"><i style="background:var(--green)"></i>R1</span><span class="rl red"></span><span class="rn on"><i style="background:var(--amber)"></i>R2</span><span class="rl"></span><span class="rn">R3</span></div>
+            <div class="lineage">
+              <div class="lin"><div class="k">QA-003 · R1</div><b data-i18n="cap.l1"></b><span data-i18n="cap.l1f"></span></div>
+              <div class="edge" data-i18n="cap.lreg"></div>
+              <div class="lin"><div class="k">QA-006 · R2</div><b data-i18n="cap.l2"></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGNED FOR PLAYABLE PRODUCTION -->
+  <section class="s" id="teams">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="tm.kicker"></div>
+      <h2 class="rv" data-i18n="tm.title"></h2>
+      <p class="intro rv" data-i18n="tm.intro"></p>
+      <div class="roles rv">
+        <div class="role"><div class="tag" data-i18n="tm.r1k"></div><h3 data-i18n="tm.r1t"></h3><ul><li data-i18n="tm.r1a"></li><li data-i18n="tm.r1b"></li></ul></div>
+        <div class="role"><div class="tag" data-i18n="tm.r2k"></div><h3 data-i18n="tm.r2t"></h3><ul><li data-i18n="tm.r2a"></li><li data-i18n="tm.r2b"></li></ul></div>
+        <div class="role"><div class="tag" data-i18n="tm.r3k"></div><h3 data-i18n="tm.r3t"></h3><ul><li data-i18n="tm.r3a"></li><li data-i18n="tm.r3b"></li></ul></div>
+        <div class="role"><div class="tag" data-i18n="tm.r4k"></div><h3 data-i18n="tm.r4t"></h3><ul><li data-i18n="tm.r4a"></li><li data-i18n="tm.r4b"></li></ul></div>
+      </div>
+      <p class="connect rv" data-i18n="tm.connect"></p>
+    </div>
+  </section>
+
+  <!-- HUMAN IN THE LOOP -->
+  <section class="s" id="human">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="hl.kicker"></div>
+      <h2 class="rv" data-i18n="hl.title"></h2>
+      <div class="hitl">
+        <div class="principles">
+          <div class="pr rv" style="--d:0"><span class="n">01</span><div><b data-i18n="hl.p1t"></b><p data-i18n="hl.p1p"></p></div></div>
+          <div class="pr rv" style="--d:1"><span class="n">02</span><div><b data-i18n="hl.p2t"></b><p data-i18n="hl.p2p"></p></div></div>
+          <div class="pr rv" style="--d:2"><span class="n">03</span><div><b data-i18n="hl.p3t"></b><p data-i18n="hl.p3p"></p></div></div>
+        </div>
+        <div class="visual decide rv" style="--d:1" aria-hidden="true">
+          <div class="vlabel"><span class="spark"></span><span data-i18n="hl.v"></span></div>
+          <div class="row"><span class="sev l"><i></i><i></i><i></i></span><span class="t" data-i18n="ill.i3"></span><span class="st g" data-i18n="st.accepted"></span></div>
+          <div class="row"><span class="sev m"><i></i><i></i><i></i></span><span class="t" data-i18n="ill.i2"></span><span class="st g" data-i18n="st.edited"></span></div>
+          <div class="row p"><span class="sev h"><i></i><i></i><i></i></span><span class="t" data-i18n="ill.i1"></span><span class="st a" data-i18n="st.pending"></span></div>
+          <div class="review"><span class="pill ok">✓ <span data-i18n="act.accept"></span></span><span class="pill ed" data-i18n="act.edit"></span><span class="pill no" data-i18n="act.reject"></span></div>
+          <div class="applybar"><div class="tr"><small data-i18n="hl.progress"></small><div><i></i></div></div><span class="pill ed" style="background:var(--s3)" data-i18n="hl.apply"></span></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact rv" style="--d:0"><div class="ic"><svg class="i" viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="8" rx="1.5"/><path d="M6 13.5h4"/></svg></div><b data-i18n="hl.f1t"></b><p data-i18n="hl.f1p"></p></div>
+        <div class="fact rv" style="--d:1"><div class="ic"><svg class="i" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></div><b data-i18n="hl.f2t"></b><p data-i18n="hl.f2p"></p></div>
+        <div class="fact rv" style="--d:2"><div class="ic"><svg class="i" viewBox="0 0 16 16"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M6 9l1.5 1.5L10 8"/></svg></div><b data-i18n="hl.f3t"></b><p data-i18n="hl.f3p"></p></div>
+        <div class="fact rv" style="--d:3"><div class="ic"><svg class="i" viewBox="0 0 16 16"><ellipse cx="8" cy="4.5" rx="4.5" ry="2"/><path d="M3.5 4.5v7c0 1.1 2 2 4.5 2s4.5-.9 4.5-2v-7"/></svg></div><b data-i18n="hl.f4t"></b><p data-i18n="hl.f4p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPECTED IMPACT -->
+  <section class="s" id="impact">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="im.kicker"></div>
+      <h2 class="rv" data-i18n="im.title"></h2>
+      <p class="intro rv" data-i18n="im.intro"></p>
+      <div class="metrics rv">
+        <div class="metric"><div class="num" data-i18n="im.m1n"></div><b data-i18n="im.m1t"></b><div class="ba" data-i18n="im.m1b"></div><p data-i18n="im.m1p"></p></div>
+        <div class="metric"><div class="num" data-i18n="im.m2n"></div><b data-i18n="im.m2t"></b><div class="ba" data-i18n="im.m2b"></div><p data-i18n="im.m2p"></p></div>
+        <div class="metric"><div class="num" data-i18n="im.m3n"></div><b data-i18n="im.m3t"></b><div class="ba" data-i18n="im.m3b"></div><p data-i18n="im.m3p"></p></div>
+        <div class="metric"><div class="num" data-i18n="im.m4n"></div><b data-i18n="im.m4t"></b><div class="ba" data-i18n="im.m4b"></div><p data-i18n="im.m4p"></p></div>
+      </div>
+      <p class="est rv" data-i18n="im.note"></p>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS & RESOURCES -->
+  <section class="s" id="limits">
+    <div class="wrap">
+      <div class="kicker rv" data-i18n="lm.kicker"></div>
+      <h2 class="rv" data-i18n="lm.title"></h2>
+      <p class="intro rv" data-i18n="lm.intro"></p>
+      <div class="res rv">
+        <div class="rcard"><div class="tag" data-i18n="lm.r1k"></div><h3 data-i18n="lm.r1t"></h3><p data-i18n="lm.r1p"></p></div>
+        <div class="rcard"><div class="tag" data-i18n="lm.r2k"></div><h3 data-i18n="lm.r2t"></h3><p data-i18n="lm.r2p"></p></div>
+        <div class="rcard"><div class="tag" data-i18n="lm.r3k"></div><h3 data-i18n="lm.r3t"></h3><p data-i18n="lm.r3p"></p></div>
+        <div class="rcard"><div class="tag" data-i18n="lm.r4k"></div><h3 data-i18n="lm.r4t"></h3><p data-i18n="lm.r4p"></p></div>
+      </div>
+      <ul class="lims rv">
+        <li data-i18n="lm.l1"></li><li data-i18n="lm.l2"></li><li data-i18n="lm.l3"></li>
+        <li data-i18n="lm.l4"></li><li data-i18n="lm.l5"></li><li data-i18n="lm.l6"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap">
+      <h2 class="rv" data-i18n="cl.title"></h2>
+      <p class="rv" style="--d:1" data-i18n="cl.p"></p>
+      <div class="cta rv" style="--d:2">
+        <a class="btn primary" href="/projects/production-planner/" target="_top" data-back><span data-i18n="cl.back"></span><svg class="i" viewBox="0 0 16 16"><path d="M3.5 8h9M9 4.5 12.5 8 9 11.5"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="logo" aria-hidden="true" style="width:18px;height:18px;border-radius:5px"></span><span>Production Planner</span><span class="sp"></span><span data-i18n="ft.note"></span></div>
+</footer>
+
+<script>
+'use strict';
+/* ---------------------------------------------------------------
+   Copy lives here. Every visible string has an EN and a VI entry;
+   elements reference them with data-i18n="key". Values may contain
+   simple inline markup (<br>, <span class="grad">).
+   --------------------------------------------------------------- */
+const I18N = {
+  en: {
+    'meta.title': 'Production Planner — From Creative Brief to QA-ready Iteration',
+    'meta.desc': 'An AI-powered production workspace for playable ads.',
+    'nav.challenge': 'Challenge', 'nav.workflow': 'Workflow', 'nav.capabilities': 'Capabilities', 'nav.human': 'Human review', 'nav.impact': 'Impact', 'nav.open': '← Giaofolio',
+    'hero.eyebrow': 'AI-powered production workspace for playable ads',
+    'hero.title': 'From Creative Brief to <span class="grad"><span class="nowrap">QA-ready</span> Iteration.</span>',
+    'hero.lead': 'Production Planner helps your team understand a playable, organise its features and dependencies, and turn every QA round into a clear action plan that you review and approve.',
+    'hero.cta1': 'Open Production Planner', 'hero.cta2': 'See how it works',
+    'hero.n1': 'Runs on your computer', 'hero.n2': 'Uses your own Codex CLI', 'hero.n3': 'Nothing applied without your approval',
+    'ill.brief': 'Creative brief', 'ill.features': 'Feature map', 'ill.qa': 'QA round',
+    'ill.n1': 'Customer Queue', 'ill.n2': 'Pizza Machine', 'ill.n3': 'Upgrade Shop', 'ill.n4': 'Order Delivery', 'ill.n5': 'Automation Rails', 'ill.n6': 'Coins',
+    'ill.i1': 'Customers stop moving', 'ill.i2': 'Pizza production gets stuck', 'ill.i3': 'Upgrade button feedback',
+    'ill.caption': 'Illustration of the workflow, built from the sample project “Pizza Ready”.',
+    'st.pending': 'Pending', 'st.accepted': 'Accepted', 'st.edited': 'Accepted · edited',
+    'act.accept': 'Accept', 'act.edit': 'Edit', 'act.reject': 'Reject',
+
+    'ch.kicker': 'The production challenge',
+    'ch.title': 'Every QA round starts from scratch.',
+    'ch.intro': 'A playable is built in loops — brief, build, QA, fix, and QA again. But the information each loop depends on is scattered, so teams spend their time reconstructing context instead of fixing the right thing.',
+    'ch.f1t': 'The intent', 'ch.f1p': 'The creative brief lives in one document, read once at kickoff.',
+    'ch.f2t': 'The structure', 'ch.f2p': 'Which features depend on which lives in someone’s head.',
+    'ch.f3t': 'The feedback', 'ch.f3p': 'QA reports arrive as a plain list, with no link to features or earlier rounds.',
+    'ch.f4t': 'The decisions', 'ch.f4p': 'What was fixed last time, and why, is buried in chat threads.',
+    'ch.c1': 'queue overlap fixed', 'ch.c2': 'new build', 'ch.c3': 'customers stop moving',
+    'ch.cost': 'When a fix in one round quietly causes a problem in the next, it’s easy to treat it as a brand-new bug. Understanding how each issue affects the rest of the project is what keeps iterations short.',
+
+    'wf.kicker': 'The workflow',
+    'wf.title': 'One continuous loop, with context carried forward.',
+    'wf.intro': 'Codex does the analysis. You make the decisions. Your project context — features, dependencies and every past decision — grows with each round.',
+    'wf.s1t': 'Creative brief', 'wf.s1p': 'Paste the brief, or import it as a PDF or PPTX.',
+    'wf.s2t': 'AI analysis', 'wf.s2p': 'Codex proposes project context, features and dependencies.',
+    'wf.s3t': 'Feature planning', 'wf.s3p': 'Review the plan and confirm dependencies.',
+    'wf.s4t': 'Implementation', 'wf.s4p': 'Build the playable in your own tools.',
+    'wf.s5t': 'QA feedback', 'wf.s5p': 'Paste the QA report as-is.',
+    'wf.s6t': 'Impact analysis', 'wf.s6p': 'Issues are linked to features and earlier rounds.',
+    'wf.s7t': 'Review & approve', 'wf.s7p': 'Accept, edit or reject each Fix Brief, then apply.',
+    'wf.s8t': 'Next iteration', 'wf.s8p': 'The next round builds on your decisions.',
+    'who.you': 'You', 'who.ai': 'Codex', 'who.tools': 'Your tools', 'who.qa': 'QA', 'who.loop': 'Repeat',
+    'wf.loop': 'Production Planner doesn’t manage tasks or deadlines. It keeps the understanding of the project — so each round starts where the last one ended.',
+
+    'cap.kicker': 'Core capabilities',
+    'cap.title': 'Understand the project. Analyse the feedback. Decide with confidence.',
+    'cap.g1': 'Understand the project',
+    'cap.f1t': 'Creative brief analysis', 'cap.f1p': 'Turns a brief into a project overview, core gameplay, implementation notes and open questions worth confirming. Import a slide deck as PDF or PPTX: Codex reads the text and images of every slide, then builds the features — each one linked to the slides it comes from.',
+    'cap.f2t': 'Feature planning', 'cap.f2p': 'The features that make up the playable, each with its expected behaviour, constraints and QA history.',
+    'cap.f3t': 'Dependency mapping', 'cap.f3p': 'Codex suggests how features depend on each other. You confirm or remove each one, and see the full map at a glance.',
+    'cap.v1': 'Dependency map',
+    'lg.confirmed': 'Confirmed', 'lg.suggested': 'AI-suggested',
+    'cap.g2': 'Analyse every QA round',
+    'cap.f4t': 'QA feedback analysis', 'cap.f4p': 'Paste the report as written. Codex separates the issues and reads each one against the brief, the features and earlier decisions.',
+    'cap.f5t': 'Impact analysis', 'cap.f5p': 'See which features each issue affects or touches, and which parts of the playable a whole round hits hardest.',
+    'cap.f6t': 'Fix planning', 'cap.f6p': 'Every issue becomes a Fix Brief: investigation steps, a proposed fix and the steps to verify it.',
+    'cap.v2': 'Impact by feature · certainty in every Fix Brief',
+    'cap.c1': '<b>Confirmed</b> — stated in the QA report or project context',
+    'cap.c2': '<b>Suspected</b> — a likely cause, with its reasoning',
+    'cap.c3': '<b>Suggested</b> — a recommended step or change',
+    'cap.c4': '<b>Unknown</b> — what can’t be told without the build',
+    'cap.g3': 'Decide, and remember',
+    'cap.f7t': 'Human review', 'cap.f7p': 'Accept, edit or reject every suggestion, with a note. Changes reach the project only when you apply the round.',
+    'cap.f8t': 'Iteration history', 'cap.f8p': 'Every round, decision and note is kept. Codex flags possible regressions and points back to the fix that may have caused them.',
+    'cap.f9t': 'Multi-project workspace', 'cap.f9p': 'A home page lists every playable with its next step and what’s waiting for review. Each project keeps its own context and history, and can be exported as a file.',
+    'cap.v3': 'Rounds linked across iterations',
+    'cap.l1': 'Customer queue overlapping', 'cap.l1f': 'Accepted fix: new customers join the end of the queue',
+    'cap.l2': 'Customer stops moving after the previous one leaves', 'cap.lreg': 'Possible regression',
+
+    'tm.kicker': 'Designed for playable production',
+    'tm.title': 'One shared understanding, from brief to final build.',
+    'tm.intro': 'A playable passes through many hands. Production Planner gives each of them the same picture of the project — and the part of it they need.',
+    'tm.r1k': 'Creative', 'tm.r1t': 'Creative producers', 'tm.r1a': 'See the brief turned into a structured project plan.', 'tm.r1b': 'Catch open questions before production starts.',
+    'tm.r2k': 'Design', 'tm.r2t': 'Game designers', 'tm.r2a': 'Define the expected behaviour of every feature.', 'tm.r2b': 'See how QA issues relate to the intended experience.',
+    'tm.r3k': 'Build', 'tm.r3t': 'Developers', 'tm.r3a': 'Get Fix Briefs with where to look and what to verify.', 'tm.r3b': 'Know when a new bug may come from an earlier fix.',
+    'tm.r4k': 'Quality', 'tm.r4t': 'QA & production', 'tm.r4a': 'Follow each round from report to decision.', 'tm.r4b': 'See which features keep coming back in QA.',
+    'tm.connect': 'Creative intent, production planning, implementation and QA stay connected in one project — instead of four separate conversations.',
+
+    'hl.kicker': 'Human-in-the-loop AI',
+    'hl.title': 'Codex analyses and suggests. Your team decides.',
+    'hl.p1t': 'Suggestions, not changes', 'hl.p1p': 'Every result from Codex arrives as a proposal. Nothing is written to the project until you accept it and apply the round.',
+    'hl.p2t': 'Honest about uncertainty', 'hl.p2p': 'Facts, hypotheses and recommendations are labelled separately — and so are the things that can’t be known yet.',
+    'hl.p3t': 'Your decisions shape the next round', 'hl.p3p': 'Accepted fixes, your edits, rejected suggestions and notes are passed to Codex next time, so it doesn’t repeat what you’ve already ruled out.',
+    'hl.v': 'Review, then apply',
+    'hl.progress': '3/4 reviewed', 'hl.apply': 'Apply',
+    'hl.f1t': 'Runs locally', 'hl.f1p': 'A small Local Bridge on your computer connects the app to Codex CLI. What you analyse is sent to OpenAI through your Codex account.',
+    'hl.f2t': 'No API keys in the app', 'hl.f2p': 'Sign in with ChatGPT through Codex’s official sign-in. The app never sees your password or tokens.',
+    'hl.f3t': 'Read-only analysis', 'hl.f3p': 'Codex only analyses your brief, imported pages and QA reports. It never edits your files or source code.',
+    'hl.f4t': 'Your data stays with you', 'hl.f4p': 'Projects are saved in your browser, and you can export them whenever you like. Imported files and images are not kept.',
+
+    'im.kicker': 'Expected impact',
+    'im.title': 'Less time rebuilding context. More time fixing the right thing.',
+    'im.intro': 'Estimated for one playable with a 15-page brief and three QA rounds — the Pizza Ready test project.',
+    'im.m1n': '~85%', 'im.m1t': 'Faster brief-to-feature plan', 'im.m1b': '<s>~2 h by hand</s> → ~15 min', 'im.m1p': 'Measured: Codex read a 15-page PDF in 2.3 min and built 9 features in 1.5 min. The rest is your review.',
+    'im.m2n': '~70%', 'im.m2t': 'Faster QA round triage', 'im.m2b': '<s>45–60 min</s> → ~15 min', 'im.m2p': 'Measured: 8 QA notes became 8 Fix Briefs in 1.6 min; Round 2 took 1.3 min and flagged 2 possible regressions. You review instead of writing.',
+    'im.m3n': '100%', 'im.m3t': 'Issues checked against history', 'im.m3b': 'every issue · every earlier round', 'im.m3p': 'Possible regressions from earlier fixes are flagged automatically instead of depending on someone’s memory.',
+    'im.m4n': '0 min', 'im.m4t': 'Setup per project', 'im.m4b': 'import a PDF / PPTX', 'im.m4p': 'No template to fill in: import the slide deck and the feature plan is built from it, with links to the source slides.',
+    'im.note': 'Codex times were measured on our test projects. Manual times and percentages are estimates — typical figures for reading a brief and triaging a QA report by hand. We plan to confirm them with a 2–3 project pilot.',
+
+    'lm.kicker': 'Limitations & resources',
+    'lm.title': 'What it needs, and what it doesn’t do yet.',
+    'lm.intro': 'Production Planner is a lightweight prototype. It runs on each person’s computer and needs no company infrastructure.',
+    'lm.r1k': 'Server', 'lm.r1t': 'No backend server', 'lm.r1p': 'A small Local Bridge (Node.js 18+, no dependencies) runs on each user’s computer at 127.0.0.1. Nothing to host or maintain.',
+    'lm.r2k': 'Data', 'lm.r2t': 'Stored in the browser', 'lm.r2p': 'Projects live in localStorage (about 5–10 MB). Share or back up with JSON export. Brief, QA and imported page content is sent to OpenAI through the user’s Codex account for analysis.',
+    'lm.r3k': 'Integrations', 'lm.r3t': 'Codex CLI only', 'lm.r3p': 'Each user needs a ChatGPT plan that includes Codex. No Jira, Slack or Google Drive integration yet; briefs and QA reports are pasted or imported as PDF / PPTX.',
+    'lm.r4k': 'Infra & cost', 'lm.r4t': 'Uses existing accounts', 'lm.r4p': 'No API keys and no extra cloud cost. Analyses count toward each user’s Codex usage limits and take from 30 s to a few minutes.',
+    'lm.l1': 'Single user per browser — no real-time collaboration or sync.',
+    'lm.l2': 'Codex never sees the build or source code, so Fix Briefs stay at the mechanism level.',
+    'lm.l3': 'Video and audio in a brief are listed but not analysed.',
+    'lm.l4': 'Imports: up to 80 MB and 40 page images per file.',
+    'lm.l5': 'One analysis at a time; the page must stay open while it runs.',
+    'lm.l6': 'Impact figures still need to be confirmed in a pilot.',
+
+    'hero.cta3': 'View the demo',
+    'pd.kicker': 'The product',
+    'pd.title': 'See it in action.',
+    'pd.intro': 'Screenshots from the Pizza Ready sample project, analysed by Codex.',
+    'pd.c1': '<b>QA Round 2 — Pizza Ready.</b> Codex split the report into 5 issues and flagged this one as a possible regression of a Round 1 fix.',
+    'pd.c2': '<b>Feature map.</b> Each feature with its expected behaviour, what it depends on, and every QA issue that touched it.',
+    'pd.c3': '<b>Fix Brief.</b> Confirmed facts, ranked suspected causes, and a plan split into Investigate, Fix and Verify — accepted by a person before it is applied.',
+    'pd.cta': 'Open the demo',
+    'cl.title': 'Turn every QA round into a <span class="grad">clear next step.</span>',
+    'cl.p': 'Understand the project, see the impact of every issue and decide what to do next — without rebuilding the context each time.',
+    'cl.back': 'Back to Giaofolio', 'cl.cta1': 'Open Production Planner', 'cl.cta2': 'Read the setup guide',
+    'ft.note': 'From Creative Brief to QA-ready Iteration.',
+  },
+  vi: {
+    'meta.title': 'Production Planner — Từ Creative Brief đến vòng lặp sẵn sàng cho QA',
+    'meta.desc': 'Không gian làm việc sản xuất playable ads có AI hỗ trợ.',
+    'nav.challenge': 'Thách thức', 'nav.workflow': 'Quy trình', 'nav.capabilities': 'Tính năng', 'nav.human': 'Con người quyết định', 'nav.impact': 'Tác động', 'nav.open': '← Giaofolio',
+    'hero.eyebrow': 'Không gian sản xuất playable ads có AI hỗ trợ',
+    'hero.title': 'Từ Creative Brief đến <span class="grad">vòng lặp sẵn sàng cho QA.</span>',
+    'hero.lead': 'Production Planner giúp đội ngũ nắm rõ một dự án playable, sắp xếp các feature cùng mối phụ thuộc giữa chúng, và biến mỗi vòng QA thành một kế hoạch hành động rõ ràng để bạn xem xét và phê duyệt.',
+    'hero.cta1': 'Mở Production Planner', 'hero.cta2': 'Xem cách hoạt động',
+    'hero.n1': 'Chạy ngay trên máy bạn', 'hero.n2': 'Dùng Codex CLI của chính bạn', 'hero.n3': 'Không áp dụng gì khi chưa được duyệt',
+    'ill.brief': 'Creative brief', 'ill.features': 'Bản đồ feature', 'ill.qa': 'Vòng QA',
+    'ill.n1': 'Hàng chờ khách', 'ill.n2': 'Máy làm pizza', 'ill.n3': 'Nâng cấp', 'ill.n4': 'Giao đơn', 'ill.n5': 'Băng chuyền tự động', 'ill.n6': 'Xu',
+    'ill.i1': 'Khách đứng yên không di chuyển', 'ill.i2': 'Máy làm pizza bị kẹt', 'ill.i3': 'Nút nâng cấp thiếu phản hồi',
+    'ill.caption': 'Hình minh họa quy trình, dựng từ dự án mẫu “Pizza Ready”.',
+    'st.pending': 'Chờ duyệt', 'st.accepted': 'Đã chấp nhận', 'st.edited': 'Đã chấp nhận · có sửa',
+    'act.accept': 'Chấp nhận', 'act.edit': 'Sửa', 'act.reject': 'Từ chối',
+
+    'ch.kicker': 'Thách thức trong sản xuất',
+    'ch.title': 'Vòng QA nào cũng phải bắt đầu lại từ đầu.',
+    'ch.intro': 'Một playable được làm qua nhiều vòng lặp: brief, build, QA, sửa, rồi QA lại. Nhưng thông tin mà mỗi vòng cần lại nằm rải rác khắp nơi, nên đội ngũ mất thời gian dựng lại ngữ cảnh thay vì sửa đúng chỗ.',
+    'ch.f1t': 'Ý đồ sáng tạo', 'ch.f1p': 'Creative brief nằm trong một tài liệu, chỉ được đọc kỹ một lần lúc kickoff.',
+    'ch.f2t': 'Cấu trúc', 'ch.f2p': 'Feature nào phụ thuộc feature nào thì chỉ có trong đầu một vài người.',
+    'ch.f3t': 'Phản hồi', 'ch.f3p': 'Báo cáo QA đến dưới dạng một danh sách, không gắn với feature hay các vòng trước.',
+    'ch.f4t': 'Các quyết định', 'ch.f4p': 'Lần trước đã sửa gì, vì sao, đều chìm trong các đoạn chat.',
+    'ch.c1': 'đã sửa lỗi chồng hàng chờ', 'ch.c2': 'bản build mới', 'ch.c3': 'khách đứng yên',
+    'ch.cost': 'Khi bản sửa ở vòng này âm thầm gây ra lỗi ở vòng sau, rất dễ xem đó là một bug hoàn toàn mới. Hiểu được mỗi issue tác động thế nào tới phần còn lại của dự án mới là điều giúp các vòng lặp ngắn lại.',
+
+    'wf.kicker': 'Quy trình',
+    'wf.title': 'Một vòng lặp liên tục, ngữ cảnh luôn được giữ lại.',
+    'wf.intro': 'Codex lo phần phân tích, bạn đưa ra quyết định. Ngữ cảnh dự án — các feature, dependency và mọi quyết định đã qua — được bồi đắp thêm sau mỗi vòng.',
+    'wf.s1t': 'Creative brief', 'wf.s1p': 'Dán brief vào, hoặc import từ file PDF hay PPTX.',
+    'wf.s2t': 'AI phân tích', 'wf.s2p': 'Codex đề xuất ngữ cảnh dự án, các feature và dependency.',
+    'wf.s3t': 'Lập kế hoạch feature', 'wf.s3p': 'Xem lại kế hoạch và xác nhận các dependency.',
+    'wf.s4t': 'Triển khai', 'wf.s4p': 'Làm playable bằng công cụ của bạn.',
+    'wf.s5t': 'Phản hồi QA', 'wf.s5p': 'Dán nguyên báo cáo QA vào.',
+    'wf.s6t': 'Phân tích tác động', 'wf.s6p': 'Mỗi issue được gắn với feature và các vòng trước.',
+    'wf.s7t': 'Duyệt & phê duyệt', 'wf.s7p': 'Chấp nhận, sửa hoặc từ chối từng Fix Brief, rồi áp dụng.',
+    'wf.s8t': 'Vòng tiếp theo', 'wf.s8p': 'Vòng sau dựa trên những quyết định của bạn.',
+    'who.you': 'Bạn', 'who.ai': 'Codex', 'who.tools': 'Công cụ của bạn', 'who.qa': 'QA', 'who.loop': 'Lặp lại',
+    'wf.loop': 'Production Planner không quản lý task hay deadline. Công cụ giữ lại sự hiểu biết về dự án, để mỗi vòng bắt đầu đúng nơi vòng trước dừng lại.',
+
+    'cap.kicker': 'Tính năng cốt lõi',
+    'cap.title': 'Hiểu dự án. Phân tích phản hồi. Quyết định chắc chắn.',
+    'cap.g1': 'Hiểu rõ dự án',
+    'cap.f1t': 'Phân tích creative brief', 'cap.f1p': 'Chuyển brief thành tổng quan dự án, gameplay cốt lõi, ghi chú triển khai và những câu hỏi cần làm rõ. Import bộ slide dạng PDF hoặc PPTX: Codex đọc text và hình ảnh của từng slide rồi dựng các feature, mỗi feature gắn với slide mà nó được lấy ra.',
+    'cap.f2t': 'Lập kế hoạch feature', 'cap.f2p': 'Các feature tạo nên playable, mỗi feature có hành vi mong đợi, ràng buộc và lịch sử QA riêng.',
+    'cap.f3t': 'Bản đồ phụ thuộc', 'cap.f3p': 'Codex gợi ý các feature phụ thuộc nhau ra sao. Bạn xác nhận hoặc loại bỏ từng gợi ý, và xem toàn bộ bản đồ chỉ trong một cái nhìn.',
+    'cap.v1': 'Bản đồ phụ thuộc',
+    'lg.confirmed': 'Đã xác nhận', 'lg.suggested': 'AI gợi ý',
+    'cap.g2': 'Phân tích từng vòng QA',
+    'cap.f4t': 'Phân tích phản hồi QA', 'cap.f4p': 'Dán báo cáo đúng như được viết. Codex tách từng issue và đọc mỗi issue dựa trên brief, các feature và những quyết định trước đó.',
+    'cap.f5t': 'Phân tích tác động', 'cap.f5p': 'Thấy được mỗi issue ảnh hưởng tới hoặc chạm vào feature nào, và cả vòng QA tác động mạnh nhất lên phần nào của playable.',
+    'cap.f6t': 'Lập kế hoạch sửa lỗi', 'cap.f6p': 'Mỗi issue trở thành một Fix Brief: các bước điều tra, đề xuất sửa và các bước kiểm chứng.',
+    'cap.v2': 'Tác động theo feature · mức độ chắc chắn trong mỗi Fix Brief',
+    'cap.c1': '<b>Confirmed</b> — có trong báo cáo QA hoặc ngữ cảnh dự án',
+    'cap.c2': '<b>Suspected</b> — nguyên nhân có khả năng, kèm lý giải',
+    'cap.c3': '<b>Suggested</b> — bước làm hoặc thay đổi được đề xuất',
+    'cap.c4': '<b>Unknown</b> — điều chưa thể biết nếu không có bản build',
+    'cap.g3': 'Quyết định và ghi nhớ',
+    'cap.f7t': 'Con người duyệt cuối cùng', 'cap.f7p': 'Chấp nhận, sửa hoặc từ chối mọi đề xuất, kèm ghi chú. Thay đổi chỉ được ghi vào dự án khi bạn áp dụng vòng QA.',
+    'cap.f8t': 'Lịch sử các vòng lặp', 'cap.f8p': 'Mọi vòng, quyết định và ghi chú đều được lưu lại. Codex cảnh báo các regression có thể xảy ra và chỉ ra bản sửa có thể là nguyên nhân.',
+    'cap.f9t': 'Nhiều dự án trong một workspace', 'cap.f9p': 'Trang Home liệt kê mọi playable kèm bước tiếp theo và những gì đang chờ duyệt. Mỗi dự án có ngữ cảnh và lịch sử riêng, và có thể export thành file.',
+    'cap.v3': 'Các vòng QA nối với nhau',
+    'cap.l1': 'Hàng chờ khách bị chồng nhau', 'cap.l1f': 'Bản sửa đã duyệt: khách mới luôn xếp vào cuối hàng',
+    'cap.l2': 'Khách đứng yên sau khi người phía trước rời đi', 'cap.lreg': 'Có thể là regression',
+
+    'tm.kicker': 'Thiết kế cho sản xuất playable',
+    'tm.title': 'Cùng một cách hiểu, từ brief đến bản build cuối.',
+    'tm.intro': 'Một playable đi qua tay nhiều người. Production Planner cho mỗi người cùng một bức tranh về dự án, và đúng phần họ cần.',
+    'tm.r1k': 'Sáng tạo', 'tm.r1t': 'Creative producer', 'tm.r1a': 'Thấy brief được chuyển thành kế hoạch dự án có cấu trúc.', 'tm.r1b': 'Phát hiện câu hỏi còn bỏ ngỏ trước khi bắt đầu sản xuất.',
+    'tm.r2k': 'Thiết kế', 'tm.r2t': 'Game designer', 'tm.r2a': 'Xác định hành vi mong đợi của từng feature.', 'tm.r2b': 'Thấy các issue QA liên quan thế nào tới trải nghiệm mong muốn.',
+    'tm.r3k': 'Triển khai', 'tm.r3t': 'Developer', 'tm.r3a': 'Nhận Fix Brief chỉ rõ nên xem ở đâu và cần kiểm chứng gì.', 'tm.r3b': 'Biết khi nào một bug mới có thể đến từ bản sửa trước đó.',
+    'tm.r4k': 'Chất lượng', 'tm.r4t': 'QA & production', 'tm.r4a': 'Theo dõi mỗi vòng từ báo cáo tới quyết định.', 'tm.r4b': 'Thấy những feature cứ lặp lại trong các vòng QA.',
+    'tm.connect': 'Ý đồ sáng tạo, kế hoạch sản xuất, triển khai và QA được kết nối trong cùng một dự án, thay vì bốn cuộc trao đổi tách rời.',
+
+    'hl.kicker': 'AI có con người tham gia',
+    'hl.title': 'Codex phân tích và đề xuất. Đội ngũ của bạn quyết định.',
+    'hl.p1t': 'Đề xuất, không phải thay đổi', 'hl.p1p': 'Mọi kết quả từ Codex đều đến dưới dạng đề xuất. Không có gì được ghi vào dự án cho tới khi bạn chấp nhận và áp dụng vòng QA.',
+    'hl.p2t': 'Minh bạch về mức độ chắc chắn', 'hl.p2p': 'Dữ kiện, giả thuyết và đề xuất được đánh dấu riêng, kể cả những điều chưa thể biết.',
+    'hl.p3t': 'Quyết định của bạn định hình vòng sau', 'hl.p3p': 'Bản sửa đã chấp nhận, phần bạn đã chỉnh, đề xuất bị từ chối và ghi chú đều được gửi cho Codex ở lần sau, để Codex không lặp lại những gì bạn đã loại bỏ.',
+    'hl.v': 'Duyệt, rồi áp dụng',
+    'hl.progress': 'Đã duyệt 3/4', 'hl.apply': 'Áp dụng',
+    'hl.f1t': 'Chạy cục bộ', 'hl.f1p': 'Một Local Bridge nhỏ trên máy bạn kết nối ứng dụng với Codex CLI. Nội dung cần phân tích được gửi tới OpenAI qua tài khoản Codex của bạn.',
+    'hl.f2t': 'Không có API key trong ứng dụng', 'hl.f2p': 'Đăng nhập bằng ChatGPT qua cơ chế đăng nhập chính thức của Codex. Ứng dụng không bao giờ thấy mật khẩu hay token của bạn.',
+    'hl.f3t': 'Phân tích chỉ đọc', 'hl.f3p': 'Codex chỉ phân tích brief, các trang được import và báo cáo QA, không bao giờ sửa file hay source code của bạn.',
+    'hl.f4t': 'Dữ liệu ở lại với bạn', 'hl.f4p': 'Dự án được lưu trong trình duyệt của bạn và có thể export bất cứ lúc nào. File và hình ảnh được import không được lưu lại.',
+
+    'im.kicker': 'Tác động dự kiến',
+    'im.title': 'Bớt thời gian dựng lại ngữ cảnh. Thêm thời gian sửa đúng chỗ.',
+    'im.intro': 'Ước tính cho một playable có brief 15 trang và ba vòng QA — dự án thử nghiệm Pizza Ready.',
+    'im.m1n': '~85%', 'im.m1t': 'Nhanh hơn từ brief đến kế hoạch feature', 'im.m1b': '<s>~2 giờ làm tay</s> → ~15 phút', 'im.m1p': 'Đo thực tế: Codex đọc file PDF 15 trang trong 2,3 phút và dựng 9 feature trong 1,5 phút. Phần còn lại là thời gian bạn duyệt.',
+    'im.m2n': '~70%', 'im.m2t': 'Nhanh hơn khi xử lý một vòng QA', 'im.m2b': '<s>45–60 phút</s> → ~15 phút', 'im.m2p': 'Đo thực tế: 8 ghi chú QA thành 8 Fix Brief trong 1,6 phút; vòng 2 mất 1,3 phút và đánh dấu 2 regression có thể xảy ra. Bạn duyệt thay vì tự viết.',
+    'im.m3n': '100%', 'im.m3t': 'Issue được đối chiếu với lịch sử', 'im.m3b': 'mọi issue · mọi vòng trước', 'im.m3p': 'Regression có thể do fix cũ gây ra được đánh dấu tự động, không còn phụ thuộc vào trí nhớ của ai đó.',
+    'im.m4n': '0 phút', 'im.m4t': 'Thiết lập cho mỗi dự án', 'im.m4b': 'import file PDF / PPTX', 'im.m4p': 'Không cần điền template: import bộ slide là có kế hoạch feature, kèm liên kết tới slide nguồn.',
+    'im.note': 'Thời gian Codex chạy được đo trên các dự án thử nghiệm. Thời gian làm tay và tỷ lệ phần trăm là số ước tính — mức thường gặp khi đọc brief và phân loại báo cáo QA thủ công. Dự kiến xác nhận lại qua đợt pilot với 2–3 dự án.',
+
+    'lm.kicker': 'Giới hạn & tài nguyên',
+    'lm.title': 'Cần gì để chạy, và chưa làm được gì.',
+    'lm.intro': 'Production Planner là một prototype gọn nhẹ. Tool chạy trên máy của từng người và không cần hạ tầng của công ty.',
+    'lm.r1k': 'Server', 'lm.r1t': 'Không có server backend', 'lm.r1p': 'Một Local Bridge nhỏ (Node.js 18+, không dependency) chạy trên máy từng người tại 127.0.0.1. Không cần host hay bảo trì.',
+    'lm.r2k': 'Dữ liệu', 'lm.r2t': 'Lưu trong trình duyệt', 'lm.r2p': 'Dự án nằm trong localStorage (khoảng 5–10 MB). Chia sẻ hoặc sao lưu bằng export JSON. Nội dung brief, QA và các trang được import được gửi tới OpenAI qua tài khoản Codex của người dùng để phân tích.',
+    'lm.r3k': 'Tích hợp', 'lm.r3t': 'Chỉ dùng Codex CLI', 'lm.r3p': 'Mỗi người cần gói ChatGPT có Codex. Chưa tích hợp Jira, Slack hay Google Drive; brief và báo cáo QA được dán vào hoặc import từ PDF / PPTX.',
+    'lm.r4k': 'Hạ tầng & chi phí', 'lm.r4t': 'Dùng tài khoản có sẵn', 'lm.r4p': 'Không cần API key, không phát sinh chi phí cloud. Mỗi lần phân tích tính vào hạn mức Codex của người dùng và mất từ 30 giây đến vài phút.',
+    'lm.l1': 'Mỗi trình duyệt một người dùng — chưa cộng tác hay đồng bộ thời gian thực.',
+    'lm.l2': 'Codex không thấy build hay source code, nên Fix Brief chỉ mô tả ở mức cơ chế.',
+    'lm.l3': 'Video và audio trong brief được liệt kê nhưng không được phân tích.',
+    'lm.l4': 'Import: tối đa 80 MB và 40 ảnh trang mỗi file.',
+    'lm.l5': 'Mỗi lúc chỉ chạy một lần phân tích; phải giữ trang mở khi đang chạy.',
+    'lm.l6': 'Số liệu tác động vẫn cần được xác nhận qua pilot.',
+
+    'hero.cta3': 'Xem bản demo',
+    'pd.kicker': 'Sản phẩm',
+    'pd.title': 'Xem tool hoạt động.',
+    'pd.intro': 'Ảnh chụp dự án mẫu Pizza Ready đã được Codex phân tích.',
+    'pd.c1': '<b>Vòng QA 2 — Pizza Ready.</b> Codex tách báo cáo thành 5 issue và đánh dấu issue này có thể là regression từ một bản fix ở vòng 1.',
+    'pd.c2': '<b>Bản đồ feature.</b> Mỗi feature kèm hành vi mong đợi, các feature nó phụ thuộc và mọi issue QA liên quan.',
+    'pd.c3': '<b>Fix Brief.</b> Sự thật đã xác nhận, các nguyên nhân nghi ngờ được xếp hạng, và kế hoạch chia thành Investigate, Fix, Verify — được người duyệt trước khi áp dụng.',
+    'pd.cta': 'Mở bản demo',
+    'cl.title': 'Biến mỗi vòng QA thành <span class="grad">một bước tiếp theo rõ ràng.</span>',
+    'cl.p': 'Hiểu dự án, thấy tác động của từng issue và quyết định việc cần làm tiếp, mà không phải dựng lại ngữ cảnh mỗi lần.',
+    'cl.back': 'Quay lại Giaofolio', 'cl.cta1': 'Mở Production Planner', 'cl.cta2': 'Đọc hướng dẫn cài đặt',
+    'ft.note': 'Từ Creative Brief đến vòng lặp sẵn sàng cho QA.',
+  },
+};
+
+let current = null;
+function applyLang(lang, animate){
+  const dict = I18N[lang] || I18N.en;
+  const swap = () => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = dict[el.dataset.i18n];
+      if (v == null) { console.warn('Missing translation:', lang, el.dataset.i18n); return; }
+      if (el.namespaceURI === 'http://www.w3.org/2000/svg') el.textContent = v; else el.innerHTML = v;
+    });
+    document.documentElement.lang = lang;
+    document.title = dict['meta.title'];
+    document.querySelector('meta[name=description]').setAttribute('content', dict['meta.desc']);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    current = lang;
+  };
+  if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+  document.body.classList.add('switching');
+  setTimeout(() => { swap(); requestAnimationFrame(() => document.body.classList.remove('switching')); }, 160);
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== current) applyLang(b.dataset.lang, true); }));
+const qLang = new URLSearchParams(location.search).get('lang') === 'vi' ? 'vi' : 'en';
+applyLang(qLang, false);
+const syncBack = () => document.querySelectorAll('[data-back]').forEach(a => a.setAttribute('href', (current === 'vi' ? '/vi' : '') + '/projects/production-planner/'));
+if (window.self !== window.top) document.querySelector('.nav [data-back]')?.remove();
+syncBack(); document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(syncBack, 200)));
+
+// reveal on scroll
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+// subtle nav divider once scrolled
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+</script>
+</body>
+</html>

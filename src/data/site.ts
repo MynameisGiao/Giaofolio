@@ -82,7 +82,7 @@ export const UI = {
   features: { en: 'Key features', vi: 'Tính năng chính' },
   more: { en: 'More projects', vi: 'Dự án khác' },
   notFound: { en: "Oops — this level doesn't exist.", vi: 'Ối — màn này không tồn tại.' },
-  notFoundSub: { en: 'Bip dropped the controller. Let\'s head back.', vi: 'Bip làm rơi tay cầm rồi. Mình quay lại nhé.' },
+  notFoundSub: { en: 'Bip dropped the controller. Let\'s head back.', vi: 'Bíp làm rơi tay cầm rồi. Mình quay lại nhé.' },
   loading: { en: 'Loading…', vi: 'Đang tải…' },
   skip: { en: 'Skip to content', vi: 'Bỏ qua tới nội dung' },
   switchLang: { en: 'Tiếng Việt', vi: 'English' },
@@ -145,6 +145,7 @@ export type Project = {
   gallery: { img: ImageMetadata; alt: T }[];
   credits?: string[];
   note?: T;
+  intro?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -306,6 +307,7 @@ export const PROJECTS: Project[] = [
       { img: ppIntro, alt: { en: 'Service introduction page', vi: 'Trang giới thiệu dịch vụ' } },
     ],
     note: { en: 'Screens show the built-in demo project with sample data.', vi: 'Hình chụp từ project demo có sẵn, dùng dữ liệu mẫu.' },
+    intro: '/production-planner/',
   },
   {
     slug: 'midi-parser',

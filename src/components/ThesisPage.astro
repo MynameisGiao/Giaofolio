@@ -5,7 +5,9 @@ import ThesisDiagrams from './ThesisDiagrams.astro';
 import { UI, tr, type Lang } from '../data/site';
 import battle from '../assets/citadel/battle-editor.jpg';
 import f1 from '../assets/citadel/formation-1.jpg';
+import f2 from '../assets/citadel/formation-2.jpg';
 import f3 from '../assets/citadel/formation-3.jpg';
+import f4 from '../assets/citadel/formation-4.jpg';
 import f5 from '../assets/citadel/formation-5.jpg';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -130,7 +132,7 @@ const results = [
 
     </div>
     <div class="figs">
-      <figure class="fig"><ThesisDiagrams kind="system" lang={lang} /><figcaption>{L('System after integrating Q-Learning (redrawn from thesis Fig. 3.5)', 'Hệ thống sau khi tích hợp Q-Learning (vẽ lại từ Hình 3.5)')}</figcaption></figure>
+      <figure class="fig"><ThesisDiagrams kind="system" lang={lang} /><figcaption>{L('System after integrating Q-Learning', 'Hệ thống sau khi tích hợp Q-Learning')}</figcaption></figure>
     </div>
   </section>
 
@@ -155,8 +157,8 @@ const results = [
         </tbody></table>
       </div>
       <div class="forms">
-        {[f1, f3, f5].map((f, i) => <figure class="glass" style={`--rot:${[-2, 1.5, -1][i]}deg`}><div class="frame"><Image src={f} alt={L('A player’s hero formation', 'Đội hình anh hùng của một người chơi')} widths={[300, 520]} sizes="(max-width: 700px) 45vw, 240px" /></div></figure>)}
-        <p class="cap">{L('Players picked their own hero formations before each run.', 'Mỗi người chơi tự chọn đội hình anh hùng trước khi chơi.')}</p>
+        {[f1, f2, f3, f4, f5].map((f, i) => <figure class="glass" style={`--rot:${[-2, 1.5, -1, 2, -1.5][i]}deg`}><div class="frame"><Image src={f} alt={L('A player’s hero formation', 'Đội hình anh hùng của một người chơi')} widths={[300, 520]} sizes="(max-width: 700px) 45vw, 240px" /></div></figure>)}
+        <p class="cap">{L('Each of the five players picked their own hero formation before playing.', 'Năm người chơi, năm đội hình — mỗi người tự chọn anh hùng trước khi chơi.')}</p>
       </div>
     </div>
   </section>
@@ -269,7 +271,9 @@ const results = [
   .figrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
   .figrow .fig img { max-height: 420px; }
   .exp { align-items: center; }
-  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .forms { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .forms figure { grid-column: span 2; }
+  .forms figure:nth-of-type(4) { grid-column: 2 / span 2; }
   .forms figure { margin: 0; border-radius: 18px; padding: 6px; transform: rotate(var(--rot)); }
   .forms .frame { aspect-ratio: 4 / 3; padding: 4px; border-radius: 14px; }
   .forms .frame img { border-radius: 10px; }
