@@ -117,7 +117,7 @@ export const EXPERIENCE = [
     time: { en: '05/2024 — 01/2025', vi: '05/2024 — 01/2025' },
     title: { en: 'Partner Developer', vi: 'Partner Developer' },
     desc: {
-      en: 'Developed a live mobile puzzle game end to end — from core systems and gameplay to publishing — with support from a mentor.',
+      en: 'Developed a mobile puzzle game end to end — from core systems and gameplay to publishing — with support from a mentor.',
       vi: 'Phát triển trọn vẹn một game puzzle mobile — từ hệ thống core, gameplay đến publish — với sự hỗ trợ của mentor.',
     },
     games: ['Goods Match: Sort n Ship'],
@@ -196,7 +196,7 @@ export const PROJECTS: Project[] = [
     kind: 'game',
     title: 'Goods Match: Sort n Ship',
     category: { en: 'Mobile Game · Puzzle', vi: 'Game Mobile · Puzzle' },
-    short: { en: 'Live puzzle game · Mopa Games', vi: 'Game puzzle đang live · Mopa Games' },
+    short: { en: 'Shipped puzzle game · Mopa Games', vi: 'Game puzzle đã phát hành · Mopa Games' },
     cover: gmS1,
     coverAlt: { en: 'Goods Match: Sort n Ship store art', vi: 'Hình store của Goods Match: Sort n Ship' },
     tone: 'blue',
@@ -205,11 +205,9 @@ export const PROJECTS: Project[] = [
       { label: UI.engine, value: 'Unity · C#' },
       { label: UI.duration, value: { en: 'May 2024 – Jan 2025', vi: '05/2024 – 01/2025' } },
     ],
-    links: [
-      { label: { en: 'Get it on Google Play', vi: 'Tải trên Google Play' }, href: 'https://play.google.com/store/apps/details?id=com.goods.sort.match3.puzzle', primary: true },
-    ],
+    links: [],
     overview: {
-      en: 'My first shipped game, built as a partner developer with Mopa Games: a casual sort-and-match puzzle on Google Play. I handled the development from core systems and gameplay through to publishing, with support from a mentor.',
+      en: 'My first shipped game, built as a partner developer with Mopa Games: a casual sort-and-match puzzle released on Google Play. I handled the development from core systems and gameplay through to publishing, with support from a mentor.',
       vi: 'Game đầu tiên mình phát hành, làm với vai trò partner developer cùng Mopa Games: một game puzzle sắp xếp và ghép đồ trên Google Play. Mình đảm nhận phần phát triển từ hệ thống core, gameplay đến publish, có mentor hỗ trợ.',
     },
     lists: [
@@ -217,10 +215,11 @@ export const PROJECTS: Project[] = [
         { en: 'Core systems and puzzle gameplay', vi: 'Hệ thống core và gameplay puzzle' },
         { en: 'Game feel and UX polish through iteration', vi: 'Trau chuốt cảm giác chơi và UX qua nhiều vòng lặp' },
         { en: 'Build and publishing to Google Play', vi: 'Build và publish lên Google Play' },
-        { en: 'Live updates within the publishing pipeline', vi: 'Cập nhật bản live theo quy trình phát hành' },
+        { en: 'Updates within the publishing pipeline', vi: 'Cập nhật bản phát hành theo quy trình' },
       ] },
     ],
     gallery: [],
+    note: { en: 'The game has since been retired from Google Play — the image shows its store page while it was live.', vi: 'Game hiện đã ngừng phát hành trên Google Play — hình là trang store khi game còn hoạt động.' },
   },
   {
     slug: 'shooting-game',

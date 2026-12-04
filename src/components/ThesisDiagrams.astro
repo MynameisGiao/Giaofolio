@@ -1,0 +1,119 @@
+---
+// Thesis figures redrawn in the site's style (system architecture + FSMs).
+interface Props { kind: 'system' | 'enemy' | 'unit'; lang: 'en' | 'vi' }
+const { kind, lang } = Astro.props;
+const L = (en: string, vi: string) => (lang === 'en' ? en : vi);
+const NAVY = '#10204F', LINE = '#7C93E8', MUTED = '#5A6890';
+---
+{kind === 'system' && (
+  <svg viewBox="0 0 560 560" role="img" aria-label={L('System architecture after integrating Q-Learning', 'Kiến trúc hệ thống sau khi tích hợp Q-Learning')} class="diagram">
+    <defs>
+      <marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={LINE} /></marker>
+      <linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A72FF" /><stop offset="1" stop-color="#7B6BFF" /></linearGradient>
+    </defs>
+    <g fill="none" stroke={LINE} stroke-width="2.5" marker-end="url(#ah-s)">
+      <path d="M280 76 V112" />
+      <path d="M280 172 V192 H140 V214" />
+      <path d="M280 192 H420 V214" />
+      <path d="M140 274 V296 H240 V318" />
+      <path d="M420 274 V296 H320 V318" />
+      <path d="M392 348 H418" />
+      <path d="M418 362 H392" />
+      <path d="M280 378 V414" />
+      <path d="M168 444 H40 V46 H166" stroke-dasharray="6 6" />
+    </g>
+    <text x="30" y="250" fill={MUTED} font-size="13" font-weight="600" transform="rotate(-90 30 250)" text-anchor="middle">{L('start next wave', 'bắt đầu wave mới')}</text>
+    <g font-family="inherit">
+      <rect x="170" y="16" width="220" height="60" rx="16" fill="#fff" stroke="#C9D8FF" stroke-width="2" />
+      <text x="280" y="42" text-anchor="middle" font-weight="800" font-size="16" fill={NAVY}>MissionManager</text>
+      <text x="280" y="62" text-anchor="middle" font-size="12" fill={MUTED}>{L('waves · spawns · base HP', 'wave · spawn · HP căn cứ')}</text>
+
+      <rect x="150" y="112" width="260" height="60" rx="16" fill="#fff" stroke="#C9D8FF" stroke-width="2" />
+      <text x="280" y="138" text-anchor="middle" font-weight="800" font-size="16" fill={NAVY}>PlayerPerformanceTracker</text>
+      <text x="280" y="158" text-anchor="middle" font-size="12" fill={MUTED}>{L('HP left · clear time · units lost', 'HP còn · thời gian clear · unit mất')}</text>
+
+      <rect x="50" y="214" width="180" height="60" rx="16" fill="#FFF1E4" stroke="#FFD2A8" stroke-width="2" />
+      <text x="140" y="240" text-anchor="middle" font-weight="800" font-size="15" fill={NAVY}>StateEvaluator</text>
+      <text x="140" y="260" text-anchor="middle" font-size="12" fill={MUTED}>{L('performance → state', 'hiệu suất → state')}</text>
+
+      <rect x="330" y="214" width="180" height="60" rx="16" fill="#ECE6FF" stroke="#D4C6FF" stroke-width="2" />
+      <text x="420" y="240" text-anchor="middle" font-weight="800" font-size="15" fill={NAVY}>RewardCalculator</text>
+      <text x="420" y="260" text-anchor="middle" font-size="12" fill={MUTED}>{L('score the last action', 'chấm điểm action vừa rồi')}</text>
+
+      <rect x="168" y="318" width="224" height="60" rx="16" fill="url(#gq)" />
+      <text x="280" y="344" text-anchor="middle" font-weight="800" font-size="16" fill="#fff">QLearningAgent</text>
+      <text x="280" y="364" text-anchor="middle" font-size="12" fill="#DCE4FF">{L('ε-greedy · update Q', 'ε-greedy · cập nhật Q')}</text>
+
+      <rect x="420" y="322" width="120" height="52" rx="14" fill="#10204F" />
+      <text x="480" y="345" text-anchor="middle" font-weight="800" font-size="14" fill="#FFC07A">Q-table</text>
+      <text x="480" y="363" text-anchor="middle" font-size="11" fill="#DCE4FF">3 × 4 · JSON</text>
+
+      <rect x="168" y="414" width="224" height="60" rx="16" fill="#fff" stroke="#C9D8FF" stroke-width="2" />
+      <text x="280" y="440" text-anchor="middle" font-weight="800" font-size="16" fill={NAVY}>DifficultyAction</text>
+      <text x="280" y="460" text-anchor="middle" font-size="12" fill={MUTED}>{L('spawn count · spawn timing', 'số quái · nhịp spawn')}</text>
+    </g>
+    <g font-size="11" font-weight="700" fill={MUTED}>
+      <text x="290" y="100">{L('wave ends', 'wave kết thúc')}</text>
+      <text x="420" y="388" text-anchor="middle">{L('read / write', 'đọc / ghi')}</text>
+    </g>
+    <g font-size="12" font-weight="700">
+      {['Keep', 'IncreaseSpawn', 'DecreaseSpawn', 'TightenSpawn'].map((a, i) => (
+        <g transform={`translate(${74 + i * 106} 500)`}><rect width="98" height="30" rx="15" fill="#E3EBFF" /><text x="49" y="20" text-anchor="middle" fill="#2457F5">{a}</text></g>
+      ))}
+    </g>
+  </svg>
+)}
+
+{kind === 'enemy' && (
+  <svg viewBox="0 0 440 360" role="img" aria-label={L('Enemy finite state machine', 'Máy trạng thái hữu hạn của enemy')} class="diagram">
+    <defs><marker id="ah-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={LINE} /></marker></defs>
+    <g fill="none" stroke={LINE} stroke-width="2.5" marker-end="url(#ah-e)">
+      <path d="M220 62 V104" />
+      <path d="M160 146 Q110 160 104 196" />
+      <path d="M118 196 Q150 168 176 152" stroke-dasharray="5 5" />
+      <path d="M280 146 Q330 160 336 196" />
+      <path d="M104 252 Q120 300 176 314" />
+      <path d="M336 252 Q320 300 264 314" />
+    </g>
+    <g font-size="11" font-weight="700" fill={MUTED}>
+      <text x="228" y="88">{L('spawned', 'đã spawn')}</text>
+      <text x="30" y="160">{L('unit in range', 'gặp unit')}</text>
+      <text x="150" y="196">{L('unit gone', 'unit chết')}</text>
+      <text x="330" y="160">{L('reached base', 'tới căn cứ')}</text>
+      <text x="196" y="292">HP ≤ 0</text>
+    </g>
+    <g text-anchor="middle" font-weight="800" font-size="15">
+      <rect x="160" y="14" width="120" height="48" rx="24" fill="#E3EBFF" /><text x="220" y="44" fill="#2457F5">Start</text>
+      <rect x="160" y="104" width="120" height="48" rx="16" fill="#fff" stroke="#C9D8FF" stroke-width="2" /><text x="220" y="134" fill={NAVY}>Move</text>
+      <rect x="40" y="196" width="128" height="56" rx="16" fill="#FFF1E4" stroke="#FFD2A8" stroke-width="2" /><text x="104" y="229" fill={NAVY}>AttackUnit</text>
+      <rect x="272" y="196" width="128" height="56" rx="16" fill="#ECE6FF" stroke="#D4C6FF" stroke-width="2" /><text x="336" y="229" fill={NAVY}>AttackBase</text>
+      <rect x="160" y="300" width="120" height="48" rx="24" fill="#10204F" /><text x="220" y="330" fill="#FFC07A">Dead</text>
+    </g>
+  </svg>
+)}
+
+{kind === 'unit' && (
+  <svg viewBox="0 0 440 360" role="img" aria-label={L('Unit finite state machine', 'Máy trạng thái hữu hạn của unit')} class="diagram">
+    <defs><marker id="ah-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={LINE} /></marker></defs>
+    <g fill="none" stroke={LINE} stroke-width="2.5" marker-end="url(#ah-u)">
+      <path d="M160 92 Q220 60 278 92" />
+      <path d="M278 128 Q220 160 162 128" stroke-dasharray="5 5" />
+      <path d="M100 140 Q110 260 176 300" />
+      <path d="M340 140 Q330 260 264 300" />
+    </g>
+    <g font-size="11" font-weight="700" fill={MUTED}>
+      <text x="220" y="56" text-anchor="middle">{L('enemy in range', 'địch trong tầm')}</text>
+      <text x="220" y="172" text-anchor="middle">{L('enemy gone', 'hết địch')}</text>
+      <text x="196" y="268">HP ≤ 0</text>
+    </g>
+    <g text-anchor="middle" font-weight="800" font-size="16">
+      <rect x="40" y="84" width="120" height="56" rx="16" fill="#E3EBFF" /><text x="100" y="117" fill="#2457F5">Guard</text>
+      <rect x="280" y="84" width="120" height="56" rx="16" fill="#FFF1E4" stroke="#FFD2A8" stroke-width="2" /><text x="340" y="117" fill={NAVY}>Attack</text>
+      <rect x="160" y="296" width="120" height="48" rx="24" fill="#10204F" /><text x="220" y="326" fill="#FFC07A">Dead</text>
+    </g>
+  </svg>
+)}
+
+<style>
+  .diagram { width: 100%; height: auto; font-family: var(--font-body); }
+</style>
