@@ -124,7 +124,7 @@ const contacts = [
   .btn.sm { min-height: 42px; padding: 8px 18px; border-radius: 14px; font-size: 15px; }
 
   .sheet {
-    width: 210mm; max-width: 100%; min-height: 297mm; background: #fff; color: #1d2747;
+    width: 210mm; max-width: 100%; min-height: 297mm; background: var(--surface-solid); color: var(--navy);
     padding: 13mm 14mm 12mm; border-radius: 6px; box-shadow: var(--shadow-soft);
     font-size: 10pt; line-height: 1.42; box-sizing: border-box;
   }
@@ -133,7 +133,7 @@ const contacts = [
   .role { margin: 4px 0 0; font-weight: 700; color: var(--cobalt); font-size: 12.5pt; }
   .cv-head :global(.cv-bip) { width: 15mm; flex: none; }
   .contacts { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 9.3pt; }
-  .contacts a { color: #1d2747; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .contacts a { color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   .ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: var(--cobalt); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
   section { margin-top: 11px; }
@@ -150,7 +150,7 @@ const contacts = [
   .games { font-size: 9.3pt; color: var(--ink); }
   .games strong { color: var(--navy); }
   .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
-  .projects p { font-size: 9.3pt; color: #2d3a63; }
+  .projects p { font-size: 9.3pt; color: var(--ink); }
   .plink { color: var(--cobalt); font-weight: 700; text-decoration: none; font-size: 8.8pt; white-space: nowrap; }
   .two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; }
   .chips { list-style: none; padding: 0; margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 5px; }
@@ -174,6 +174,8 @@ const contacts = [
 
   @media print {
     @page { size: A4; margin: 0; }
+    /* The PDF is always the light version */
+    :global(:root) { color-scheme: light; --navy: #10204f; --ink: #46557f; --muted: #5a6890; --cobalt: #2457f5; --cobalt-dark: #1c3fcc; --orange-ink: #a64b00; --violet-ink: #5b44d6; --sky: #e3ebff; --surface-solid: #fff; }
     :global(html), :global(body) { background: #fff !important; }
     :global(.nav-wrap), :global(footer), :global(.skip), .cv-bar { display: none !important; }
     .cv-page { padding: 0; display: block; }
