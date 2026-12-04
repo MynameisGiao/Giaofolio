@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --navy: #10204f;
   --ink: #46557f;
   --muted: #5a6890;
@@ -70,6 +70,7 @@ p { margin: 0; }
 /* Dark theme — follows the device setting. Neutral charcoal, accents used sparingly. */
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --navy: #ededf0;
     --ink: #b4b5bd;
     --muted: #84858e;
