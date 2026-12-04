@@ -175,7 +175,7 @@ const contacts = [
   @media print {
     @page { size: A4; margin: 0; }
     /* The PDF is always the light version */
-    :global(:root) { color-scheme: light; --navy: #10204f; --ink: #46557f; --muted: #5a6890; --cobalt: #2457f5; --cobalt-dark: #1c3fcc; --orange-ink: #a64b00; --violet-ink: #5b44d6; --sky: #e3ebff; --surface-solid: #fff; }
+    :global(html), :global(html.dark) { color-scheme: light; --navy: #10204f; --ink: #46557f; --muted: #5a6890; --cobalt: #2457f5; --cobalt-dark: #1c3fcc; --orange-ink: #a64b00; --violet-ink: #5b44d6; --sky: #e3ebff; --surface-solid: #fff; }
     :global(html), :global(body) { background: #fff !important; }
     :global(.nav-wrap), :global(footer), :global(.skip), .cv-bar { display: none !important; }
     .cv-page { padding: 0; display: block; }

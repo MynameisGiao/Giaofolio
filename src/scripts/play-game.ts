@@ -1,7 +1,7 @@
 // Play mode: "Bip collects the cards" — a tiny DOM platformer, loaded only when someone presses Play.
 import { BIP } from '../components/bip-svgs';
 
-export type PlayCard = { id: string; title: string; cat: string; text: string; img: string; href: string; tone: string };
+export type PlayCard = { id: string; title: string; cat: string; text: string; img: string; href: string; tone: string; overview: string; bullets: string[]; meta: [string, string][]; links: { label: string; href: string }[] };
 export type PlayData = {
   lang: 'en' | 'vi';
   cv: string;
@@ -358,6 +358,8 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
     view.focus();
   }
 
+  const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
   function showCard(c: PlayCard) {
     const last = got.size === data.cards.length;
     openModal(`
@@ -367,28 +369,57 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
         <h2>${c.title}</h2>
         <p class="pm-text">${c.text}</p>
         <div class="pm-btns">
-          <a class="btn btn-primary" href="${c.href}" target="_blank" rel="noopener">${t.details} ↗</a>
+          <button type="button" class="btn btn-primary" data-detail>${t.details}</button>
           <button type="button" class="btn pm-soft" data-focus data-next>${last ? t.finish : '▶ ' + t.cont}</button>
         </div>
       </div>`, 'card');
+    modal.querySelector('[data-detail]')!.addEventListener('click', () => showDetail(c, () => showCard(c), last ? t.finish : '▶ ' + t.cont, () => { closeModal(); if (last) win(); else paused = false; }));
     modal.querySelector('[data-next]')!.addEventListener('click', () => {
       closeModal();
       if (last) win(); else paused = false;
     });
   }
 
+  // Project details shown inside the game, so players never leave the level.
+  function showDetail(c: PlayCard, back: () => void, nextLabel: string, next: () => void) {
+    const meta = c.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const bullets = c.bullets.map((b) => `<li>${esc(b)}</li>`).join('');
+    const links = c.links.map((l) => `<a class="pm-chip-link" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+    openModal(`
+      <div class="pm-d-cover" style="background-image:url('${c.img}')"><span class="tag t-${c.tone}">${c.cat}</span></div>
+      <div class="pm-d-body">
+        <h2>${c.title}</h2>
+        ${meta ? `<dl class="pm-d-meta">${meta}</dl>` : ''}
+        <p class="pm-text">${esc(c.overview)}</p>
+        ${bullets ? `<ul class="pm-d-list">${bullets}</ul>` : ''}
+        ${links ? `<div class="pm-d-links">${links}</div>` : ''}
+        <a class="pm-d-full" href="${c.href}" target="_blank" rel="noopener">${t.fullPage} ↗</a>
+      </div>
+      <div class="pm-d-foot">
+        <button type="button" class="btn pm-soft" data-back>← ${t.backTo}</button>
+        <button type="button" class="btn btn-primary" data-focus data-next>${nextLabel}</button>
+      </div>`, 'detail');
+    modal.querySelector('[data-back]')!.addEventListener('click', back);
+    modal.querySelector('[data-next]')!.addEventListener('click', next);
+  }
+
   function win() {
     done = true;
     paused = true;
     beep([523, 659, 784, 1047], 0.12);
-    const minis = data.cards.map((c, i) => `<a class="pm-m" href="${c.href}" target="_blank" rel="noopener" style="--r:${[-4, 3, -2, 4, -3, 2, -4][i]}deg" title="${c.title}"><img src="${c.img}" alt="${c.title}" loading="lazy"></a>`).join('');
-    const confetti = reduce ? '' : Array.from({ length: 26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.12}s;--c:${['#FF9A3C', '#2457F5', '#7B6BFF', '#FFD45C'][i % 4]}"></i>`).join('');
+    renderWin(true);
+  }
+
+  function renderWin(first: boolean) {
+    const minis = data.cards.map((c, i) => `<button type="button" class="pm-m" data-i="${i}" style="--r:${[-4, 3, -2, 4, -3, 2, -4][i]}deg" title="${esc(c.title)}"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy"></button>`).join('');
+    const confetti = reduce || !first ? '' : Array.from({ length: 26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.12}s;--c:${['#FF9A3C', '#2457F5', '#7B6BFF', '#FFD45C'][i % 4]}"></i>`).join('');
     openModal(`
       <div class="pm-confetti" aria-hidden="true">${confetti}</div>
       <div class="pm-cheer">${BIP.cheer.replaceAll('__U__', uid())}</div>
       <p class="pm-label">Achievement unlocked</p>
       <h2>${t.winTitle}</h2>
       <p class="pm-text">${t.winText.replaceAll('{n}', String(data.cards.length)).replace('{t}', fmt(elapsed))}</p>
+      <p class="pm-hint-small">${t.tapCard}</p>
       <div class="pm-minis">${minis}</div>
       <div class="pm-btns center">
         <a class="btn btn-primary" href="${data.cv}" download data-focus>⬇ ${t.cv}</a>
@@ -396,6 +427,10 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
         <button type="button" class="btn pm-soft" data-again>↻ ${t.again}</button>
       </div>`, 'win');
     live.textContent = t.winTitle;
+    modal.querySelectorAll<HTMLElement>('.pm-m').forEach((m) => m.addEventListener('click', () => {
+      const c = data.cards[Number(m.dataset.i)];
+      showDetail(c, () => renderWin(false), '✦ ' + t.collection, () => renderWin(false));
+    }));
     modal.querySelector('[data-close]')!.addEventListener('click', close);
     modal.querySelector('[data-again]')!.addEventListener('click', () => {
       closeModal();

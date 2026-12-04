@@ -14,10 +14,15 @@ const items = [
     <ul class="links" id="nav-links">
       {items.map(([id, label]) => <li><a href={`${home}#${id}`}>{tr(label, lang)}</a></li>)}
       <li class="only-mobile"><a href={`${home}#contact`}>{tr(UI.nav.talk, lang)}</a></li>
+      <li class="only-mobile"><button class="menu-theme" type="button" data-theme-toggle><span class="t-dark">🌙 {lang === 'en' ? 'Dark theme' : 'Giao diện tối'}</span><span class="t-light">☀️ {lang === 'en' ? 'Light theme' : 'Giao diện sáng'}</span></button></li>
     </ul>
     <div class="actions">
       <button class="play-ico" type="button" data-play aria-label={lang === 'en' ? 'Play with Bip' : 'Chơi cùng Bíp'} title={lang === 'en' ? 'Play with Bip' : 'Chơi cùng Bíp'}>
         <svg viewBox="-36 -18 72 40" width="30" height="17" aria-hidden="true"><path d="M-28 -10 Q-28 -14 -22 -14 L22 -14 Q28 -14 28 -10 L32 8 Q34 18 24 18 Q16 18 12 8 L-12 8 Q-16 18 -24 18 Q-34 18 -32 8 Z" fill="#1B2350" stroke="#10204F" stroke-width="3" stroke-linejoin="round"/><rect x="-21" y="-5" width="12" height="4" rx="1.5" fill="#6E9BFF"/><rect x="-17" y="-9" width="4" height="12" rx="1.5" fill="#6E9BFF"/><circle cx="14" cy="-6" r="3.6" fill="#FF9A3C" stroke="#fff" stroke-width="1.2"/><circle cx="21" cy="-0.5" r="3.6" fill="#FFD45C" stroke="#fff" stroke-width="1.2"/></svg>
+      </button>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label={lang === 'en' ? 'Switch light / dark theme' : 'Đổi giao diện sáng / tối'} title={lang === 'en' ? 'Light / dark' : 'Sáng / tối'}>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <div class="lang" role="group" aria-label="Language">
         <a href={lang === 'en' ? undefined : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
@@ -32,6 +37,10 @@ const items = [
 </header>
 
 <script>
+  document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    (window as any).__setTheme?.(next);
+  }));
   const btn = document.querySelector<HTMLButtonElement>('.burger');
   const list = document.getElementById('nav-links');
   btn?.addEventListener('click', () => {
@@ -58,6 +67,13 @@ const items = [
   .lang a { min-width: 40px; min-height: 36px; display: grid; place-items: center; border-radius: 999px; color: var(--muted); text-decoration: none; }
   .lang a[aria-current] { background: var(--surface-solid); color: var(--cobalt); box-shadow: 0 2px 6px rgba(36, 64, 160, .15); }
   .talk { min-height: 44px; padding: 10px 18px; }
+  .theme-btn { width: 40px; height: 40px; border-radius: 12px; border: 0; display: grid; place-items: center; background: var(--bg); color: var(--navy); cursor: pointer; transition: transform .2s ease; }
+  .theme-btn:hover { transform: rotate(-12deg); }
+  .theme-btn .i-sun, :global(html.dark) .theme-btn .i-moon { display: none; }
+  :global(html.dark) .theme-btn .i-sun { display: block; color: #ffc27e; }
+  .menu-theme { width: 100%; text-align: left; padding: 14px 16px; font: inherit; font-weight: 600; font-size: 16px; color: var(--navy); background: none; border: 0; border-radius: 999px; cursor: pointer; }
+  .menu-theme .t-light, :global(html.dark) .menu-theme .t-dark { display: none; }
+  :global(html.dark) .menu-theme .t-light { display: inline; }
   .play-ico { width: 44px; height: 44px; border-radius: 14px; border: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #ffc27e, #ff7e22); box-shadow: 0 4px 0 #c75a10; cursor: pointer; transition: transform .2s ease; }
   .play-ico:hover { transform: translateY(-2px) rotate(-6deg); }
   .play-ico:active { transform: translateY(2px); box-shadow: 0 2px 0 #c75a10; }
@@ -67,10 +83,10 @@ const items = [
     .talk { display: none; }
     .burger { display: inline-flex; }
     .only-mobile { display: block; }
-    .links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; background: var(--surface-strong); border-radius: 20px; padding: 10px; box-shadow: var(--shadow-soft); }
+    .links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; background: var(--surface-solid); border: 1px solid var(--surface-border); border-radius: 20px; padding: 10px; box-shadow: var(--shadow-soft); }
     .links.open { display: flex; }
     .links a { padding: 14px 16px; font-size: 16px; }
   }
-  @media (max-width: 520px) { .actions { gap: 6px; } .play-ico { width: 40px; height: 40px; } .lang a { min-width: 34px; } .nav { gap: 8px; } }
+  @media (max-width: 520px) { .theme-btn { display: none; } .actions { gap: 6px; } .play-ico { width: 40px; height: 40px; } .lang a { min-width: 34px; } .nav { gap: 8px; } }
   @media (max-width: 380px) { .brand { font-size: 20px; } .brand :global(.brand-bip) { width: 32px; height: 36px; } }
 </style>

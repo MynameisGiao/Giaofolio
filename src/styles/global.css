@@ -68,8 +68,7 @@ p { margin: 0; }
 .tag-tone { background: var(--tone-chip); color: var(--tone-ink); }
 
 /* Dark theme — follows the device setting. Neutral charcoal, accents used sparingly. */
-@media (prefers-color-scheme: dark) {
-  :root {
+html.dark {
     color-scheme: dark;
     --navy: #ededf0;
     --ink: #b4b5bd;
@@ -97,13 +96,12 @@ p { margin: 0; }
     --glow-a: rgba(142, 170, 255, .10);
     --glow-b: rgba(255, 154, 60, .06);
   }
-  .tone-orange { --tone-bg: linear-gradient(160deg, rgba(255, 154, 60, .18), rgba(255, 154, 60, .03)); --tone-chip: rgba(255, 154, 60, .14); }
-  .tone-blue { --tone-bg: linear-gradient(160deg, rgba(142, 170, 255, .18), rgba(142, 170, 255, .03)); --tone-chip: rgba(142, 170, 255, .14); }
-  .tone-purple { --tone-bg: linear-gradient(160deg, rgba(169, 157, 255, .18), rgba(169, 157, 255, .03)); --tone-chip: rgba(169, 157, 255, .14); }
-  .frame { background: #0d0e10; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
-  .glass { backdrop-filter: none; }
-  .btn-primary { box-shadow: none; }
-}
+  html.dark .tone-orange { --tone-bg: linear-gradient(160deg, rgba(255, 154, 60, .18), rgba(255, 154, 60, .03)); --tone-chip: rgba(255, 154, 60, .14); }
+  html.dark .tone-blue { --tone-bg: linear-gradient(160deg, rgba(142, 170, 255, .18), rgba(142, 170, 255, .03)); --tone-chip: rgba(142, 170, 255, .14); }
+  html.dark .tone-purple { --tone-bg: linear-gradient(160deg, rgba(169, 157, 255, .18), rgba(169, 157, 255, .03)); --tone-chip: rgba(169, 157, 255, .14); }
+  html.dark .frame { background: #0d0e10; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
+  html.dark .glass { backdrop-filter: none; }
+  html.dark .btn-primary { box-shadow: none; }
 
 .section { padding-block: clamp(56px, 8vw, 96px); }
 .section-title { font-size: clamp(32px, 5vw, 46px); display: flex; align-items: center; gap: 14px; margin-bottom: clamp(24px, 4vw, 36px); }

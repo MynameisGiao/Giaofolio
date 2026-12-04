@@ -17,7 +17,25 @@ const altLang: Lang = lang === 'en' ? 'vi' : 'en';
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script is:inline>document.documentElement.classList.add('js')</script>
+  <script is:inline>
+    (function () {
+      var d = document.documentElement, saved = null;
+      d.classList.add('js');
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var apply = function (t) {
+        d.classList.toggle('dark', t === 'dark');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#131417' : '#eef3ff');
+      };
+      apply(saved || (mq.matches ? 'dark' : 'light'));
+      mq.addEventListener && mq.addEventListener('change', function (e) {
+        var s = null; try { s = localStorage.getItem('theme'); } catch (x) {}
+        if (!s) apply(e.matches ? 'dark' : 'light');
+      });
+      window.__setTheme = function (t) { try { localStorage.setItem('theme', t); } catch (e) {} apply(t); };
+    })();
+  </script>
   <title>{fullTitle}</title>
   <meta name="description" content={desc} />
   <link rel="canonical" href={canonical} />
@@ -26,8 +44,7 @@ const altLang: Lang = lang === 'en' ? 'vi' : 'en';
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={desc} />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#eef3ff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#eef3ff" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
