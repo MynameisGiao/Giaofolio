@@ -95,3 +95,12 @@ p { margin: 0; }
 .bip .bp rect:nth-child(2){animation-delay:.4s}.bip .bp rect:nth-child(3){animation-delay:.8s}.bip .bp rect:nth-child(4){animation-delay:1.2s}
 @keyframes bip-px{0%{transform:translateY(6px);opacity:0}30%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.bip,.bip *{animation:none!important}}
+/* Scroll reveal (only when JS is running, so content never stays hidden) */
+@keyframes rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+.js [data-reveal]:not(.in) { opacity: 0; }
+.js [data-reveal].in { animation: rise .75s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal]:not(.in) { opacity: 1; } .js [data-reveal].in { animation: none; } }
+/* Soft drifting sparkles */
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; transform-origin: center; }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.7) rotate(25deg); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }

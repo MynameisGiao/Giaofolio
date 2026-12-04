@@ -16,6 +16,7 @@ const altLang: Lang = lang === 'en' ? 'vi' : 'en';
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <title>{fullTitle}</title>
   <meta name="description" content={desc} />
   <link rel="canonical" href={canonical} />
@@ -54,12 +55,33 @@ const altLang: Lang = lang === 'en' ? 'vi' : 'en';
     // Bip cheers (heart eyes) while a project card is hovered or focused.
     const bips = document.querySelectorAll<HTMLElement>('[data-bip].bip-reactive');
     const setMood = (m: string) => bips.forEach((b) => (m ? (b.dataset.mood = m) : delete b.dataset.mood));
+    // Debounced so moving between cards doesn't flicker between poses.
+    let moodTimer: number | undefined;
+    const enter = () => { clearTimeout(moodTimer); setMood('love'); };
+    const leave = () => { clearTimeout(moodTimer); moodTimer = window.setTimeout(() => setMood(''), 280); };
     document.querySelectorAll<HTMLElement>('[data-react]').forEach((el) => {
-      el.addEventListener('pointerenter', () => setMood('love'));
-      el.addEventListener('pointerleave', () => setMood(''));
-      el.addEventListener('focusin', () => setMood('love'));
-      el.addEventListener('focusout', () => setMood(''));
+      el.addEventListener('pointerenter', enter);
+      el.addEventListener('pointerleave', leave);
+      el.addEventListener('focusin', enter);
+      el.addEventListener('focusout', leave);
     });
+    // Scroll reveal: fade + rise in as blocks enter the viewport, staggered within a group.
+    const targets = document.querySelectorAll<HTMLElement>(
+      '.section-title, .tools-sub, .exp-item, .about, .thesis, .grid-cards > *, .stack, .contact, .meta, .block > h2, .steps > li, .list-card, .gallery > figure, .next, .note, .t-meta, .t-sec > *, .loop > li, .three > *, .figrow > *, .forms > figure, .two-col > *, .to-game, .head-media'
+    );
+    if ('IntersectionObserver' in window && !reduce) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement;
+          const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute('data-reveal')) : [];
+          el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 0.08}s`);
+          el.classList.add('in');
+          io.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      targets.forEach((el) => { el.setAttribute('data-reveal', ''); io.observe(el); });
+    }
   </script>
 </body>
 </html>

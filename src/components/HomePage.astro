@@ -38,7 +38,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
     </a>
     <Bip pose="wave" reactive class="hero-bip" label="Bip, the Giaofolio robot mascot" />
     <span class="bubble glass" aria-hidden="true">{tr(UI.pickCard, lang)}</span>
-    <svg class="star" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#FF9A3C" /></svg>
+    <svg class="star twinkle" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#FF9A3C" /></svg>
   </div>
 </section>
 
@@ -129,6 +129,11 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
 <style>
   /* Hero */
   .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 48px); align-items: center; padding-top: clamp(24px, 5vw, 56px); padding-bottom: clamp(48px, 7vw, 90px); }
+  .hero-text > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-text > :nth-child(2) { animation-delay: .08s; } .hero-text > :nth-child(3) { animation-delay: .16s; } .hero-text > :nth-child(4) { animation-delay: .24s; }
+  .hero-visual { animation: pop .9s cubic-bezier(.2,.8,.2,1.1) .15s both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(16px); } }
+  @media (prefers-reduced-motion: reduce) { .hero-text > *, .hero-visual { animation: none; } }
   .glow { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
   .g1 { left: -140px; top: -80px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(150, 185, 255, .55), rgba(150, 185, 255, 0) 70%); }
   .g2 { right: -120px; top: 0; width: 620px; height: 620px; background: radial-gradient(circle, rgba(190, 170, 255, .5), rgba(190, 170, 255, 0) 70%); }
@@ -145,14 +150,14 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
   .hc strong { font-family: var(--font-display); font-size: clamp(15px, 1.6vw, 20px); display: block; padding: 8px 6px 2px; line-height: 1.1; }
   .hc .frame { aspect-ratio: 16 / 9.5; padding: 5px; border-radius: 16px; }
   .hc .frame img { border-radius: 11px; }
-  .hc-main { left: 24%; top: 4%; width: 68%; transform: rotate(3deg); z-index: 2; }
+  .hc-main { left: 31%; top: 9%; width: 66%; transform: rotate(3deg); z-index: 2; }
   .hc-cap { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 6px 4px; }
   .hc-cap strong { padding: 0; }
   .hc-cap div span { font-size: 13px; color: var(--muted); }
-  .hc-left { left: 0; top: 60%; width: 46%; transform: rotate(-7deg); z-index: 3; }
-  .hc-right { left: 52%; top: 64%; width: 43%; transform: rotate(6deg); z-index: 3; }
-  .hero-visual :global(.hero-bip) { position: absolute; left: -2%; top: -6%; width: 27%; aspect-ratio: 240 / 285; z-index: 1; }
-  .bubble { position: absolute; left: 19%; top: -2%; z-index: 4; border-radius: 14px 14px 14px 4px; padding: 6px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .hc-left { left: 0; top: 61%; width: 46%; transform: rotate(-7deg); z-index: 3; }
+  .hc-right { left: 54%; top: 65%; width: 43%; transform: rotate(6deg); z-index: 3; }
+  .hero-visual :global(.hero-bip) { position: absolute; left: -3%; top: 1%; width: 25%; aspect-ratio: 240 / 285; z-index: 1; }
+  .bubble { position: absolute; left: 4%; top: -7%; z-index: 4; border-radius: 14px 14px 14px 4px; padding: 6px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }
   .star { position: absolute; right: -2%; top: 44%; width: 7%; height: auto; }
   @media (hover: hover) and (pointer: fine) { .hc:hover { transform: translateY(-8px) rotate(0deg); z-index: 5; } }
 

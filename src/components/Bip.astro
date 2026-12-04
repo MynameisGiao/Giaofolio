@@ -20,8 +20,9 @@ const svg = (p: string) => BIP[p].replaceAll('__U__', uid());
   .bip { position: relative; }
   .bip .pose, .bip .pose svg { width: 100%; height: 100%; }
   .bip .pose svg { overflow: visible; }
-  .bip-reactive .pose-love { position: absolute; inset: 0; opacity: 0; transform: scale(.9) translateY(6px); transition: opacity .2s ease, transform .25s ease; }
-  .bip-reactive .pose-main { transition: opacity .2s ease; }
-  .bip-reactive[data-mood='love'] .pose-love { opacity: 1; transform: none; }
-  .bip-reactive[data-mood='love'] .pose-main { opacity: 0; }
+  .bip-reactive .pose { transition: opacity .35s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1); will-change: opacity, transform; }
+  .bip-reactive .pose-love { position: absolute; inset: 0; opacity: 0; transform: translateY(8px) scale(.96); }
+  .bip-reactive[data-mood='love'] .pose-love { opacity: 1; transform: translateY(-6px); }
+  .bip-reactive[data-mood='love'] .pose-main { opacity: 0; transform: translateY(-6px) scale(.98); }
+  @media (prefers-reduced-motion: reduce) { .bip-reactive .pose { transition: opacity .2s linear; transform: none !important; } }
 </style>
