@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Loader from '../components/Loader.astro';
+import PlayMode from '../components/PlayMode.astro';
 import { UI, tr, type Lang } from '../data/site';
 interface Props { lang: Lang; title?: string; description?: string; altPath: string; loader?: boolean }
 const { lang, title, description, altPath, loader = false } = Astro.props;
@@ -37,6 +38,7 @@ const altLang: Lang = lang === 'en' ? 'vi' : 'en';
   <Nav lang={lang} altPath={altPath} />
   <main id="main"><slot /></main>
   <Footer lang={lang} />
+  <PlayMode lang={lang} />
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;

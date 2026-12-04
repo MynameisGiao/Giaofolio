@@ -1,6 +1,6 @@
 ---
 import { BIP } from './bip-svgs';
-interface Props { pose?: 'idle' | 'wave' | 'love' | 'sad'; reactive?: boolean; class?: string; style?: string; label?: string }
+interface Props { pose?: 'idle' | 'wave' | 'love' | 'sad' | 'run' | 'jump' | 'cheer'; reactive?: boolean; class?: string; style?: string; label?: string }
 const { pose = 'idle', reactive = false, class: cls = '', style = '', label } = Astro.props;
 const uid = () => 'b' + Math.random().toString(36).slice(2, 8);
 const svg = (p: string) => BIP[p].replaceAll('__U__', uid());

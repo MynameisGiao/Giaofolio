@@ -39,6 +39,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
     </a>
     <Bip pose="wave" reactive class="hero-bip" label={lang === 'en' ? 'Bip, the Giaofolio robot mascot' : 'Bíp, linh vật robot của Giaofolio'} />
     <span class="bubble glass" aria-hidden="true">{tr(UI.pickCard, lang)}</span>
+    <button class="play-btn" type="button" data-play><span class="pb-ic" aria-hidden="true">▶</span><span class="pb-t">{lang === 'en' ? 'Play with Bip' : 'Chơi cùng Bíp'}</span></button>
     <svg class="star twinkle" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#FF9A3C" /></svg>
   </div>
 </section>
@@ -160,6 +161,10 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
   .hc-left { left: 0; top: 61%; width: 46%; transform: rotate(-7deg); z-index: 3; }
   .hc-right { left: 54%; top: 65%; width: 43%; transform: rotate(6deg); z-index: 3; }
   .hero-visual :global(.hero-bip) { position: absolute; left: -3%; top: 1%; width: 25%; aspect-ratio: 240 / 285; z-index: 1; }
+  .play-btn { position: absolute; left: 0%; top: 33%; z-index: 5; display: inline-flex; align-items: center; gap: 8px; border: 3px solid var(--navy); border-radius: 999px; padding: 6px 16px 6px 6px; font: 800 15px var(--font-display); color: #fff; background: linear-gradient(135deg, #ffb15a, #ff7e22); box-shadow: 0 5px 0 var(--navy); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; white-space: nowrap; }
+  .play-btn:hover { transform: translateY(-2px); }
+  .play-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--navy); }
+  .pb-ic { width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #ff7e22; display: grid; place-items: center; font-size: 12px; }
   .bubble { position: absolute; left: 4%; top: -7%; z-index: 4; border-radius: 14px 14px 14px 4px; padding: 6px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }
   .star { position: absolute; right: -2%; top: 44%; width: 7%; height: auto; }
   @media (hover: hover) and (pointer: fine) { .hc:hover { transform: translateY(-8px) rotate(0deg); z-index: 5; } }
@@ -228,6 +233,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
     .cv-link { margin-bottom: 18px; }
     .contact-links .btn { flex: 1 1 100%; font-size: 15px; }
     .bubble { font-size: 11px; padding: 4px 8px; }
+    .play-btn { padding: 4px; top: 30%; left: 4%; } .play-btn .pb-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .hc-cap .tag { display: none; }
   }
 </style>

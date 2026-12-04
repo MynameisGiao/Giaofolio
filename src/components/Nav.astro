@@ -16,6 +16,9 @@ const items = [
       <li class="only-mobile"><a href={`${home}#contact`}>{tr(UI.nav.talk, lang)}</a></li>
     </ul>
     <div class="actions">
+      <button class="play-ico" type="button" data-play aria-label={lang === 'en' ? 'Play with Bip' : 'Chơi cùng Bíp'} title={lang === 'en' ? 'Play with Bip' : 'Chơi cùng Bíp'}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v3.2a2.3 2.3 0 0 1-4.1 1.4L15.5 15h-7l-1.4 1.6A2.3 2.3 0 0 1 3 15.2V12a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M7.5 10.6v2.8M6.1 12h2.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.6" cy="11.2" r="1" fill="#fff"/><circle cx="17.4" cy="13" r="1" fill="#fff"/></svg>
+      </button>
       <div class="lang" role="group" aria-label="Language">
         <a href={lang === 'en' ? undefined : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
         <a href={lang === 'vi' ? undefined : altPath} aria-current={lang === 'vi' ? 'true' : undefined} lang="vi">VI</a>
@@ -55,6 +58,9 @@ const items = [
   .lang a { min-width: 40px; min-height: 36px; display: grid; place-items: center; border-radius: 999px; color: var(--muted); text-decoration: none; }
   .lang a[aria-current] { background: #fff; color: var(--cobalt); box-shadow: 0 2px 6px rgba(36, 64, 160, .15); }
   .talk { min-height: 44px; padding: 10px 18px; }
+  .play-ico { width: 44px; height: 44px; border-radius: 14px; border: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #ffb15a, #ff7e22); box-shadow: 0 4px 0 #c75a10; cursor: pointer; transition: transform .2s ease; }
+  .play-ico:hover { transform: translateY(-2px) rotate(-6deg); }
+  .play-ico:active { transform: translateY(2px); box-shadow: 0 2px 0 #c75a10; }
   .burger { display: none; width: 44px; height: 44px; border-radius: 14px; border: 0; color: #fff; align-items: center; justify-content: center; cursor: pointer; }
   .only-mobile { display: none; }
   @media (max-width: 920px) {
@@ -65,5 +71,6 @@ const items = [
     .links.open { display: flex; }
     .links a { padding: 14px 16px; font-size: 16px; }
   }
+  @media (max-width: 520px) { .actions { gap: 6px; } .play-ico { width: 40px; height: 40px; } .lang a { min-width: 34px; } .nav { gap: 8px; } }
   @media (max-width: 380px) { .brand { font-size: 20px; } .brand :global(.brand-bip) { width: 32px; height: 36px; } }
 </style>
