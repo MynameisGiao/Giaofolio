@@ -236,4 +236,9 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
     .play-btn { padding: 4px; top: 30%; left: 4%; } .play-btn .pb-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .hc-cap .tag { display: none; }
   }
+  @media (prefers-color-scheme: dark) {
+    .thesis, .contact { box-shadow: none; border: 1px solid rgba(255, 255, 255, .08); }
+    .thesis-glow, .contact-glow { opacity: .35; }
+    .now { box-shadow: none; }
+  }
 </style>

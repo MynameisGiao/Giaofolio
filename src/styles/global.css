@@ -67,39 +67,41 @@ p { margin: 0; }
 .tone-purple { --tone-bg: linear-gradient(135deg, #d4c6ff, #c6d7ff); --tone-chip: #ece6ff; --tone-ink: var(--violet-ink); }
 .tag-tone { background: var(--tone-chip); color: var(--tone-ink); }
 
-/* Dark theme — follows the device setting */
+/* Dark theme — follows the device setting. Neutral charcoal, accents used sparingly. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --navy: #e8edff;
-    --ink: #b9c4ea;
-    --muted: #8f9cc8;
-    --cobalt: #7fa2ff;
-    --cobalt-dark: #9db8ff;
-    --violet: #9d90ff;
+    --navy: #ededf0;
+    --ink: #b4b5bd;
+    --muted: #84858e;
+    --cobalt: #8eaaff;
+    --cobalt-dark: #a9bfff;
+    --violet: #a99dff;
     --orange-ink: #ffb067;
     --violet-ink: #c3b8ff;
-    --sky: #33438a;
-    --bg: #2a3672;
-    --grad-bg: linear-gradient(180deg, #1e2a62 0%, #222d68 45%, #2a2766 100%);
-    --shadow-soft: 0 24px 48px -24px rgba(8, 12, 40, .6), 0 2px 6px rgba(8, 12, 40, .2);
-    --shadow-lift: 0 34px 60px -24px rgba(8, 12, 40, .75);
-    --surface: rgba(50, 63, 128, .78);
-    --surface-strong: rgba(52, 66, 132, .96);
-    --surface-solid: #303d7e;
-    --surface-border: rgba(170, 190, 255, .22);
-    --band: rgba(40, 52, 110, .5);
-    --tint-orange: #553a2a;
-    --tint-purple: #42387e;
-    --line: #4a5cb0;
-    --outline: #9db0ff;
-    --glow-a: rgba(90, 130, 255, .45);
-    --glow-b: rgba(150, 120, 255, .4);
+    --sky: rgba(142, 170, 255, .12);
+    --bg: #222328;
+    --grad-bg: linear-gradient(180deg, #131417, #131417);
+    --grad-brand: radial-gradient(120% 160% at 100% 0%, rgba(96, 132, 255, .30), rgba(96, 132, 255, 0) 55%), linear-gradient(180deg, #1e1f24, #18191d);
+    --shadow-soft: 0 20px 40px -30px rgba(0, 0, 0, .7);
+    --shadow-lift: 0 30px 50px -28px rgba(0, 0, 0, .85);
+    --surface: #1a1b1f;
+    --surface-strong: #1f2025;
+    --surface-solid: #1a1b1f;
+    --surface-border: rgba(255, 255, 255, .07);
+    --band: transparent;
+    --tint-orange: rgba(255, 154, 60, .12);
+    --tint-purple: rgba(169, 157, 255, .12);
+    --line: rgba(255, 255, 255, .14);
+    --outline: #3a3b43;
+    --glow-a: rgba(142, 170, 255, .10);
+    --glow-b: rgba(255, 154, 60, .06);
   }
-  .tone-orange { --tone-bg: linear-gradient(135deg, #6a4430, #463a78); --tone-chip: #553a2a; }
-  .tone-blue { --tone-bg: linear-gradient(135deg, #34489a, #45397f); --tone-chip: #33438a; }
-  .tone-purple { --tone-bg: linear-gradient(135deg, #4a3c94, #33488e); --tone-chip: #42387e; }
-  .frame { background: #121a42; box-shadow: 0 16px 28px -14px rgba(0, 0, 0, .8), 0 0 0 1px rgba(150, 175, 255, .14); }
-  img { filter: none; }
+  .tone-orange { --tone-bg: linear-gradient(160deg, rgba(255, 154, 60, .18), rgba(255, 154, 60, .03)); --tone-chip: rgba(255, 154, 60, .14); }
+  .tone-blue { --tone-bg: linear-gradient(160deg, rgba(142, 170, 255, .18), rgba(142, 170, 255, .03)); --tone-chip: rgba(142, 170, 255, .14); }
+  .tone-purple { --tone-bg: linear-gradient(160deg, rgba(169, 157, 255, .18), rgba(169, 157, 255, .03)); --tone-chip: rgba(169, 157, 255, .14); }
+  .frame { background: #0d0e10; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
+  .glass { backdrop-filter: none; }
+  .btn-primary { box-shadow: none; }
 }
 
 .section { padding-block: clamp(56px, 8vw, 96px); }
