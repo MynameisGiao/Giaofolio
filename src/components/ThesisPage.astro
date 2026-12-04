@@ -1,0 +1,302 @@
+---
+import { Image } from 'astro:assets';
+import Bip from './Bip.astro';
+import { UI, tr, type Lang } from '../data/site';
+import battle from '../assets/citadel/battle-editor.jpg';
+import f1 from '../assets/citadel/formation-1.jpg';
+import f3 from '../assets/citadel/formation-3.jpg';
+import f5 from '../assets/citadel/formation-5.jpg';
+import figSystem from '../assets/thesis/fig-system.png';
+import figLoop from '../assets/thesis/fig-loop.png';
+import figEnemy from '../assets/thesis/fig-fsm-enemy.png';
+import figUnit from '../assets/thesis/fig-fsm-unit.png';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (en: string, vi: string) => (lang === 'en' ? en : vi);
+const base = lang === 'en' ? '' : '/vi';
+
+const meta = [
+  [L('Role', 'Vai trò'), L('Solo — design, code, playtest', 'Một mình — thiết kế, code, playtest')],
+  [L('Engine', 'Engine'), 'Unity 2022.3 · C#'],
+  [L('Method', 'Phương pháp'), L('Q-Learning (tabular RL)', 'Q-Learning (học tăng cường dạng bảng)')],
+  [L('Advisor', 'GVHD'), L('Dr. Lê Viết Tuấn', 'TS. Lê Viết Tuấn')],
+  [L('School', 'Trường'), L('HCMC Open University · 2026', 'ĐH Mở TP.HCM · 2026')],
+];
+const loop = [
+  [L('Observe', 'Quan sát'), L('Base HP left, units lost, wave clear time', 'HP căn cứ còn lại, số unit mất, thời gian clear wave')],
+  [L('Classify', 'Phân loại'), 'Struggling · Balanced · Dominating'],
+  [L('Act', 'Hành động'), L('Pick an action with ε-greedy', 'Chọn hành động bằng ε-greedy')],
+  [L('Reward', 'Phần thưởng'), L('Score how well the change worked', 'Chấm điểm hiệu quả của thay đổi')],
+  [L('Learn', 'Học'), L('Update the Q-table, then repeat', 'Cập nhật Q-table, rồi lặp lại')],
+];
+const states = [
+  ['Struggling', L('low base HP or many units lost', 'HP căn cứ thấp hoặc mất nhiều unit'), 'orange'],
+  ['Balanced', L('everything in between', 'những trường hợp còn lại'), 'blue'],
+  ['Dominating', L('high HP, few losses, fast clear', 'HP cao, ít mất unit, clear nhanh'), 'purple'],
+];
+const actions = [
+  ['Keep', L('leave the next wave as is', 'giữ nguyên wave tiếp theo')],
+  ['IncreaseSpawn', L('+2 enemies', '+2 quân địch')],
+  ['DecreaseSpawn', L('−1 enemy', '−1 quân địch')],
+  ['TightenSpawn', L('spawn interval × 0.7', 'khoảng cách spawn × 0.7')],
+];
+const rewards = [
+  [L('Base destroyed', 'Căn cứ bị phá'), '−10', 'neg'],
+  [L('7+ units lost (too hard)', 'Mất từ 7 unit (quá khó)'), '−5', 'neg'],
+  [L('0 units lost (too easy)', 'Không mất unit nào (quá dễ)'), '−2', 'neg'],
+  [L('2–4 units lost (ideal)', 'Mất 2–4 unit (lý tưởng)'), '+5', 'pos'],
+  [L('Otherwise', 'Còn lại'), '+2', 'pos'],
+];
+const results = [
+  ['P1', L('New', 'Mới chơi'), '0 / 5', '−0.50', '−1.45', L('Mostly Struggling', 'Chủ yếu Struggling')],
+  ['P2', L('Basic', 'Cơ bản'), '1 / 5', '−0.50', '−1.20', L('Reached Balanced once', 'Đạt Balanced một lần')],
+  ['P3', L('Average', 'Trung bình'), '3 / 4', '0.55', '−0.51', L('Stable, harder at the end', 'Ổn định, cuối khó hơn')],
+  ['P4', L('Good', 'Khá'), '3 / 5', '0.55', '−0.45', L('Fairly balanced', 'Khá cân bằng')],
+  ['P5', L('Experienced', 'Có kinh nghiệm'), '4 / 5', '0.55', '−0.20', L('Most stable', 'Ổn định nhất')],
+];
+---
+<header class="t-head">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap t-head-in">
+    <a class="back" href={`${base}/#projects`}>← {tr(UI.back, lang)}</a>
+    <div class="t-hero">
+      <div>
+        <span class="pill">✦ {L('Graduation thesis · 2026', 'Khóa luận tốt nghiệp · 2026')}</span>
+        <h1>{L('Teaching a game to read its player', 'Dạy game hiểu người chơi')}</h1>
+        <p>{L('Q-Learning for Dynamic Difficulty Adjustment in Citadel Defense — a Unity tower defense game I built, then gave a brain that tunes every wave to the person playing it.', 'Ứng dụng Q-Learning để điều chỉnh độ khó động cho Citadel Defense — game tower defense mình tự làm bằng Unity, sau đó gắn thêm một “bộ não” điều chỉnh từng wave theo người đang chơi.')}</p>
+        <div class="t-links">
+          <a class="btn btn-light" href="https://github.com/MynameisGiao/DropCardGame" target="_blank" rel="noopener">{L('View source on GitHub', 'Xem mã nguồn trên GitHub')} ↗</a>
+          <a class="btn btn-glass" href="#results">{L('Jump to results', 'Xem kết quả')}</a>
+        </div>
+      </div>
+      <Bip pose="love" class="t-bip" />
+    </div>
+  </div>
+</header>
+
+<div class="wrap t-body">
+  <dl class="t-meta glass">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
+  <section class="t-sec split">
+    <div>
+      <div class="eyebrow">01 · {L('The problem', 'Vấn đề')}</div>
+      <h2>{L('One difficulty never fits everyone', 'Một độ khó không hợp với tất cả')}</h2>
+      <p>{L('Citadel Defense shipped with hand-tuned, fixed waves. Playtests showed the same waves felt crushing to some players and boring to others — both a reason to quit.', 'Citadel Defense ban đầu dùng các wave cố định do mình tự cân chỉnh. Khi playtest, cùng một wave nhưng có người thấy quá khó, có người lại thấy nhàm — cả hai đều dễ khiến người chơi bỏ game.')}</p>
+      <div class="two">
+        <div class="pain o"><strong>{L('Too hard', 'Quá khó')}</strong><span>{L('New players lose early and drop out.', 'Người mới thua sớm và bỏ cuộc.')}</span></div>
+        <div class="pain p"><strong>{L('Too easy', 'Quá dễ')}</strong><span>{L('Skilled players stop feeling challenged.', 'Người giỏi không còn thấy thử thách.')}</span></div>
+      </div>
+      <p class="goal">{L('Goal: keep each player in the flow zone — challenged, but not overwhelmed.', 'Mục tiêu: giữ mỗi người chơi trong “flow” — thử thách vừa đủ, không quá sức.')}</p>
+    </div>
+    <figure class="glass shot">
+      <div class="frame"><Image src={battle} alt={L('Citadel Defense battle in the Unity editor with the console logging AI decisions', 'Trận đấu Citadel Defense trong Unity editor, console ghi lại quyết định của AI')} widths={[480, 720, 1000]} sizes="(max-width: 860px) 92vw, 520px" /></div>
+      <figcaption>{L('A live wave in Unity — the console logs state, action and reward after each wave.', 'Một wave đang chạy trong Unity — console ghi lại state, action và reward sau mỗi wave.')}</figcaption>
+    </figure>
+  </section>
+
+  <section class="t-sec">
+    <div class="eyebrow">02 · {L('The approach', 'Cách tiếp cận')}</div>
+    <h2>{L('A learning loop that runs after every wave', 'Vòng học chạy sau mỗi wave')}</h2>
+    <ol class="loop">
+      {loop.map(([t, d], i) => <li class:list={['glass', i === 4 && 'hot']}><span class="num">{i + 1}</span><strong>{t}</strong><span>{d}</span></li>)}
+    </ol>
+    <div class="formula"><code>Q(s,a) ← Q(s,a) + α [ r + γ · max Q(s′,a′) − Q(s,a) ]</code><span>α = 0.1 · γ = 0.9 · ε = 0.5</span></div>
+  </section>
+
+  <section class="t-sec">
+    <div class="eyebrow">03 · {L('Designing the agent', 'Thiết kế agent')}</div>
+    <h2>{L('States, actions and a reward that loves balance', 'State, action và một hàm reward ưu tiên cân bằng')}</h2>
+    <div class="three">
+      <div class="glass box">
+        <h3>State · 3</h3>
+        <p class="hint">{L('Kept small on purpose, so the agent can learn from few waves.', 'Cố ý giữ ít để agent học được từ ít wave.')}</p>
+        {states.map(([n, d, t]) => <div class={`row ${t}`}><b>{n}</b> — {d}</div>)}
+      </div>
+      <div class="glass box">
+        <h3>Action · 4</h3>
+        <p class="hint">{L('Only pacing changes — never the level design or core rules.', 'Chỉ đổi nhịp độ — không đụng thiết kế màn hay luật chơi.')}</p>
+        {actions.map(([n, d]) => <div class="row"><b>{n}</b> — {d}</div>)}
+      </div>
+      <div class="glass box">
+        <h3>Reward</h3>
+        <p class="hint">{L('Highest when the player stays challenged but alive.', 'Cao nhất khi người chơi bị thử thách nhưng vẫn trụ được.')}</p>
+        <table class="rt"><tbody>{rewards.map(([n, v, c]) => <tr><td>{n}</td><td class={c}>{v}</td></tr>)}</tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-sec split">
+    <div>
+      <div class="eyebrow">04 · {L('Architecture', 'Kiến trúc')}</div>
+      <h2>{L('AI on top, gameplay untouched', 'AI nằm trên, gameplay giữ nguyên')}</h2>
+      <p>{L('The learning layer sits beside the game, not inside it. Enemies and units keep their FSM + NavMesh behaviour; MissionManager just applies the agent’s action to the next wave. The Q-table is saved as JSON in PlayerPrefs, so learning carries over between sessions.', 'Lớp học máy nằm cạnh game chứ không nằm trong game. Enemy và unit vẫn chạy bằng FSM + NavMesh; MissionManager chỉ áp dụng action của agent cho wave kế tiếp. Q-table được lưu dạng JSON trong PlayerPrefs nên việc học được giữ giữa các lần chơi.')}</p>
+      <ol class="arch">
+        <li class="glass">MissionManager <span>{L('waves, spawns, base HP', 'wave, spawn, HP căn cứ')}</span></li>
+        <li class="arr">↓ {L('wave ends', 'wave kết thúc')}</li>
+        <li class="glass">PlayerPerformanceTracker</li>
+        <li class="pair"><span class="glass">StateEvaluator</span><span class="glass">RewardCalculator</span></li>
+        <li class="hot">QLearningAgent <span>Q-table 3 × 4</span></li>
+        <li class="arr">↓ DifficultyAction → {L('next wave', 'wave tiếp theo')}</li>
+      </ol>
+    </div>
+    <div class="figs">
+      <figure class="fig"><Image src={figSystem} alt={L('Thesis figure 3.5: system after integrating Q-Learning', 'Hình 3.5 khóa luận: hệ thống sau khi tích hợp Q-Learning')} widths={[400, 800]} sizes="(max-width: 860px) 92vw, 520px" /><figcaption>{L('Fig. 3.5 — system after integrating Q-Learning', 'Hình 3.5 — hệ thống sau khi tích hợp Q-Learning')}</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="t-sec">
+    <div class="figrow">
+      <figure class="fig"><Image src={figLoop} alt={L('Thesis figure 3.6: Q-Learning update flow', 'Hình 3.6: luồng cập nhật Q-Learning')} widths={[300, 540]} sizes="(max-width: 700px) 92vw, 340px" /><figcaption>{L('Fig. 3.6 — update flow', 'Hình 3.6 — luồng cập nhật')}</figcaption></figure>
+      <figure class="fig"><Image src={figEnemy} alt={L('Enemy finite state machine', 'Máy trạng thái của enemy')} widths={[300, 600]} sizes="(max-width: 700px) 92vw, 340px" /><figcaption>{L('Enemy FSM', 'FSM của enemy')}</figcaption></figure>
+      <figure class="fig"><Image src={figUnit} alt={L('Unit finite state machine', 'Máy trạng thái của unit')} widths={[300, 480]} sizes="(max-width: 700px) 92vw, 340px" /><figcaption>{L('Unit FSM', 'FSM của unit')}</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="t-sec">
+    <div class="eyebrow">05 · {L('Experiment', 'Thực nghiệm')}</div>
+    <h2>{L('Same level, two versions, five players', 'Cùng màn chơi, hai phiên bản, năm người chơi')}</h2>
+    <div class="split exp">
+      <div class="glass box">
+        <table class="rt kv"><tbody>
+          <tr><td>{L('Level', 'Màn chơi')}</td><td>Ingame_01 · 5 waves</td></tr>
+          <tr><td>{L('Versions', 'Phiên bản')}</td><td>{L('Non-AI (fixed) vs Q-Learning', 'Non-AI (cố định) vs Q-Learning')}</td></tr>
+          <tr><td>{L('Players', 'Người chơi')}</td><td>{L('5, from new to experienced', '5, từ mới chơi tới có kinh nghiệm')}</td></tr>
+          <tr><td>{L('Logged', 'Ghi nhận')}</td><td>{L('HP, units lost, clear time, state, action, reward, Q-value', 'HP, unit mất, thời gian clear, state, action, reward, Q-value')}</td></tr>
+          <tr><td>{L('Rule', 'Nguyên tắc')}</td><td>{L('Only the Q-Learning layer differs', 'Chỉ khác nhau ở lớp Q-Learning')}</td></tr>
+        </tbody></table>
+      </div>
+      <div class="forms">
+        {[f1, f3, f5].map((f, i) => <figure class="glass" style={`--rot:${[-2, 1.5, -1][i]}deg`}><div class="frame"><Image src={f} alt={L('A player’s hero formation', 'Đội hình anh hùng của một người chơi')} widths={[300, 520]} sizes="(max-width: 700px) 45vw, 240px" /></div></figure>)}
+        <p class="cap">{L('Players picked their own hero formations before each run.', 'Mỗi người chơi tự chọn đội hình anh hùng trước khi chơi.')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-sec" id="results">
+    <div class="eyebrow">06 · {L('Results', 'Kết quả')}</div>
+    <h2>{L('The agent started to find balance', 'Agent bắt đầu tìm được sự cân bằng')}</h2>
+    <div class="three">
+      <div class="glass box"><h3>{L('Newer players', 'Người mới')}</h3><p>{L('With fixed waves they failed in the middle waves. The Q-Learning version eased pressure and kept them playing longer.', 'Với wave cố định, họ thua ở các wave giữa. Bản Q-Learning giảm áp lực và giúp họ chơi lâu hơn.')}</p></div>
+      <div class="glass box"><h3>{L('Mid-skill players', 'Người chơi trung bình')}</h3><p>{L('P3 stayed Balanced for three waves in a row before the challenge caught up.', 'P3 giữ trạng thái Balanced ba wave liên tiếp trước khi độ khó bắt kịp.')}</p></div>
+      <div class="glass box"><h3>{L('Skilled players', 'Người chơi giỏi')}</h3><p>{L('The agent used IncreaseSpawn and TightenSpawn so the game didn’t turn too easy. P5 cleared all 5 waves in both versions.', 'Agent dùng IncreaseSpawn và TightenSpawn để game không bị quá dễ. P5 vượt cả 5 wave ở cả hai phiên bản.')}</p></div>
+    </div>
+    <div class="glass table-box">
+      <table class="rt res">
+        <thead><tr><th>{L('Player', 'Người chơi')}</th><th>{L('Level', 'Trình độ')}</th><th>{L('Positive rewards', 'Reward dương')}</th><th>{L('Highest Q', 'Q cao nhất')}</th><th>{L('Lowest Q', 'Q thấp nhất')}</th><th>{L('Pattern', 'Nhận xét')}</th></tr></thead>
+        <tbody>{results.map((r) => <tr>{r.map((c, i) => <td class={i === 0 ? 'b' : ''}>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="t-sec two-col">
+    <div class="glass box">
+      <div class="eyebrow">07 · {L('Honest limits', 'Giới hạn')}</div>
+      <ul class="list">
+        <li>{L('A small, short test — results show a trend, not convergence.', 'Thử nghiệm nhỏ và ngắn — kết quả cho thấy xu hướng, chưa hội tụ.')}</li>
+        <li>{L('Early waves are still exploration, so some choices miss.', 'Các wave đầu vẫn đang khám phá nên có lựa chọn chưa đúng.')}</li>
+        <li>{L('Three states can’t describe every situation.', 'Ba state chưa mô tả được mọi tình huống.')}</li>
+        <li>{L('PlayerPrefs works for this scope, not for large data.', 'PlayerPrefs phù hợp phạm vi này, chưa hợp dữ liệu lớn.')}</li>
+      </ul>
+    </div>
+    <div class="box next-box">
+      <div class="eyebrow light">08 · {L('What’s next', 'Hướng phát triển')}</div>
+      <ul class="list light">
+        <li>{L('Richer states: kill speed, gold, unit placement.', 'State phong phú hơn: tốc độ hạ địch, vàng, vị trí unit.')}</li>
+        <li>{L('More actions: enemy stats, skills, paths.', 'Thêm action: chỉ số địch, kỹ năng, đường đi.')}</li>
+        <li>{L('More players and waves to reach convergence.', 'Thêm người chơi và wave để hội tụ.')}</li>
+        <li>{L('The same model for racing, RTS and survival games.', 'Áp dụng mô hình cho game đua xe, RTS và sinh tồn.')}</li>
+      </ul>
+    </div>
+  </section>
+
+  <a class="card glass to-game" href={`${base}/projects/citadel-defense/`}>
+    <span>{L('See the game behind the research', 'Xem game đứng sau nghiên cứu')}</span><strong>Citadel Defense ↗</strong>
+  </a>
+</div>
+
+<style>
+  .t-head { position: relative; overflow: hidden; background: var(--grad-brand); color: #fff; border-radius: 0 0 48px 48px; }
+  .glow { position: absolute; right: -100px; top: -120px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 70%); }
+  .t-head-in { position: relative; padding-top: 12px; padding-bottom: clamp(72px, 10vw, 110px); }
+  .back { color: #dce4ff; text-decoration: none; font-weight: 600; display: inline-block; padding: 8px 0; }
+  .back:hover { color: #fff; }
+  .t-hero { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin-top: 28px; }
+  .t-hero > div { flex: 1 1 480px; }
+  .pill { display: inline-block; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 13px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); margin: 18px 0 14px; }
+  .t-hero p { color: #dce4ff; font-size: clamp(16px, 1.7vw, 19px); max-width: 640px; }
+  .t-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .t-hero :global(.t-bip) { width: clamp(120px, 16vw, 200px); aspect-ratio: 240 / 285; margin-inline: auto; }
+  .t-body { padding-bottom: 72px; }
+  .t-meta { margin: -52px 0 0; position: relative; border-radius: 26px; padding: 22px 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .t-meta dt { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .t-meta dd { margin: 4px 0 0; font-weight: 700; }
+  .t-sec { margin-top: clamp(56px, 8vw, 88px); }
+  .t-sec h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 6px 0 20px; }
+  .t-sec p { color: var(--ink); line-height: 1.7; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 40px); align-items: start; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pain { border-radius: 18px; padding: 16px; display: grid; gap: 4px; font-size: 14px; color: var(--ink); }
+  .pain strong { font-family: var(--font-display); font-size: 19px; }
+  .pain.o { background: #ffebd8; } .pain.o strong { color: var(--orange-ink); }
+  .pain.p { background: #ece6ff; } .pain.p strong { color: var(--violet-ink); }
+  .goal { margin-top: 16px; }
+  .shot { margin: 0; border-radius: 28px; padding: 12px; }
+  .shot .frame { aspect-ratio: 16 / 10; }
+  figcaption { font-size: 13px; color: var(--muted); padding: 10px 6px 2px; line-height: 1.5; }
+  .loop { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .loop li { border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .loop strong { font-family: var(--font-display); font-size: 20px; margin-top: 4px; }
+  .loop li > span:last-child { font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .num { width: 36px; height: 36px; border-radius: 12px; background: var(--sky); color: var(--cobalt); display: grid; place-items: center; font-weight: 800; }
+  .loop .hot { background: linear-gradient(135deg, #3a72ff, #7b6bff); color: #fff; border: 0; }
+  .loop .hot .num { background: rgba(255, 255, 255, .2); color: #fff; }
+  .loop .hot > span:last-child { color: #dce4ff; }
+  .formula { margin-top: 18px; background: var(--navy); color: #dce4ff; border-radius: 18px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; font-family: ui-monospace, Menlo, monospace; font-size: 15px; overflow-x: auto; }
+  .formula span { color: #ffc07a; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .box { border-radius: 24px; padding: 22px; }
+  .box h3 { font-size: 22px; }
+  .hint { font-size: 14px; margin: 6px 0 14px; }
+  .row { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 8px; color: var(--navy); }
+  .row.orange { background: #ffebd8; } .row.blue { background: var(--sky); } .row.purple { background: #ece6ff; }
+  .rt { width: 100%; border-collapse: collapse; }
+  .rt td, .rt th { padding: 11px 12px; border-bottom: 1px solid var(--sky); text-align: left; font-size: 15px; vertical-align: top; }
+  .rt th { font-size: 12px; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+  .rt tr:last-child td { border-bottom: 0; }
+  .rt .neg { text-align: right; font-weight: 800; color: #c2410c; }
+  .rt .pos { text-align: right; font-weight: 800; color: #1c7a3e; }
+  .kv td:first-child { color: var(--muted); width: 32%; }
+  .kv td:last-child { font-weight: 700; }
+  .arch { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; font-weight: 700; font-size: 15px; }
+  .arch li.glass, .arch .pair span { border-radius: 14px; padding: 12px 16px; }
+  .arch li span { font-weight: 500; color: var(--muted); }
+  .arch .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .arch .arr { text-align: center; color: var(--cobalt); font-weight: 600; }
+  .arch .hot { border-radius: 14px; padding: 12px 16px; background: linear-gradient(135deg, #3a72ff, #1c3fcc); color: #fff; }
+  .arch .hot span { color: #dce4ff; }
+  .fig { margin: 0; background: #fff; border-radius: 22px; padding: 16px; box-shadow: var(--shadow-soft); }
+  .fig img { margin-inline: auto; max-height: 560px; width: auto; }
+  .figrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .figrow .fig img { max-height: 420px; }
+  .exp { align-items: center; }
+  .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .forms figure { margin: 0; border-radius: 18px; padding: 6px; transform: rotate(var(--rot)); }
+  .forms .frame { aspect-ratio: 4 / 3; padding: 4px; border-radius: 14px; }
+  .forms .frame img { border-radius: 10px; }
+  .forms .cap { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+  .table-box { margin-top: 22px; border-radius: 24px; padding: 8px 16px; overflow-x: auto; }
+  .res { min-width: 640px; }
+  .res .b { font-weight: 800; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .two-col .list { margin-top: 12px; }
+  .next-box { background: linear-gradient(135deg, #3a72ff, #7b6bff); color: #fff; box-shadow: 0 24px 44px -22px rgba(36, 64, 200, .7); }
+  .eyebrow.light { color: #dce4ff; }
+  .list.light { color: #fff; }
+  .to-game { margin-top: clamp(48px, 7vw, 72px); border-radius: 24px; padding: 22px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .to-game span { color: var(--ink); }
+  .to-game strong { font-family: var(--font-display); font-size: 24px; color: var(--cobalt); }
+  @media (max-width: 980px) { .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .loop li:last-child { grid-column: 1 / -1; } .three, .figrow { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .split, .two-col { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { .two { grid-template-columns: 1fr; } .arch .pair { grid-template-columns: 1fr; } .t-links .btn { flex: 1 1 100%; } }
+</style>

@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import Bip from './Bip.astro';
+import ProjectCard from './ProjectCard.astro';
+import { UI, EXPERIENCE, GAMES, TOOLS, STACK, LINKS, tr, type Lang } from '../data/site';
+import gmCover from '../assets/goodsmatch/screen-1.jpg';
+import citadelCover from '../assets/citadel/formation-1.jpg';
+import shootCover from '../assets/shooting/screen-1.jpg';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = lang === 'en' ? '' : '/vi';
+const p = (slug: string) => `${base}/projects/${slug}/`;
+---
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="hero-text">
+    <span class="hello glass">{tr(UI.hello, lang)} <span class="spark">✦</span></span>
+    <h1 id="hero-title">{tr(UI.heroTitleA, lang)} <span class="underline">{tr(UI.heroTitleB, lang)}<svg aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 14 C 80 4, 200 2, 296 10" fill="none" stroke="#2457F5" stroke-width="6" stroke-linecap="round" /></svg></span> {tr(UI.heroTitleC, lang)}</h1>
+    <p class="sub">{tr(UI.heroSub, lang)}</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projects">▶ {tr(UI.explore, lang)} ↗</a>
+      <a class="btn btn-ghost" href="#about">{tr(UI.aboutMe, lang)}</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <a href={p('citadel-defense')} class="hc hc-main glass float" style="--delay:0s" data-react>
+      <div class="frame"><Image src={citadelCover} alt="Citadel Defense" widths={[360, 560, 800]} sizes="(max-width: 700px) 70vw, 400px" loading="eager" /></div>
+      <div class="hc-cap"><div><strong>Citadel Defense</strong><span>Mobile · Tower Defense</span></div><span class="tag tone-orange tag-tone">+ Thesis</span></div>
+    </a>
+    <a href={p('shooting-game')} class="hc hc-left glass float" style="--delay:.9s" data-react>
+      <div class="frame"><Image src={shootCover} alt="Shooting Game" widths={[260, 400]} sizes="(max-width: 700px) 45vw, 270px" loading="eager" /></div>
+      <strong>Shooting Game</strong>
+    </a>
+    <a href={p('goods-match')} class="hc hc-right glass float" style="--delay:1.7s" data-react>
+      <div class="frame"><Image src={gmCover} alt="Goods Match: Sort n Ship" widths={[260, 400]} sizes="(max-width: 700px) 45vw, 250px" loading="eager" /></div>
+      <strong>Goods Match</strong>
+    </a>
+    <Bip pose="wave" reactive class="hero-bip" label="Bip, the Giaofolio robot mascot" />
+    <span class="bubble glass" aria-hidden="true">{tr(UI.pickCard, lang)}</span>
+    <svg class="star" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="#FF9A3C" /></svg>
+  </div>
+</section>
+
+<section id="about" class="wrap about-wrap" aria-labelledby="about-title">
+  <div class="about glass">
+    <Bip pose="love" class="about-bip" />
+    <div>
+      <h2 id="about-title">{tr(UI.aboutTitle, lang)}</h2>
+      <p>{tr(UI.about, lang)}</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section wrap" aria-labelledby="exp-title">
+  <h2 id="exp-title" class="section-title"><span class="dot" style="background:var(--violet)"></span>{tr(UI.experienceTitle, lang)}</h2>
+  <ol class="exp">
+    {EXPERIENCE.map((e) => (
+      <li class:list={['exp-item glass', `tone-${e.tone}`, e.current && 'current']}>
+        {e.current && <span class="now">{tr(UI.now, lang)}</span>}
+        <div class="exp-head">
+          <span class="tag tag-tone">{tr(e.time, lang)}</span>
+          <h3>{e.company}</h3>
+          <p class="exp-role">{tr(e.title, lang)}</p>
+        </div>
+        <div class="exp-body">
+          <p>{tr(e.desc, lang)}</p>
+          <p class="sr-only">{tr(UI.headlines, lang)}:</p>
+          <ul class="chips">{e.games.map((g) => <li class="chip">{g}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section id="projects" class="section band" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 id="work-title" class="section-title"><span class="dot" style="background:var(--cobalt)"></span>{tr(UI.workTitle, lang)}</h2>
+    <a href={p('thesis')} class="thesis card" data-react>
+      <div class="thesis-glow" aria-hidden="true"></div>
+      <div class="thesis-text">
+        <span class="pill">✦ {tr(UI.featured, lang)}</span>
+        <h3>{lang === 'en' ? 'Q-Learning for Dynamic Difficulty in a Tower Defense game' : 'Ứng dụng Q-Learning điều chỉnh độ khó động cho game Tower Defense'}</h3>
+        <p>{lang === 'en' ? 'A reinforcement-learning agent reads how each player is doing after every wave and tunes the next one — so the game stays challenging, not crushing.' : 'Một agent học tăng cường đánh giá người chơi sau mỗi wave và điều chỉnh wave tiếp theo — để game luôn thử thách mà không quá sức.'}</p>
+        <span class="btn btn-light">{tr(UI.readCase, lang)} ↗</span>
+      </div>
+      <div class="thesis-diagram" aria-hidden="true">
+        <div class="cap">{tr(UI.afterWave, lang)}</div>
+        <div class="row3"><span>Struggling</span><span class="on">Balanced</span><span>Dominating</span></div>
+        <div class="down">↓</div>
+        <div class="row2"><span>Keep</span><span>IncreaseSpawn</span><span>DecreaseSpawn</span><span>TightenSpawn</span></div>
+      </div>
+    </a>
+    <div class="grid-cards games">
+      {GAMES.map((g, i) => <ProjectCard project={g} lang={lang} href={p(g.slug)} rot={[-1, 1, -0.6][i]} />)}
+    </div>
+  </div>
+</section>
+
+<section id="tools" class="section band band-2" aria-labelledby="tools-title">
+  <div class="wrap">
+    <h2 id="tools-title" class="section-title" style="margin-bottom:10px"><span class="dot" style="background:var(--orange)"></span>{tr(UI.toolsTitle, lang)}</h2>
+    <p class="tools-sub">{tr(UI.toolsSub, lang)}</p>
+    <div class="grid-cards">
+      {TOOLS.map((t) => <ProjectCard project={t} lang={lang} href={p(t.slug)} />)}
+    </div>
+    <div class="stack glass"><strong>{tr(UI.stack, lang)}</strong>{STACK.map((s) => <span class="chip">{s}</span>)}</div>
+  </div>
+</section>
+
+<section id="contact" class="contact-wrap band" aria-labelledby="contact-title">
+  <div class="contact wrap-inner">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="contact-text">
+      <h2 id="contact-title">{tr(UI.contactTitle, lang)}</h2>
+      <p>{tr(UI.contactSub, lang)}</p>
+      <div class="contact-links">
+        <a class="btn btn-light" href={`mailto:${LINKS.email}`}>✉ {LINKS.email}</a>
+        <a class="btn btn-glass" href={LINKS.phoneHref}>{LINKS.phone}</a>
+        <a class="btn btn-glass" href={LINKS.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+        <a class="btn btn-glass" href={LINKS.github} rel="me noopener" target="_blank">GitHub</a>
+        <a class="btn btn-glass" href={LINKS.itch} rel="me noopener" target="_blank">itch.io</a>
+      </div>
+    </div>
+    <Bip pose="wave" reactive class="contact-bip" />
+  </div>
+</section>
+
+<style>
+  /* Hero */
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 48px); align-items: center; padding-top: clamp(24px, 5vw, 56px); padding-bottom: clamp(48px, 7vw, 90px); }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
+  .g1 { left: -140px; top: -80px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(150, 185, 255, .55), rgba(150, 185, 255, 0) 70%); }
+  .g2 { right: -120px; top: 0; width: 620px; height: 620px; background: radial-gradient(circle, rgba(190, 170, 255, .5), rgba(190, 170, 255, 0) 70%); }
+  .hello { display: inline-block; border-radius: 14px; padding: 8px 16px; font-weight: 700; transform: rotate(-4deg); }
+  .spark { color: var(--orange); }
+  h1 { font-size: clamp(42px, 6.4vw, 74px); line-height: 1; margin: 24px 0 18px; }
+  .underline { position: relative; display: inline-block; }
+  .underline svg { position: absolute; left: 0; bottom: -6px; width: 100%; height: 14px; }
+  .sub { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink); max-width: 520px; margin-bottom: 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-visual { position: relative; width: 100%; aspect-ratio: 1; max-width: 600px; justify-self: center; }
+  .hc { position: absolute; border-radius: 26px; padding: 2%; text-decoration: none; color: var(--navy); transition: transform .3s ease, box-shadow .3s ease; }
+  .hc:hover { color: var(--navy); box-shadow: var(--shadow-lift); }
+  .hc strong { font-family: var(--font-display); font-size: clamp(15px, 1.6vw, 20px); display: block; padding: 8px 6px 2px; line-height: 1.1; }
+  .hc .frame { aspect-ratio: 16 / 9.5; padding: 5px; border-radius: 16px; }
+  .hc .frame img { border-radius: 11px; }
+  .hc-main { left: 24%; top: 4%; width: 68%; transform: rotate(3deg); z-index: 2; }
+  .hc-cap { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 6px 4px; }
+  .hc-cap strong { padding: 0; }
+  .hc-cap div span { font-size: 13px; color: var(--muted); }
+  .hc-left { left: 0; top: 60%; width: 46%; transform: rotate(-7deg); z-index: 3; }
+  .hc-right { left: 52%; top: 64%; width: 43%; transform: rotate(6deg); z-index: 3; }
+  .hero-visual :global(.hero-bip) { position: absolute; left: -2%; top: -6%; width: 27%; aspect-ratio: 240 / 285; z-index: 1; }
+  .bubble { position: absolute; left: 19%; top: -2%; z-index: 4; border-radius: 14px 14px 14px 4px; padding: 6px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .star { position: absolute; right: -2%; top: 44%; width: 7%; height: auto; }
+  @media (hover: hover) and (pointer: fine) { .hc:hover { transform: translateY(-8px) rotate(0deg); z-index: 5; } }
+
+  /* About */
+  .about-wrap { position: relative; z-index: 2; }
+  .about { border-radius: 32px; padding: clamp(24px, 4vw, 44px); display: flex; flex-wrap: wrap; gap: clamp(16px, 3vw, 36px); align-items: center; }
+  .about :global(.about-bip) { width: clamp(96px, 14vw, 150px); aspect-ratio: 240 / 285; flex: none; }
+  .about > div { flex: 1 1 320px; }
+  .about h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 12px; }
+  .about p { font-size: clamp(16px, 1.6vw, 18px); line-height: 1.75; color: var(--ink); }
+
+  /* Experience */
+  .exp { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .exp-item { position: relative; border-radius: 26px; padding: clamp(20px, 3vw, 30px) clamp(20px, 3vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 28px; }
+  .exp-item.current { border: 2px solid #c9d8ff; }
+  .now { position: absolute; top: -12px; right: 24px; background: linear-gradient(135deg, #ffb067, #ff8a3c); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; }
+  .exp-head h3 { font-size: clamp(24px, 2.6vw, 30px); margin-top: 10px; }
+  .exp-role { font-weight: 600; color: var(--ink); }
+  .exp-body p { color: var(--ink); margin-bottom: 14px; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 760px) { .exp-item { grid-template-columns: 1fr; } }
+
+  /* Projects */
+  .band { background: rgba(255, 255, 255, .55); }
+  #projects { border-radius: 48px 48px 0 0; }
+  .band-2 { padding-top: 16px; }
+  .thesis { color: #fff; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; border-radius: 32px; padding: clamp(24px, 4vw, 44px); background: var(--grad-brand); box-shadow: 0 30px 60px -28px rgba(36, 64, 200, .7); margin-bottom: 36px; overflow: hidden; }
+  .thesis:hover { color: #fff; }
+  .thesis-glow { position: absolute; right: -60px; top: -80px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 70%); }
+  .thesis-text { position: relative; flex: 2 1 380px; }
+  .pill { display: inline-block; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 13px; }
+  .thesis h3 { font-size: clamp(26px, 3.4vw, 40px); margin: 16px 0 10px; }
+  .thesis p { color: #dce4ff; margin-bottom: 22px; }
+  .thesis .btn-light { color: var(--cobalt-dark); }
+  .thesis-diagram { position: relative; flex: 1 1 280px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); border-radius: 22px; padding: 18px; font-size: 13px; font-weight: 700; text-align: center; }
+  .thesis-diagram .cap { font-size: 12px; letter-spacing: .06em; color: #dce4ff; text-align: left; margin-bottom: 10px; text-transform: uppercase; }
+  .row3, .row2 { display: grid; gap: 8px; }
+  .row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: clamp(11px, 1.2vw, 13px); }
+  .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px; }
+  .row3 span, .row2 span { background: rgba(255, 255, 255, .16); border-radius: 12px; padding: 12px 4px; overflow-wrap: anywhere; }
+  .row3 .on { background: #fff; color: var(--cobalt); }
+  .down { font-size: 20px; margin: 6px 0; }
+  .tools-sub { color: var(--ink); margin-bottom: 32px; font-size: 17px; }
+  .stack { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 32px; border-radius: 20px; padding: 14px 18px; }
+  .stack strong { margin-right: 6px; }
+
+  /* Contact */
+  .contact-wrap { padding: 56px var(--pad) 8px; }
+  .wrap-inner { max-width: var(--wrap); margin: 0 auto; }
+  .contact { position: relative; overflow: hidden; border-radius: 40px; background: var(--grad-brand); color: #fff; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; box-shadow: 0 40px 70px -36px rgba(36, 64, 200, .7); }
+  .contact-glow { position: absolute; left: -80px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 70%); }
+  .contact-text { position: relative; flex: 1 1 420px; }
+  .contact h2 { font-size: clamp(32px, 4.6vw, 52px); margin-bottom: 10px; }
+  .contact p { color: #dce4ff; margin-bottom: 24px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact-links .btn { min-height: 46px; padding: 11px 18px; }
+  .contact :global(.contact-bip) { position: relative; width: clamp(120px, 16vw, 200px); aspect-ratio: 240 / 285; margin-inline: auto; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 520px; width: 100%; }
+  }
+  @media (max-width: 520px) {
+    .cta .btn { flex: 1 1 100%; }
+    .contact-links .btn { flex: 1 1 100%; font-size: 15px; }
+    .bubble { font-size: 11px; padding: 4px 8px; }
+    .hc-cap .tag { display: none; }
+  }
+</style>

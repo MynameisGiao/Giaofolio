@@ -1,0 +1,27 @@
+---
+import { BIP } from './bip-svgs';
+interface Props { pose?: 'idle' | 'wave' | 'love' | 'sad'; reactive?: boolean; class?: string; style?: string; label?: string }
+const { pose = 'idle', reactive = false, class: cls = '', style = '', label } = Astro.props;
+const uid = () => 'b' + Math.random().toString(36).slice(2, 8);
+const svg = (p: string) => BIP[p].replaceAll('__U__', uid());
+---
+<div class:list={['bip', cls, reactive && 'bip-reactive']} style={style} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} data-bip>
+  {reactive ? (
+    <>
+      <div class="pose pose-main" set:html={svg(pose)} />
+      <div class="pose pose-love" set:html={svg('love')} />
+    </>
+  ) : (
+    <div class="pose" set:html={svg(pose)} />
+  )}
+</div>
+
+<style is:global>
+  .bip { position: relative; }
+  .bip .pose, .bip .pose svg { width: 100%; height: 100%; }
+  .bip .pose svg { overflow: visible; }
+  .bip-reactive .pose-love { position: absolute; inset: 0; opacity: 0; transform: scale(.9) translateY(6px); transition: opacity .2s ease, transform .25s ease; }
+  .bip-reactive .pose-main { transition: opacity .2s ease; }
+  .bip-reactive[data-mood='love'] .pose-love { opacity: 1; transform: none; }
+  .bip-reactive[data-mood='love'] .pose-main { opacity: 0; }
+</style>

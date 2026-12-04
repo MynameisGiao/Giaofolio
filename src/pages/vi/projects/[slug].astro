@@ -1,0 +1,17 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProjectPage from '../../../components/ProjectPage.astro';
+import ThesisPage from '../../../components/ThesisPage.astro';
+import { PROJECTS, tr } from '../../../data/site';
+export function getStaticPaths() {
+  return [{ params: { slug: 'thesis' } }, ...PROJECTS.map((p) => ({ params: { slug: p.slug } }))];
+}
+const { slug } = Astro.params;
+const lang = 'vi';
+const project = PROJECTS.find((p) => p.slug === slug);
+const title = project ? project.title : 'Khóa luận: Q-Learning điều chỉnh độ khó động';
+const description = project ? tr(project.overview, lang) : 'Ứng dụng Q-Learning điều chỉnh độ khó động cho game tower defense trên Unity.';
+---
+<Layout lang={lang} title={title} description={description} altPath={`/projects/${slug}/`}>
+  {project ? <ProjectPage project={project} lang={lang} /> : <ThesisPage lang={lang} />}
+</Layout>

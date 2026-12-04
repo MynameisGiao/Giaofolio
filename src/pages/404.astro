@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Bip from '../components/Bip.astro';
+---
+<Layout lang="en" title="404" altPath="/vi/">
+  <section class="wrap nf">
+    <Bip pose="sad" class="nf-bip" label="Bip dropped the controller" />
+    <h1>404</h1>
+    <p class="big">Oops — this level doesn't exist.<br /><span lang="vi">Ối — màn này không tồn tại.</span></p>
+    <div class="cta"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-ghost" href="/vi/">Về trang chủ</a></div>
+  </section>
+</Layout>
+<style>
+  .nf { min-height: 70vh; display: grid; justify-items: center; align-content: center; text-align: center; gap: 14px; padding-block: 48px; }
+  .nf :global(.nf-bip) { width: clamp(150px, 30vw, 220px); aspect-ratio: 240 / 285; }
+  h1 { font-size: clamp(64px, 12vw, 120px); color: var(--cobalt); }
+  .big { font-size: 18px; color: var(--ink); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+</style>

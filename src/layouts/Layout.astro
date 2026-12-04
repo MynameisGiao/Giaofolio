@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Loader from '../components/Loader.astro';
+import { UI, tr, type Lang } from '../data/site';
+interface Props { lang: Lang; title?: string; description?: string; altPath: string; loader?: boolean }
+const { lang, title, description, altPath, loader = false } = Astro.props;
+const fullTitle = title ? `${title} · Giaofolio` : 'Giaofolio — Dương Phương Giao · Game Developer & Creative Builder';
+const desc = description ?? tr(UI.heroSub, lang);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const altLang: Lang = lang === 'en' ? 'vi' : 'en';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang={altLang} href={new URL(altPath, Astro.site)} />
+  <link rel="alternate" hreflang={lang} href={canonical} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2457f5" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">{tr(UI.skip, lang)}</a>
+  {loader && <Loader lang={lang} />}
+  <Nav lang={lang} altPath={altPath} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} />
+  <script>
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // Tilt collectible cards toward the pointer (desktop only).
+    if (fine && !reduce) {
+      document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = `translateY(-10px) perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`;
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+      });
+    }
+    // Bip cheers (heart eyes) while a project card is hovered or focused.
+    const bips = document.querySelectorAll<HTMLElement>('[data-bip].bip-reactive');
+    const setMood = (m: string) => bips.forEach((b) => (m ? (b.dataset.mood = m) : delete b.dataset.mood));
+    document.querySelectorAll<HTMLElement>('[data-react]').forEach((el) => {
+      el.addEventListener('pointerenter', () => setMood('love'));
+      el.addEventListener('pointerleave', () => setMood(''));
+      el.addEventListener('focusin', () => setMood('love'));
+      el.addEventListener('focusout', () => setMood(''));
+    });
+  </script>
+</body>
+</html>

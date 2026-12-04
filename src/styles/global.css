@@ -1,0 +1,97 @@
+:root {
+  --navy: #10204f;
+  --ink: #46557f;
+  --muted: #5a6890;
+  --cobalt: #2457f5;
+  --cobalt-dark: #1c3fcc;
+  --violet: #7b6bff;
+  --orange: #ff9a3c;
+  --orange-ink: #a64b00;
+  --violet-ink: #5b44d6;
+  --sky: #e3ebff;
+  --bg: #eef3ff;
+  --grad-bg: linear-gradient(180deg, #eef3ff 0%, #e8efff 45%, #efebff 100%);
+  --grad-brand: linear-gradient(120deg, #1c3fcc 0%, #3a72ff 55%, #7b6bff 100%);
+  --shadow-soft: 0 24px 48px -24px rgba(36, 64, 160, .35), 0 2px 6px rgba(36, 64, 160, .06);
+  --shadow-lift: 0 34px 60px -24px rgba(36, 64, 160, .5);
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 14px;
+  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --wrap: 1200px;
+  --pad: clamp(16px, 4vw, 32px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: var(--font-body); color: var(--navy); background: var(--grad-bg); line-height: 1.6; overflow-x: hidden; }
+img, svg { max-width: 100%; display: block; }
+main { overflow-x: clip; }
+a { color: var(--cobalt); }
+a:hover { color: var(--navy); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; font-weight: 800; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 8px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: #fff; padding: 10px 16px; border-radius: 12px; }
+.skip:focus { left: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--pad); }
+.glass { background: rgba(255, 255, 255, .86); border: 1px solid rgba(255, 255, 255, .95); box-shadow: var(--shadow-soft); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 16px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease; }
+.btn-primary { background: linear-gradient(135deg, #3a72ff, #1c3fcc); color: #fff; box-shadow: 0 14px 26px -10px rgba(36, 87, 245, .7); }
+.btn-primary:hover { color: #fff; transform: translateY(-2px); }
+.btn-ghost { background: rgba(255, 255, 255, .9); color: var(--navy); box-shadow: var(--shadow-soft); }
+.btn-ghost:hover { transform: translateY(-2px); }
+.btn-light { background: #fff; color: var(--cobalt-dark); }
+.btn-glass { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+.btn-glass:hover, .btn-light:hover { color: inherit; transform: translateY(-2px); }
+.chip { display: inline-block; background: var(--sky); color: var(--navy); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.tag { display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+.tone-orange { --tone-bg: linear-gradient(135deg, #ffd9b8, #ffe9d6); --tone-chip: #ffe8d2; --tone-ink: var(--orange-ink); }
+.tone-blue { --tone-bg: linear-gradient(135deg, #bfd3ff, #e2d6ff); --tone-chip: #e3ebff; --tone-ink: var(--cobalt); }
+.tone-purple { --tone-bg: linear-gradient(135deg, #d4c6ff, #c6d7ff); --tone-chip: #ece6ff; --tone-ink: var(--violet-ink); }
+.tag-tone { background: var(--tone-chip); color: var(--tone-ink); }
+
+.section { padding-block: clamp(56px, 8vw, 96px); }
+.section-title { font-size: clamp(32px, 5vw, 46px); display: flex; align-items: center; gap: 14px; margin-bottom: clamp(24px, 4vw, 36px); }
+.section-title .dot { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.eyebrow { font-weight: 700; color: var(--cobalt); letter-spacing: .08em; font-size: 13px; text-transform: uppercase; }
+
+/* Phone-frame screenshot */
+.frame { background: #12172f; border-radius: 20px; padding: 7px; box-shadow: 0 16px 28px -14px rgba(16, 32, 79, .6); }
+.frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+
+/* Collectible cards */
+.card { position: relative; display: block; text-decoration: none; color: var(--navy); border-radius: var(--r-lg); overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; transform: rotate(var(--rot, 0deg)); }
+.card:hover { color: var(--navy); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-10px) rotate(0deg); box-shadow: var(--shadow-lift); }
+}
+.card[data-tilt] { transform-style: preserve-3d; }
+.float { animation: float 4.8s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) {
+  .float { animation: none; }
+  .card, .btn { transition: none; }
+  .card:hover { transform: rotate(var(--rot, 0deg)); }
+}
+
+.arrow { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--bg); display: grid; place-items: center; color: var(--cobalt); font-weight: 800; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 3vw, 28px); }
+.list { margin: 0; padding-left: 20px; line-height: 1.75; color: var(--ink); }
+.list li + li { margin-top: 4px; }
+.bip{animation:bip-bob 2.6s ease-in-out infinite}
+@keyframes bip-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bip .be{transform-box:fill-box;transform-origin:center;animation:bip-blink 4.2s infinite}
+@keyframes bip-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.bip .bw{animation:bip-wave 1.3s ease-in-out infinite}
+@keyframes bip-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+.bip .ba{animation:bip-glow 1.6s ease-in-out infinite}
+@keyframes bip-glow{50%{opacity:.55}}
+.bip .bc{animation:bip-glow 2.2s ease-in-out infinite}
+.bip .bp rect{animation:bip-px 2.4s ease-in-out infinite}
+.bip .bp rect:nth-child(2){animation-delay:.4s}.bip .bp rect:nth-child(3){animation-delay:.8s}.bip .bp rect:nth-child(4){animation-delay:1.2s}
+@keyframes bip-px{0%{transform:translateY(6px);opacity:0}30%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bip,.bip *{animation:none!important}}

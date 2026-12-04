@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { tr, type Lang, type Project } from '../data/site';
+interface Props { project: Project; lang: Lang; href: string; rot?: number }
+const { project: p, lang, href, rot = 0 } = Astro.props;
+const [kind, genre] = tr(p.category, lang).split(' · ');
+---
+<a href={href} class:list={['card glass pcard', `tone-${p.tone}`]} style={`--rot:${rot}deg`} data-tilt data-react>
+  <div class="media">
+    {p.cover ? (
+      <div class="frame"><Image src={p.cover} alt={tr(p.coverAlt, lang)} widths={[360, 560, 720]} sizes="(max-width: 700px) 90vw, 360px" /></div>
+    ) : (
+      <div class="code" aria-hidden="true"><span>ParseResult</span><span>├─ gameplayNotes</span><span>├─ relationMarkers</span><span>└─ music · tempo · ticks</span></div>
+    )}
+    <span class="tag tag-tone kind">{kind}</span>
+  </div>
+  <div class="body">
+    <div>
+      <h3>{p.title}</h3>
+      <p>{genre ? `${genre} · ` : ''}{tr(p.short, lang)}</p>
+    </div>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </div>
+</a>
+
+<style>
+  .pcard { display: flex; flex-direction: column; }
+  .media { position: relative; padding: 22px 20px 16px; background: var(--tone-bg); }
+  .frame { aspect-ratio: 16 / 9.5; }
+  .kind { position: absolute; left: 28px; top: 10px; background: #fff; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .25); }
+  .code { aspect-ratio: 16 / 9.5; background: #10204f; color: #dce4ff; border-radius: 18px; padding: 18px; font-family: ui-monospace, Menlo, monospace; font-size: 14px; line-height: 1.9; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 16px 28px -14px rgba(16, 32, 79, .6); }
+  .code span:first-child { color: #ffc07a; }
+  .body { padding: 16px 20px 22px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex: 1; }
+  h3 { font-size: 22px; }
+  .body p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+</style>

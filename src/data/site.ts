@@ -1,0 +1,388 @@
+import type { ImageMetadata } from 'astro';
+
+import citadelCover from '../assets/citadel/formation-1.jpg';
+import citadelF2 from '../assets/citadel/formation-2.jpg';
+import citadelF3 from '../assets/citadel/formation-3.jpg';
+import citadelF4 from '../assets/citadel/formation-4.jpg';
+import citadelF5 from '../assets/citadel/formation-5.jpg';
+import citadelBattle from '../assets/citadel/battle-editor.jpg';
+import citadelS1 from '../assets/citadel/screen-1.jpg';
+import citadelS2 from '../assets/citadel/screen-2.jpg';
+import citadelS3 from '../assets/citadel/screen-3.jpg';
+import citadelS4 from '../assets/citadel/screen-4.jpg';
+import shootS1 from '../assets/shooting/screen-1.jpg';
+import shootS2 from '../assets/shooting/screen-2.jpg';
+import shootS3 from '../assets/shooting/screen-3.jpg';
+import shootS4 from '../assets/shooting/screen-4.jpg';
+import gmS1 from '../assets/goodsmatch/screen-1.jpg';
+import gmIcon from '../assets/goodsmatch/icon.png';
+import ppIntro from '../assets/tools/planner-intro.jpg';
+import ppOverview from '../assets/tools/planner-overview.jpg';
+import ppFeatures from '../assets/tools/planner-features.jpg';
+import ppQa from '../assets/tools/planner-qa.jpg';
+import peMain from '../assets/tools/prompt-enhancer.jpg';
+import peInput from '../assets/tools/prompt-enhancer-input.jpg';
+
+export type Lang = 'en' | 'vi';
+export type T = { en: string; vi: string };
+export const tr = (v: T | string, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
+
+export const LINKS = {
+  email: '2004phuonggiao@gmail.com',
+  phone: '0869 070 465',
+  phoneHref: 'tel:0869070465',
+  linkedin: 'https://www.linkedin.com/in/duong-phuong-giao-077225253/',
+  github: 'https://github.com/MynameisGiao',
+  itch: 'https://mynameisgiao.itch.io',
+};
+
+export const UI = {
+  nav: { about: { en: 'About', vi: 'Giới thiệu' }, experience: { en: 'Experience', vi: 'Kinh nghiệm' }, projects: { en: 'Projects', vi: 'Dự án' }, tools: { en: 'Tools', vi: 'Công cụ' }, talk: { en: "Let's talk", vi: 'Liên hệ' }, menu: { en: 'Menu', vi: 'Menu' } },
+  hello: { en: "Hi! I'm Giao", vi: 'Xin chào, mình là Giao' },
+  heroTitleA: { en: 'Game Developer &', vi: 'Game Developer &' },
+  heroTitleB: { en: 'Creative', vi: 'Creative' },
+  heroTitleC: { en: 'Builder', vi: 'Builder' },
+  heroSub: {
+    en: 'Playable Developer at Supercent Vietnam. I build playable ads, ad creatives, mobile games and the small tools that make production faster.',
+    vi: 'Playable Developer tại Supercent Việt Nam. Mình làm playable ads, creative, game mobile và những công cụ nhỏ giúp việc sản xuất nhanh hơn.',
+  },
+  explore: { en: 'Explore my work', vi: 'Xem dự án' },
+  aboutMe: { en: 'About me', vi: 'Về mình' },
+  pickCard: { en: 'Pick a card!', vi: 'Chọn một thẻ nhé!' },
+  aboutTitle: { en: 'About me', vi: 'Về mình' },
+  about: {
+    en: "I'm Giao, a Playable Developer at Supercent Vietnam, building playable ads and creatives for titles like Pizza Ready, Snake Clash! and XP Hero. Before that, I made rhythm-driven playables at Uplive (Amanotes) and worked on Goods Match: Sort n Ship with Mopa Games. I like building small tools that speed up production.",
+    vi: 'Mình là Giao – Playable Developer tại Supercent Việt Nam, nơi mình làm playable ads và creative cho các tựa game như Pizza Ready, Snake Clash! và XP Hero. Trước đó, mình phát triển các playable theo nhịp nhạc tại Uplive (Amanotes) và tham gia làm Goods Match: Sort n Ship cùng Mopa Games. Mình thích tự làm những công cụ nhỏ giúp việc sản xuất nhanh hơn.',
+  },
+  experienceTitle: { en: 'Experience', vi: 'Kinh nghiệm' },
+  now: { en: 'NOW', vi: 'HIỆN TẠI' },
+  headlines: { en: 'Headline games', vi: 'Game đã làm' },
+  workTitle: { en: 'Selected work', vi: 'Dự án nổi bật' },
+  featured: { en: 'Featured · Graduation thesis 2026', vi: 'Nổi bật · Khóa luận tốt nghiệp 2026' },
+  readCase: { en: 'Read the case study', vi: 'Xem chi tiết' },
+  afterWave: { en: 'After every wave', vi: 'Sau mỗi wave' },
+  toolsTitle: { en: 'Tools I built', vi: 'Công cụ mình làm' },
+  toolsSub: { en: 'Small helpers that make production faster.', vi: 'Những công cụ nhỏ giúp sản xuất nhanh hơn.' },
+  stack: { en: 'Tech stack', vi: 'Công nghệ' },
+  contactTitle: { en: "Let's make something playable", vi: 'Cùng làm gì đó chơi được nhé' },
+  contactSub: { en: 'Open to playable, creative and gameplay roles.', vi: 'Sẵn sàng cho các vị trí playable, creative và gameplay.' },
+  back: { en: 'Back to home', vi: 'Về trang chủ' },
+  role: { en: 'Role', vi: 'Vai trò' },
+  engine: { en: 'Engine', vi: 'Engine' },
+  duration: { en: 'Timeline', vi: 'Thời gian' },
+  builtWith: { en: 'Built with', vi: 'Công nghệ' },
+  overview: { en: 'Overview', vi: 'Tổng quan' },
+  gameplay: { en: 'Gameplay features', vi: 'Gameplay' },
+  tech: { en: 'Technical highlights', vi: 'Điểm kỹ thuật' },
+  gallery: { en: 'Gallery', vi: 'Hình ảnh' },
+  credits: { en: 'Asset credits', vi: 'Asset sử dụng' },
+  workflow: { en: 'How it works', vi: 'Cách hoạt động' },
+  features: { en: 'Key features', vi: 'Tính năng chính' },
+  more: { en: 'More projects', vi: 'Dự án khác' },
+  notFound: { en: "Oops — this level doesn't exist.", vi: 'Ối — màn này không tồn tại.' },
+  notFoundSub: { en: 'Bip dropped the controller. Let\'s head back.', vi: 'Bip làm rơi tay cầm rồi. Mình quay lại nhé.' },
+  loading: { en: 'Loading…', vi: 'Đang tải…' },
+  skip: { en: 'Skip to content', vi: 'Bỏ qua tới nội dung' },
+  switchLang: { en: 'Tiếng Việt', vi: 'English' },
+};
+
+export const EXPERIENCE = [
+  {
+    company: 'Supercent Vietnam',
+    current: true,
+    time: { en: '04/2026 — Present', vi: '04/2026 — Hiện tại' },
+    title: { en: 'Playable Developer · Playables & Creatives', vi: 'Playable Developer · Playable & Creative' },
+    desc: {
+      en: 'Build playable ads and ad creatives — scenario-driven Unity scenes set up from a concept and script, with hooks, effects and multiple variants that become the source for UA videos.',
+      vi: 'Làm playable ads và creative — dựng scene Unity theo concept và kịch bản, với hook, hiệu ứng và nhiều biến thể kịch bản, dùng làm nguồn quay video chạy UA.',
+    },
+    games: ['Pizza Ready', 'XP Hero', 'Snake Clash!', 'Bulldozer Master', 'Arrow Fever: Tap Out Puzzle'],
+    tone: 'orange',
+  },
+  {
+    company: 'Uplive (Amanotes)',
+    current: false,
+    time: { en: '04/2025 — 01/2026', vi: '04/2025 — 01/2026' },
+    title: { en: 'Playable Developer', vi: 'Playable Developer' },
+    desc: {
+      en: 'High-volume playables in Unity and Luna Playworks with music- and rhythm-based mechanics, including MIDI-driven timing. Worked closely with artists, tuned game feel through fast iteration, and built internal tools to speed up production.',
+      vi: 'Làm số lượng lớn playable bằng Unity và Luna Playworks với cơ chế theo nhạc và nhịp điệu, gồm timing chạy bằng MIDI. Phối hợp chặt với artist, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh, và tự làm tool nội bộ để tăng tốc sản xuất.',
+    },
+    games: ['KPOP Piano Beat', 'Piano 7: Tiles Music Games', 'Tiles Hop: EDM Rush'],
+    tone: 'blue',
+  },
+  {
+    company: 'Mopa Games',
+    current: false,
+    time: { en: '05/2024 — 01/2025', vi: '05/2024 — 01/2025' },
+    title: { en: 'Partner Developer', vi: 'Partner Developer' },
+    desc: {
+      en: 'Developed a live mobile puzzle game end to end — from core systems and gameplay to publishing — with support from a mentor.',
+      vi: 'Phát triển trọn vẹn một game puzzle mobile — từ hệ thống core, gameplay đến publish — với sự hỗ trợ của mentor.',
+    },
+    games: ['Goods Match: Sort n Ship'],
+    tone: 'purple',
+  },
+];
+
+export type Link = { label: T; href: string; primary?: boolean };
+export type Project = {
+  slug: string;
+  kind: 'game' | 'tool';
+  title: string;
+  category: T;
+  short: T;
+  cover?: ImageMetadata;
+  coverAlt: T;
+  tone: 'orange' | 'blue' | 'purple';
+  meta: { label: T; value: T | string }[];
+  links: Link[];
+  overview: T;
+  lists: { title: T; items: T[] }[];
+  steps?: { title: T; text: T }[];
+  gallery: { img: ImageMetadata; alt: T }[];
+  credits?: string[];
+  note?: T;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'citadel-defense',
+    kind: 'game',
+    title: 'Citadel Defense',
+    category: { en: 'Mobile Game · Tower Defense', vi: 'Game Mobile · Tower Defense' },
+    short: { en: 'Card-based tower defense · Solo', vi: 'Tower defense thẻ bài · Làm một mình' },
+    cover: citadelCover,
+    coverAlt: { en: 'Citadel Defense hero cards formation', vi: 'Đội hình thẻ anh hùng trong Citadel Defense' },
+    tone: 'orange',
+    meta: [
+      { label: UI.role, value: { en: 'Solo game developer', vi: 'Game developer (một mình)' } },
+      { label: UI.engine, value: 'Unity · C#' },
+      { label: UI.duration, value: { en: 'Mar – Apr 2024', vi: '03 – 04/2024' } },
+    ],
+    links: [
+      { label: { en: 'Play on itch.io', vi: 'Chơi trên itch.io' }, href: 'https://mynameisgiao.itch.io/citadeldefense', primary: true },
+      { label: { en: 'Source code', vi: 'Mã nguồn' }, href: 'https://github.com/MynameisGiao/DropCardGame' },
+    ],
+    overview: {
+      en: 'A card-based tower defense game inspired by Plants vs. Zombies: players deploy hero cards to defend their base against waves of enemies. It later became the testbed for my graduation thesis.',
+      vi: 'Game tower defense dạng thẻ bài lấy cảm hứng từ Plants vs. Zombies: người chơi thả thẻ anh hùng để bảo vệ căn cứ trước các đợt quân địch. Sau này game trở thành môi trường thử nghiệm cho khóa luận tốt nghiệp của mình.',
+    },
+    lists: [
+      { title: UI.gameplay, items: [
+        { en: 'Drag-and-drop card deployment', vi: 'Kéo thả thẻ để triệu hồi unit' },
+        { en: 'Gold & gem economy to buy and upgrade heroes', vi: 'Kinh tế vàng và gem để mua, nâng cấp anh hùng' },
+        { en: 'Hero types with unique skills and progression', vi: 'Nhiều loại anh hùng với kỹ năng và đường nâng cấp riêng' },
+        { en: 'Difficulty that rises wave by wave', vi: 'Độ khó tăng dần theo từng wave' },
+      ] },
+      { title: UI.tech, items: [
+        { en: 'Card-based unit deployment system', vi: 'Hệ thống triệu hồi unit bằng thẻ' },
+        { en: 'Upgrade & stat scaling per hero level', vi: 'Nâng cấp và scale chỉ số theo cấp anh hùng' },
+        { en: 'Modular hero and enemy architecture (FSM + NavMesh)', vi: 'Kiến trúc hero/enemy dạng module (FSM + NavMesh)' },
+      ] },
+    ],
+    gallery: [
+      { img: citadelBattle, alt: { en: 'Battle in the Unity editor with the card bar', vi: 'Trận đấu trong Unity editor với thanh thẻ bài' } },
+      { img: citadelF2, alt: { en: 'Hero formation', vi: 'Đội hình anh hùng' } },
+      { img: citadelF5, alt: { en: 'Hero formation', vi: 'Đội hình anh hùng' } },
+      { img: citadelS1, alt: { en: 'Gameplay screen', vi: 'Màn hình gameplay' } },
+      { img: citadelS3, alt: { en: 'Gameplay screen', vi: 'Màn hình gameplay' } },
+      { img: citadelS4, alt: { en: 'Gameplay screen', vi: 'Màn hình gameplay' } },
+    ],
+    credits: ['Modular RPG Heroes PolyArt', 'Toony Tiny RTS Set', 'Polygon Knights', 'All Sky Free', 'GUI Pro – Fantasy RPG'],
+  },
+  {
+    slug: 'goods-match',
+    kind: 'game',
+    title: 'Goods Match: Sort n Ship',
+    category: { en: 'Mobile Game · Puzzle', vi: 'Game Mobile · Puzzle' },
+    short: { en: 'Live puzzle game · Mopa Games', vi: 'Game puzzle đang live · Mopa Games' },
+    cover: gmS1,
+    coverAlt: { en: 'Goods Match: Sort n Ship store art', vi: 'Hình store của Goods Match: Sort n Ship' },
+    tone: 'blue',
+    meta: [
+      { label: UI.role, value: { en: 'Partner developer — full development', vi: 'Partner developer — phát triển toàn bộ' } },
+      { label: UI.engine, value: 'Unity · C#' },
+      { label: UI.duration, value: { en: 'May 2024 – Jan 2025', vi: '05/2024 – 01/2025' } },
+    ],
+    links: [
+      { label: { en: 'Get it on Google Play', vi: 'Tải trên Google Play' }, href: 'https://play.google.com/store/apps/details?id=com.goods.sort.match3.puzzle', primary: true },
+    ],
+    overview: {
+      en: 'My first shipped game, built as a partner developer with Mopa Games: a casual sort-and-match puzzle on Google Play. I handled the development from core systems and gameplay through to publishing, with support from a mentor.',
+      vi: 'Game đầu tiên mình phát hành, làm với vai trò partner developer cùng Mopa Games: một game puzzle sắp xếp và ghép đồ trên Google Play. Mình đảm nhận phần phát triển từ hệ thống core, gameplay đến publish, có mentor hỗ trợ.',
+    },
+    lists: [
+      { title: { en: 'What I did', vi: 'Mình đã làm' }, items: [
+        { en: 'Core systems and puzzle gameplay', vi: 'Hệ thống core và gameplay puzzle' },
+        { en: 'Game feel and UX polish through iteration', vi: 'Trau chuốt cảm giác chơi và UX qua nhiều vòng lặp' },
+        { en: 'Build and publishing to Google Play', vi: 'Build và publish lên Google Play' },
+        { en: 'Live updates within the publishing pipeline', vi: 'Cập nhật bản live theo quy trình phát hành' },
+      ] },
+    ],
+    gallery: [],
+  },
+  {
+    slug: 'shooting-game',
+    kind: 'game',
+    title: 'Shooting Game',
+    category: { en: 'Mobile Game · FPS', vi: 'Game Mobile · FPS' },
+    short: { en: 'First-person shooter · My first game', vi: 'Bắn súng góc nhìn thứ nhất · Game đầu tay' },
+    cover: shootS1,
+    coverAlt: { en: 'Shooting Game first-person view', vi: 'Góc nhìn thứ nhất trong Shooting Game' },
+    tone: 'purple',
+    meta: [
+      { label: UI.role, value: { en: 'Solo game developer', vi: 'Game developer (một mình)' } },
+      { label: UI.engine, value: 'Unity · C#' },
+      { label: UI.duration, value: { en: 'Nov 2023 – Feb 2024', vi: '11/2023 – 02/2024' } },
+    ],
+    links: [
+      { label: { en: 'Play on itch.io', vi: 'Chơi trên itch.io' }, href: 'https://mynameisgiao.itch.io/shooting', primary: true },
+      { label: { en: 'Source code', vi: 'Mã nguồn' }, href: 'https://github.com/MynameisGiao/FPS_Game' },
+    ],
+    overview: {
+      en: 'My first game: a first-person shooter with three playable levels, where players equip different weapons and fight through combat-focused stages.',
+      vi: 'Game đầu tay của mình: bắn súng góc nhìn thứ nhất với ba màn chơi, người chơi trang bị nhiều loại vũ khí và vượt qua các màn chiến đấu.',
+    },
+    lists: [
+      { title: UI.gameplay, items: [
+        { en: 'First-person shooter controls', vi: 'Điều khiển bắn súng góc nhìn thứ nhất' },
+        { en: 'Weapon equip and switching', vi: 'Trang bị và đổi vũ khí' },
+        { en: 'Three distinct levels', vi: 'Ba màn chơi khác nhau' },
+        { en: 'Enemy AI with basic combat behaviours', vi: 'AI kẻ địch với hành vi chiến đấu cơ bản' },
+      ] },
+      { title: UI.tech, items: [
+        { en: 'FPS controller and shooting mechanics', vi: 'FPS controller và cơ chế bắn' },
+        { en: 'Weapon system architecture', vi: 'Kiến trúc hệ thống vũ khí' },
+        { en: 'Level-based game flow and progression', vi: 'Luồng game và tiến trình theo màn' },
+      ] },
+    ],
+    gallery: [
+      { img: shootS2, alt: { en: 'Gameplay screen', vi: 'Màn hình gameplay' } },
+      { img: shootS3, alt: { en: 'Gameplay screen', vi: 'Màn hình gameplay' } },
+      { img: shootS4, alt: { en: 'Gameplay screen', vi: 'Màn hình gameplay' } },
+    ],
+    credits: ['Polygon Battle Royale', 'All Sky Free', 'Toon Soldier', 'Toon Zombie', 'FPS Lowpoly Gun Pack', 'Modern Shooting UI Pack'],
+  },
+  {
+    slug: 'production-planner',
+    kind: 'tool',
+    title: 'Production Planner',
+    category: { en: 'AI Tool', vi: 'Công cụ AI' },
+    short: { en: 'From creative brief to QA-ready iteration', vi: 'Từ creative brief tới vòng QA rõ ràng' },
+    cover: ppOverview,
+    coverAlt: { en: 'Production Planner project overview', vi: 'Màn hình tổng quan dự án trong Production Planner' },
+    tone: 'blue',
+    meta: [
+      { label: UI.role, value: { en: 'Solo — design & build', vi: 'Một mình — thiết kế & xây dựng' } },
+      { label: UI.builtWith, value: { en: 'Web app · Node.js local bridge · Codex', vi: 'Web app · Node.js local bridge · Codex' } },
+      { label: { en: 'Runs', vi: 'Chạy' }, value: { en: 'On your computer', vi: 'Trên máy của bạn' } },
+    ],
+    links: [],
+    overview: {
+      en: 'An AI-powered production workspace for playable ads. It turns a creative brief into a feature plan with dependencies, then reads each QA round against everything the project already knows and writes a structured Fix Brief per issue. Nothing is applied automatically — people accept, edit or reject every suggestion.',
+      vi: 'Workspace sản xuất playable ads có AI hỗ trợ. Công cụ biến creative brief thành danh sách tính năng và quan hệ phụ thuộc, rồi đọc từng vòng QA dựa trên toàn bộ thông tin dự án để viết Fix Brief cho mỗi lỗi. Không có gì được áp dụng tự động — con người duyệt, sửa hoặc từ chối mọi đề xuất.',
+    },
+    steps: [
+      { title: { en: 'Brief', vi: 'Brief' }, text: { en: 'Paste a brief or import a PDF / PPTX', vi: 'Dán brief hoặc import PDF / PPTX' } },
+      { title: { en: 'Features', vi: 'Tính năng' }, text: { en: 'AI proposes features and dependencies', vi: 'AI đề xuất tính năng và phụ thuộc' } },
+      { title: { en: 'QA round', vi: 'Vòng QA' }, text: { en: 'Paste QA feedback as-is', vi: 'Dán nguyên phản hồi QA' } },
+      { title: { en: 'Fix Briefs', vi: 'Fix Brief' }, text: { en: 'Investigate · Fix · Verify per issue', vi: 'Kiểm tra · Sửa · Xác nhận cho từng lỗi' } },
+    ],
+    lists: [
+      { title: UI.features, items: [
+        { en: 'Creative brief analysis into overview, core gameplay and open questions', vi: 'Phân tích brief thành tổng quan, core gameplay và câu hỏi mở' },
+        { en: 'Dependency map between features', vi: 'Bản đồ phụ thuộc giữa các tính năng' },
+        { en: 'QA analysis with severity and impacted features', vi: 'Phân tích QA kèm mức độ và tính năng bị ảnh hưởng' },
+        { en: 'Cross-round links: regression, recurrence, follow-up', vi: 'Liên kết giữa các vòng: regression, lặp lại, follow-up' },
+        { en: 'Certainty levels on every statement', vi: 'Mức độ chắc chắn cho từng nhận định' },
+        { en: 'Human review — nothing changes until you click Apply', vi: 'Con người duyệt — chỉ thay đổi khi bấm Apply' },
+      ] },
+    ],
+    gallery: [
+      { img: ppFeatures, alt: { en: 'Features view with dependency graph', vi: 'Màn Features với sơ đồ phụ thuộc' } },
+      { img: ppQa, alt: { en: 'QA analysis view', vi: 'Màn phân tích QA' } },
+      { img: ppIntro, alt: { en: 'Service introduction page', vi: 'Trang giới thiệu dịch vụ' } },
+    ],
+    note: { en: 'Screens show the built-in demo project with sample data.', vi: 'Hình chụp từ project demo có sẵn, dùng dữ liệu mẫu.' },
+  },
+  {
+    slug: 'midi-parser',
+    kind: 'tool',
+    title: 'Unity MIDI Parser',
+    category: { en: 'Unity Tool', vi: 'Công cụ Unity' },
+    short: { en: '.mid files → gameplay-ready note data', vi: 'File .mid → dữ liệu note cho gameplay' },
+    coverAlt: { en: 'MIDI Parser output structure', vi: 'Cấu trúc dữ liệu đầu ra của MIDI Parser' },
+    tone: 'orange',
+    meta: [
+      { label: UI.role, value: { en: 'Solo — internal tool', vi: 'Một mình — tool nội bộ' } },
+      { label: UI.builtWith, value: 'Unity · C# · DryWetMIDI' },
+      { label: { en: 'Used for', vi: 'Dùng cho' }, value: { en: 'Music-based playables', vi: 'Playable theo nhạc' } },
+    ],
+    links: [],
+    overview: {
+      en: 'A custom Unity tool that parses MIDI (.mid) files into structured, gameplay-ready data for music and rhythm games. Built to make music-based playable ads faster to produce and more accurate to the beat.',
+      vi: 'Công cụ Unity tự viết, chuyển file MIDI (.mid) thành dữ liệu có cấu trúc dùng ngay cho game nhạc và nhịp điệu. Làm ra để sản xuất playable theo nhạc nhanh hơn và khớp nhịp chính xác hơn.',
+    },
+    steps: [
+      { title: { en: 'Load', vi: 'Mở' }, text: { en: 'Open a .mid file in the Editor window', vi: 'Mở file .mid trong cửa sổ Editor' } },
+      { title: { en: 'Preview', vi: 'Xem trước' }, text: { en: 'Check tracks and note data', vi: 'Kiểm tra track và dữ liệu note' } },
+      { title: { en: 'Parse', vi: 'Phân tích' }, text: { en: 'Split gameplay notes from marker tracks', vi: 'Tách note gameplay khỏi track marker' } },
+      { title: { en: 'Export', vi: 'Xuất' }, text: { en: '.json for tuning, .bytes for runtime', vi: '.json để tinh chỉnh, .bytes cho runtime' } },
+    ],
+    lists: [
+      { title: UI.features, items: [
+        { en: 'Parsing powered by DryWetMIDI', vi: 'Phân tích bằng DryWetMIDI' },
+        { en: 'Gameplay notes and relation markers in separate tracks', vi: 'Note gameplay và marker nằm ở track riêng' },
+        { en: 'Works in Editor tools and at runtime', vi: 'Dùng được trong Editor và lúc runtime' },
+        { en: 'Loads from local files, StreamingAssets, a URL or a TextAsset', vi: 'Đọc từ file local, StreamingAssets, URL hoặc TextAsset' },
+      ] },
+      { title: { en: 'Impact', vi: 'Hiệu quả' }, items: [
+        { en: 'Faster music-based playables', vi: 'Làm playable theo nhạc nhanh hơn' },
+        { en: 'Less manual timing setup', vi: 'Giảm công căn timing thủ công' },
+        { en: 'More accurate, consistent rhythm', vi: 'Nhịp chính xác và đồng đều hơn' },
+        { en: 'Reusable across projects', vi: 'Tái sử dụng cho nhiều dự án' },
+      ] },
+    ],
+    gallery: [],
+  },
+  {
+    slug: 'prompt-enhancer',
+    kind: 'tool',
+    title: 'Prompt Enhancer',
+    category: { en: 'Web Tool', vi: 'Công cụ Web' },
+    short: { en: 'Ideas or images in, clean AI-image prompts out', vi: 'Ý tưởng hoặc ảnh vào, prompt chuẩn ra' },
+    cover: peMain,
+    coverAlt: { en: 'Prompt Enhancer with a generated prompt', vi: 'Prompt Enhancer với một prompt đã tạo' },
+    tone: 'purple',
+    meta: [
+      { label: UI.role, value: { en: 'Solo — design & build', vi: 'Một mình — thiết kế & xây dựng' } },
+      { label: UI.builtWith, value: { en: 'Next.js · LLM prompt logic', vi: 'Next.js · logic tạo prompt bằng LLM' } },
+      { label: { en: 'Status', vi: 'Trạng thái' }, value: { en: 'Live on Vercel', vi: 'Đang chạy trên Vercel' } },
+    ],
+    links: [{ label: { en: 'Open the tool', vi: 'Mở công cụ' }, href: 'https://giao-prompt-enhancer.vercel.app/', primary: true }],
+    overview: {
+      en: '“Using AI to direct AI.” A web tool that turns a rough idea in any language — or a reference image — into precise, production-ready English prompts for image generators, so artists and game teams get consistent results without learning prompt jargon.',
+      vi: '“Dùng AI để điều khiển AI.” Công cụ web biến một ý tưởng thô bằng bất kỳ ngôn ngữ nào — hoặc một ảnh tham chiếu — thành prompt tiếng Anh chính xác, dùng ngay cho các AI tạo ảnh, giúp artist và team game có kết quả đồng đều mà không cần học thuật ngữ prompt.',
+    },
+    steps: [
+      { title: { en: 'Input', vi: 'Đầu vào' }, text: { en: 'Text idea or reference image', vi: 'Ý tưởng dạng chữ hoặc ảnh tham chiếu' } },
+      { title: { en: 'Preset', vi: 'Preset' }, text: { en: 'Logo, UI icon, background, splash…', vi: 'Logo, UI icon, background, splash…' } },
+      { title: { en: 'Generate', vi: 'Tạo' }, text: { en: 'Clean · Detailed · Extreme · Negative', vi: 'Clean · Detailed · Extreme · Negative' } },
+      { title: { en: 'Use anywhere', vi: 'Dùng ở đâu cũng được' }, text: { en: 'Midjourney, Stable Diffusion, DALL·E…', vi: 'Midjourney, Stable Diffusion, DALL·E…' } },
+    ],
+    lists: [
+      { title: { en: 'Why prompts, not images', vi: 'Vì sao tạo prompt thay vì ảnh' }, items: [
+        { en: 'Platform independence — no vendor lock-in', vi: 'Không phụ thuộc nền tảng' },
+        { en: 'Editing text is faster and cheaper than regenerating images', vi: 'Sửa chữ nhanh và rẻ hơn tạo lại ảnh' },
+        { en: 'Prompts as visual blueprints keep a team consistent', vi: 'Prompt là bản thiết kế giúp cả team đồng nhất' },
+      ] },
+    ],
+    gallery: [{ img: peInput, alt: { en: 'Choosing a Chibi preset', vi: 'Chọn preset Chibi' } }],
+    note: { en: 'Built when image models still struggled to follow beginners’ prompts — today it’s more of a time capsule than a necessity.', vi: 'Làm ra khi các model AI chưa tạo ảnh đúng ý người mới — giờ thì nó giống một kỷ niệm hơn là một nhu cầu.' },
+  },
+];
+
+export const GAMES = PROJECTS.filter((p) => p.kind === 'game');
+export const TOOLS = PROJECTS.filter((p) => p.kind === 'tool');
+export const STACK = ['Unity', 'C#', 'Luna Playworks', 'Git'];
