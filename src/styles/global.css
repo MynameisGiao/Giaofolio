@@ -78,27 +78,27 @@ p { margin: 0; }
     --violet: #9d90ff;
     --orange-ink: #ffb067;
     --violet-ink: #c3b8ff;
-    --sky: #1d2858;
-    --bg: #131b40;
-    --grad-bg: linear-gradient(180deg, #0a0f2b 0%, #0d1434 45%, #14112f 100%);
-    --shadow-soft: 0 24px 48px -24px rgba(0, 0, 0, .75), 0 2px 6px rgba(0, 0, 0, .3);
-    --shadow-lift: 0 34px 60px -24px rgba(0, 0, 0, .85);
-    --surface: rgba(25, 34, 76, .82);
-    --surface-strong: rgba(28, 38, 84, .95);
-    --surface-solid: #18214a;
-    --surface-border: rgba(150, 175, 255, .16);
-    --band: rgba(18, 26, 62, .6);
-    --tint-orange: #3a2718;
-    --tint-purple: #272152;
-    --line: #2d3b7a;
+    --sky: #33438a;
+    --bg: #2a3672;
+    --grad-bg: linear-gradient(180deg, #1e2a62 0%, #222d68 45%, #2a2766 100%);
+    --shadow-soft: 0 24px 48px -24px rgba(8, 12, 40, .6), 0 2px 6px rgba(8, 12, 40, .2);
+    --shadow-lift: 0 34px 60px -24px rgba(8, 12, 40, .75);
+    --surface: rgba(50, 63, 128, .78);
+    --surface-strong: rgba(52, 66, 132, .96);
+    --surface-solid: #303d7e;
+    --surface-border: rgba(170, 190, 255, .22);
+    --band: rgba(40, 52, 110, .5);
+    --tint-orange: #553a2a;
+    --tint-purple: #42387e;
+    --line: #4a5cb0;
     --outline: #9db0ff;
-    --glow-a: rgba(60, 95, 230, .35);
-    --glow-b: rgba(120, 85, 230, .3);
+    --glow-a: rgba(90, 130, 255, .45);
+    --glow-b: rgba(150, 120, 255, .4);
   }
-  .tone-orange { --tone-bg: linear-gradient(135deg, #4a2c17, #2f2140); --tone-chip: #3a2718; }
-  .tone-blue { --tone-bg: linear-gradient(135deg, #1e2f6e, #2b2462); --tone-chip: #1d2858; }
-  .tone-purple { --tone-bg: linear-gradient(135deg, #2f2468, #1d2c66); --tone-chip: #272152; }
-  .frame { background: #070b1f; box-shadow: 0 16px 28px -14px rgba(0, 0, 0, .8), 0 0 0 1px rgba(150, 175, 255, .14); }
+  .tone-orange { --tone-bg: linear-gradient(135deg, #6a4430, #463a78); --tone-chip: #553a2a; }
+  .tone-blue { --tone-bg: linear-gradient(135deg, #34489a, #45397f); --tone-chip: #33438a; }
+  .tone-purple { --tone-bg: linear-gradient(135deg, #4a3c94, #33488e); --tone-chip: #42387e; }
+  .frame { background: #121a42; box-shadow: 0 16px 28px -14px rgba(0, 0, 0, .8), 0 0 0 1px rgba(150, 175, 255, .14); }
   img { filter: none; }
 }
 
