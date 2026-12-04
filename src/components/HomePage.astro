@@ -22,6 +22,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
       <a class="btn btn-primary" href="#projects">▶ {tr(UI.explore, lang)} ↗</a>
       <a class="btn btn-ghost" href="#about">{tr(UI.aboutMe, lang)}</a>
     </div>
+    <a class="cv-link" href={`${base}/cv/`}><span aria-hidden="true">📄</span> {lang === 'en' ? 'View my CV' : 'Xem CV của mình'} <span aria-hidden="true">→</span></a>
   </div>
   <div class="hero-visual">
     <a href={p('citadel-defense')} class="hc hc-main glass float" style="--delay:0s" data-react>
@@ -144,6 +145,8 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
   .underline svg { position: absolute; left: 0; bottom: -6px; width: 100%; height: 14px; }
   .sub { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink); max-width: 520px; margin-bottom: 28px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cv-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 700; font-size: 15px; color: var(--cobalt-dark); text-decoration: none; padding: 6px 14px 6px 10px; border-radius: 999px; background: rgba(255,255,255,.6); border: 1px solid rgba(36,87,245,.18); transition: transform .2s ease, background .2s ease; }
+  .cv-link:hover { background: #fff; transform: translateX(3px); color: var(--cobalt-dark); }
   .hero-visual { position: relative; width: 100%; aspect-ratio: 1; max-width: 600px; justify-self: center; }
   .hc { position: absolute; border-radius: 26px; padding: 2%; text-decoration: none; color: var(--navy); transition: transform .3s ease, box-shadow .3s ease; }
   .hc:hover { color: var(--navy); box-shadow: var(--shadow-lift); }
@@ -222,6 +225,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
   }
   @media (max-width: 520px) {
     .cta .btn { flex: 1 1 100%; }
+    .cv-link { margin-bottom: 18px; }
     .contact-links .btn { flex: 1 1 100%; font-size: 15px; }
     .bubble { font-size: 11px; padding: 4px 8px; }
     .hc-cap .tag { display: none; }
