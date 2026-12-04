@@ -10,36 +10,47 @@ export type PlayData = {
   t: Record<string, string>;
 };
 
-type Plat = { x: number; y: number; w: number };
-type Level = { W: number; H: number; ground: number; plats: Plat[]; cards: { x: number; y: number }[]; start: number };
+type Plat = { x: number; y: number; w: number; move?: { from: number; to: number; speed: number } };
+type BugDef = { x: number; y: number; min: number; max: number; speed: number };
+type Level = { W: number; H: number; ground: number; plats: Plat[]; cards: { x: number; y: number }[]; bugs: BugDef[]; start: number };
 
 // Two hand-made layouts: wide for desktop / landscape, tall for phones.
+// Platforms are solid: you can stand on them, bump your head on them and walk into their sides.
 const WIDE: Level = {
-  W: 1280, H: 720, ground: 620, start: 640,
+  W: 1280, H: 720, ground: 620, start: 345,
   plats: [
-    { x: 120, y: 500, w: 210 }, { x: 420, y: 410, w: 190 }, { x: 700, y: 490, w: 210 },
-    { x: 960, y: 380, w: 200 }, { x: 560, y: 280, w: 170 }, { x: 230, y: 290, w: 160 },
+    { x: 100, y: 510, w: 190 }, { x: 380, y: 420, w: 170 }, { x: 640, y: 500, w: 180 },
+    { x: 880, y: 410, w: 170 }, { x: 1100, y: 320, w: 150 }, { x: 560, y: 290, w: 150 },
+    { x: 230, y: 250, w: 140 },
+    { x: 780, y: 230, w: 120, move: { from: 760, to: 960, speed: 90 } },
   ],
   cards: [
-    { x: 197, y: 405 }, { x: 487, y: 315 }, { x: 777, y: 395 }, { x: 1032, y: 285 },
-    { x: 617, y: 185 }, { x: 282, y: 195 }, { x: 1180, y: 525 },
+    { x: 167, y: 415 }, { x: 437, y: 325 }, { x: 607, y: 195 }, { x: 272, y: 155 },
+    { x: 1147, y: 225 }, { x: 932, y: 105 }, { x: 937, y: 315 },
+  ],
+  bugs: [
+    { x: 900, y: 620, min: 40, max: 1240, speed: 120 },
+    { x: 900, y: 410, min: 885, max: 1045, speed: 60 },
   ],
 };
 const TALL: Level = {
-  W: 420, H: 860, ground: 760, start: 300,
+  W: 420, H: 900, ground: 760, start: 210,
   plats: [
-    { x: 24, y: 640, w: 150 }, { x: 246, y: 550, w: 150 }, { x: 40, y: 460, w: 150 },
-    { x: 240, y: 370, w: 150 }, { x: 30, y: 280, w: 150 }, { x: 236, y: 190, w: 150 },
+    { x: 20, y: 650, w: 150 }, { x: 250, y: 560, w: 150 }, { x: 30, y: 470, w: 140 },
+    { x: 250, y: 380, w: 150 }, { x: 20, y: 290, w: 140 }, { x: 240, y: 200, w: 160 },
   ],
   cards: [
-    { x: 71, y: 545 }, { x: 293, y: 455 }, { x: 87, y: 365 }, { x: 287, y: 275 },
-    { x: 77, y: 185 }, { x: 283, y: 95 }, { x: 182, y: 665 },
+    { x: 67, y: 555 }, { x: 297, y: 465 }, { x: 72, y: 375 }, { x: 297, y: 285 },
+    { x: 62, y: 195 }, { x: 292, y: 105 }, { x: 330, y: 665 },
   ],
+  bugs: [{ x: 70, y: 760, min: 20, max: 400, speed: 85 }],
 };
 const CW = 56, CH = 76; // card size (world px)
 const BW = 92, BH = 110; // Bip sprite
 const HB = { w: 54, h: 96 }; // Bip hitbox
-const G = 2600, JUMP = 1060, SPEED = 400;
+const G = 2600, JUMP = 1060, SPEED = 400, PT = 22; // PT = platform thickness
+const BUGW = 44, BUGH = 32;
+const BUG_SVG = `<svg viewBox="0 0 44 32" aria-hidden="true"><ellipse cx="22" cy="30" rx="16" ry="2.5" fill="#3A4FB0" opacity=".2"/><path d="M10 25 L5 29 M16 27 L14 31 M28 27 L30 31 M34 25 L39 29 M14 6 L9 1 M30 6 L35 1" stroke="#10204F" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="22" cy="17" rx="16" ry="11" fill="#EE6C63" stroke="#10204F" stroke-width="3"/><path d="M22 7 V28" stroke="#10204F" stroke-width="2"/><circle cx="14" cy="18" r="2.6" fill="#10204F"/><circle cx="30" cy="20" r="2.6" fill="#10204F"/><circle cx="16" cy="10" r="3.4" fill="#fff" stroke="#10204F" stroke-width="1.5"/><circle cx="28" cy="10" r="3.4" fill="#fff" stroke="#10204F" stroke-width="1.5"/><circle cx="17" cy="10.5" r="1.5" fill="#10204F"/><circle cx="29" cy="10.5" r="1.5" fill="#10204F"/></svg>`;
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', html = '') => {
   const e = document.createElement(tag);
@@ -113,8 +124,13 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
   let paused = false, done = false, elapsed = 0, last = 0, raf = 0, loveUntil = 0;
   let muted = true;
   const keys = { l: false, r: false, j: false };
-  let jumpQueued = false;
+  let jumpAt = -1, groundAt = -1, sadUntil = 0, stunUntil = 0, safeUntil = 0, clock = 0;
+  let standOn: Plat | null = null;
+  let plats: Plat[] = [], platEls: HTMLDivElement[] = [], platDir: number[] = [];
+  type Bug = BugDef & { el: HTMLDivElement; dir: number; deadUntil: number };
+  let bugs: Bug[] = [];
   let bip: HTMLDivElement, cardEls: HTMLDivElement[] = [];
+  const pressJump = () => { jumpAt = clock; };
 
   const setSound = () => {
     soundBtn.textContent = muted ? '🔇' : '🔊';
@@ -149,6 +165,7 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
   function build() {
     const portrait = innerWidth / innerHeight < 0.85;
     L = portrait ? TALL : WIDE;
+    if (coarse && !portrait) L = { ...L, H: L.H + 120 }; // room for the touch pads under the ground
     stage.innerHTML = '';
     stage.style.width = L.W + 'px';
     stage.style.height = L.H + 'px';
@@ -157,10 +174,13 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
       Object.assign(c.style, { left: cx * L.W + 'px', top: cy * L.H + 'px', width: w + 'px', height: w * 0.32 + 'px' });
       stage.append(c);
     });
-    L.plats.forEach((p) => {
-      const d = el('div', 'pm-plat');
+    plats = L.plats.map((p) => ({ ...p }));
+    platDir = plats.map(() => 1);
+    platEls = plats.map((p) => {
+      const d = el('div', p.move ? 'pm-plat moving' : 'pm-plat') as HTMLDivElement;
       Object.assign(d.style, { left: p.x + 'px', top: p.y + 'px', width: p.w + 'px' });
       stage.append(d);
+      return d;
     });
     const g = el('div', 'pm-ground');
     Object.assign(g.style, { top: L.ground + 'px', height: L.H - L.ground + 2000 + 'px' });
@@ -172,13 +192,18 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
       stage.append(d);
       return d;
     });
+    bugs = L.bugs.map((b) => {
+      const d = el('div', 'pm-bug', BUG_SVG) as HTMLDivElement;
+      stage.append(d);
+      return { ...b, el: d, dir: b.x < L.start ? -1 : 1, deadUntil: 0 };
+    });
     bip = el('div', 'pm-bip') as HTMLDivElement;
-    ['idle', 'run', 'jump', 'love', 'cheer'].forEach((p) => {
+    ['idle', 'run', 'jump', 'love', 'cheer', 'sad'].forEach((p) => {
       const s = el('div', `pm-pose pose-${p}`, BIP[p].replaceAll('__U__', uid()));
       bip.append(s);
     });
     stage.append(bip);
-    x = L.start; y = L.ground; vx = vy = 0; onGround = true;
+    x = L.start; y = L.ground; vx = vy = 0; onGround = true; standOn = null; jumpAt = -1;
     fit();
   }
 
@@ -189,6 +214,7 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
 
   function pose(): string {
     if (done) return 'cheer';
+    if (clock < sadUntil) return 'sad';
     if (performance.now() < loveUntil) return 'love';
     if (!onGround) return 'jump';
     return Math.abs(vx) > 1 ? 'run' : 'idle';
@@ -198,40 +224,99 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
     bip.style.transform = `translate(${x - BW / 2}px, ${y - BH}px)`;
     bip.dataset.pose = pose();
     bip.dataset.face = face > 0 ? 'r' : 'l';
+    bip.classList.toggle('hurt', clock < safeUntil);
+    plats.forEach((p, i) => { if (p.move) platEls[i].style.left = p.x + 'px'; });
+    bugs.forEach((b) => {
+      b.el.style.transform = `translate(${b.x - BUGW / 2}px, ${b.y - BUGH}px) scaleX(${b.dir})`;
+      b.el.classList.toggle('dead', clock < b.deadUntil);
+    });
     timer.textContent = `⏱ ${fmt(elapsed)}`;
   }
 
+  const overlap = (ax: number, ay: number, aw: number, ah: number, bx: number, by: number, bw: number, bh: number) =>
+    ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+
   function step(dt: number) {
-    const dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
-    vx = dir * SPEED;
+    clock += dt;
+    // moving platforms (carry Bip along)
+    plats.forEach((p, i) => {
+      if (!p.move) return;
+      const nx = p.x + platDir[i] * p.move.speed * dt;
+      const clamped = Math.max(p.move.from, Math.min(p.move.to, nx));
+      if (clamped !== nx) platDir[i] *= -1;
+      const dx = clamped - p.x;
+      p.x = clamped;
+      if (standOn === p) x += dx;
+    });
+
+    const stunned = clock < stunUntil;
+    const dir = stunned ? 0 : (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    if (!stunned) vx = dir * SPEED;
     if (dir) face = dir;
-    if (jumpQueued && onGround) { vy = -JUMP; onGround = false; beep([520, 780], 0.06); }
-    jumpQueued = false;
-    if (!keys.j && vy < -350) vy = -350; // short hop when jump is released early
-    const prevY = y;
-    vy += G * dt;
-    x = Math.max(HB.w / 2, Math.min(L.W - HB.w / 2, x + vx * dt));
-    y += vy * dt;
-    onGround = false;
-    if (vy >= 0) {
-      const surfaces = [...L.plats, { x: -10, y: L.ground, w: L.W + 20 }];
-      for (const p of surfaces) {
-        if (prevY <= p.y + 0.5 && y >= p.y && x + HB.w / 2 > p.x + 6 && x - HB.w / 2 < p.x + p.w - 6) {
-          y = p.y; vy = 0; onGround = true;
-          break;
-        }
+
+    // jump with a small input buffer + coyote time, so taps never get lost
+    if (onGround) groundAt = clock;
+    if (!stunned && jumpAt >= 0 && clock - jumpAt < 0.14 && clock - groundAt < 0.1) {
+      vy = -JUMP; onGround = false; groundAt = -1; jumpAt = -1; standOn = null;
+      beep([520, 780], 0.06);
+    }
+
+    const solids = [...plats.map((p) => ({ x: p.x, y: p.y, w: p.w, h: PT, p })), { x: -500, y: L.ground, w: L.W + 1000, h: 2000, p: null as Plat | null }];
+    // horizontal pass
+    x += vx * dt;
+    x = Math.max(HB.w / 2, Math.min(L.W - HB.w / 2, x));
+    for (const s of solids) {
+      if (overlap(x - HB.w / 2, y - HB.h, HB.w, HB.h, s.x, s.y, s.w, s.h)) {
+        x = x < s.x + s.w / 2 ? s.x - HB.w / 2 : s.x + s.w + HB.w / 2;
       }
     }
+    // vertical pass
+    vy = Math.min(vy + G * dt, 1600);
+    const prevY = y;
+    y += vy * dt;
+    onGround = false;
+    standOn = null;
+    for (const s of solids) {
+      if (!overlap(x - HB.w / 2, y - HB.h, HB.w, HB.h, s.x, s.y, s.w, s.h)) continue;
+      if (prevY - HB.h >= s.y + s.h - 0.5 && vy < 0) { y = s.y + s.h + HB.h; vy = 60; beep([180], 0.05); } // bonk from below
+      else { y = s.y; vy = 0; onGround = true; standOn = s.p; } // land (or get lifted out)
+    }
+    // feet resting exactly on a surface
+    if (!onGround) {
+      for (const s of solids) {
+        if (Math.abs(y - s.y) < 0.5 && x + HB.w / 2 > s.x && x - HB.w / 2 < s.x + s.w && vy >= 0) { onGround = true; standOn = s.p; break; }
+      }
+    }
+
+    // QA bugs patrol; stomp them, or get bumped back
+    bugs.forEach((b) => {
+      if (clock < b.deadUntil) return;
+      b.x += b.dir * b.speed * dt;
+      if (b.x < b.min + BUGW / 2) { b.x = b.min + BUGW / 2; b.dir = 1; }
+      if (b.x > b.max - BUGW / 2) { b.x = b.max - BUGW / 2; b.dir = -1; }
+      if (!overlap(x - HB.w / 2, y - HB.h, HB.w, HB.h, b.x - BUGW / 2 + 4, b.y - BUGH, BUGW - 8, BUGH)) return;
+      if (vy > 0 && y - b.y < -BUGH + 18) {
+        b.deadUntil = clock + 4;
+        vy = -720; onGround = false;
+        beep([880, 440], 0.06);
+      } else if (clock > safeUntil) {
+        const away = x < b.x ? -1 : 1;
+        vx = away * 420; vy = -520; onGround = false;
+        stunUntil = clock + 0.45; sadUntil = clock + 0.9; safeUntil = clock + 1.4;
+        beep([300, 200], 0.08);
+      }
+    });
+
     // card pickup
     const bx = x - HB.w / 2, by = y - HB.h;
     L.cards.forEach((c, i) => {
       if (got.has(i)) return;
-      if (bx < c.x + CW && bx + HB.w > c.x && by < c.y + CH && by + HB.h > c.y) collect(i);
+      if (overlap(bx, by, HB.w, HB.h, c.x, c.y, CW, CH)) collect(i);
     });
   }
 
   function loop(now: number) {
-    const dt = Math.min((now - last) / 1000, 1 / 30);
+    const dt = Math.max(0, Math.min((now - last) / 1000, 1 / 30));
     last = now;
     if (!paused && !done) {
       elapsed += dt;
@@ -333,11 +418,8 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
     if (!modal.hidden) return;
     const k = K[e.code];
     if (!k) return;
-    if (document.activeElement && (document.activeElement as HTMLElement).closest('.pm-hud')) {
-      if (k === 'j') return; // let Space/Enter press HUD buttons
-    }
     e.preventDefault();
-    if (k === 'j' && down && !keys.j) jumpQueued = true;
+    if (k === 'j' && down && !e.repeat) pressJump();
     keys[k] = down;
   };
   const kd = onKey(true), ku = onKey(false);
@@ -345,7 +427,7 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
   addEventListener('keyup', ku);
 
   const hold = (b: HTMLElement, k: keyof typeof keys) => {
-    const on = (e: PointerEvent) => { e.preventDefault(); if (k === 'j' && !keys.j) jumpQueued = true; keys[k] = true; b.classList.add('down'); b.setPointerCapture?.(e.pointerId); };
+    const on = (e: PointerEvent) => { e.preventDefault(); if (k === 'j') pressJump(); keys[k] = true; b.classList.add('down'); b.setPointerCapture?.(e.pointerId); };
     const off = () => { keys[k] = false; b.classList.remove('down'); };
     b.addEventListener('pointerdown', on);
     b.addEventListener('pointerup', off);
@@ -355,7 +437,8 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
   };
   hold(padL, 'l'); hold(padR, 'r'); hold(padJ, 'j');
 
-  soundBtn.addEventListener('click', () => { muted = !muted; setSound(); if (!muted) beep([660]); });
+  soundBtn.addEventListener('click', () => { muted = !muted; setSound(); if (!muted) beep([660]); view.focus(); });
+  soundBtn.addEventListener('pointerdown', (e) => e.preventDefault()); // keep keyboard focus on the game
   closeBtn.addEventListener('click', close);
 
   // keep focus inside the dialog
@@ -384,7 +467,7 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
     opener?.focus();
   }
 
-  if (location.hash === '#pm-test') (window as any).__pm = { collect: (i: number) => collect(i) };
+  if (location.hash === '#pm-test') (window as any).__pm = { collect: (i: number) => collect(i), state: () => ({ x, y, vx, vy, onGround }), noBugs: () => bugs.forEach((b) => (b.deadUntil = 1e9)), tp: (nx: number, ny: number) => { x = nx; y = ny; vy = 0; }, plat: () => plats.map((p) => p.x) };
 
   // ---------- go ----------
   view.tabIndex = -1;

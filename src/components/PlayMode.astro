@@ -92,11 +92,17 @@ const data = {
   .pm-card.got { animation: none; opacity: .25; filter: grayscale(.7); box-shadow: none; transform: rotate(var(--r)); }
   @keyframes pm-bob { 50% { transform: rotate(var(--r)) translateY(-8px); } }
   @keyframes pm-pop { to { transform: rotate(0) scale(1.35) translateY(-20px); opacity: 0; } }
+  .pm-plat.moving { background: linear-gradient(180deg, #ffe0bd, #ffb466); }
+  .pm-bug { position: absolute; left: 0; top: 0; width: 44px; height: 32px; transition: opacity .2s; }
+  .pm-bug svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .pm-bug.dead { opacity: .25; filter: grayscale(1); }
+  .pm-bip.hurt { animation: pm-blink .15s steps(2) infinite; }
+  @keyframes pm-blink { 50% { opacity: .45; } }
   .pm-bip { position: absolute; left: 0; top: 0; width: 92px; height: 110px; will-change: transform; }
   .pm-pose { position: absolute; inset: 0; display: none; }
   .pm-pose svg { width: 100%; height: 100%; overflow: visible; }
   .pm-bip[data-face='l'] .pm-pose { transform: scaleX(-1); }
-  .pm-bip[data-pose='idle'] .pose-idle, .pm-bip[data-pose='run'] .pose-run, .pm-bip[data-pose='jump'] .pose-jump, .pm-bip[data-pose='love'] .pose-love, .pm-bip[data-pose='cheer'] .pose-cheer { display: block; }
+  .pm-bip[data-pose='idle'] .pose-idle, .pm-bip[data-pose='run'] .pose-run, .pm-bip[data-pose='jump'] .pose-jump, .pm-bip[data-pose='love'] .pose-love, .pm-bip[data-pose='cheer'] .pose-cheer, .pm-bip[data-pose='sad'] .pose-sad { display: block; }
   .pm-bip[data-pose='run'] .pose-run { animation: pm-run .28s ease-in-out infinite alternate; }
   @keyframes pm-run { to { translate: 0 -4px; } }
 
@@ -169,6 +175,6 @@ const data = {
   @media (prefers-reduced-motion: reduce) {
     .pm, .pm-modal, .pm-flip { animation: none; }
     .pm-card { animation: none; }
-    .pm-bip[data-pose='run'] .pose-run { animation: none; }
+    .pm-bip[data-pose='run'] .pose-run, .pm-bip.hurt { animation: none; }
   }
 </style>
