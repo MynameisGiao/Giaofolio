@@ -19,7 +19,7 @@ import ncBeforeAfter from '../assets/nightmare/before-after.jpg';
 import ncMinigames from '../assets/nightmare/minigames.jpg';
 import ncKeyArt from '../assets/nightmare/key-art.jpg';
 import ncStory from '../assets/nightmare/story.jpg';
-import ncBanner from '../assets/nightmare/banner.jpg';
+import ncBanner from '../assets/nightmare/banner-16x10.jpg';
 import gmS1 from '../assets/goodsmatch/screen-1.jpg';
 import gmIcon from '../assets/goodsmatch/icon.png';
 import ppIntro from '../assets/tools/planner-intro.jpg';
@@ -154,6 +154,7 @@ export type Project = {
   credits?: string[];
   note?: T;
   intro?: string;
+  video?: { src: string; poster: string; caption: T };
 };
 
 export const PROJECTS: Project[] = [
@@ -208,6 +209,11 @@ export const PROJECTS: Project[] = [
     title: 'Nightmare Clean',
     category: { en: 'Mobile Game · Casual 3D', vi: 'Game Mobile · Casual 3D' },
     short: { en: 'Game jam · Team of 5 · Developer', vi: 'Game jam · Team 5 người · Developer' },
+    video: {
+      src: '/videos/nightmare-clean.mp4',
+      poster: '/videos/nightmare-clean-poster.jpg',
+      caption: { en: 'Gameplay walkthrough', vi: 'Video gameplay' },
+    },
     cover: ncBanner,
     coverAlt: { en: 'Nightmare Clean banner: the little character runs from the nightmare', vi: 'Banner Nightmare Clean: nhân vật nhỏ chạy trốn cơn ác mộng' },
     tone: 'purple',

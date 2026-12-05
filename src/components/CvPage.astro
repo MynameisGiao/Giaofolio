@@ -5,7 +5,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (en: string, vi: string) => (lang === 'en' ? en : vi);
 const base = lang === 'en' ? '' : '/vi';
-const site = 'giaofolio.vercel.app';
 const pdf = lang === 'en' ? '/cv/Duong-Phuong-Giao-CV-EN.pdf' : '/cv/Duong-Phuong-Giao-CV-VI.pdf';
 const strip = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -14,6 +13,8 @@ const summary = L(
   'Game Developer làm việc chủ yếu với Unity và C# trên nền tảng mobile. Mình làm playable ads và UA creatives — biến concept thành scene tương tác, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh — và cả game mobile hoàn chỉnh, từ hệ thống core đến lúc phát hành. Mình thích biến những bước sản xuất hay lặp lại thành công cụ, giúp team làm nhanh và ổn định hơn.',
 );
 
+// game names in Experience that have their own project page
+const GAME_PAGES: Record<string, string> = { 'Goods Match: Sort n Ship': 'goods-match' };
 const pick = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const projects = [
   {
@@ -23,7 +24,7 @@ const projects = [
       'Tabular Q-Learning agent inside Citadel Defense that reads each wave’s result (base HP, units lost, clear time) and adjusts the next wave to keep players in a balanced state.',
       'Agent Q-Learning dạng bảng trong Citadel Defense, đọc kết quả mỗi wave (HP căn cứ, số unit mất, thời gian clear) rồi điều chỉnh wave tiếp theo để giữ người chơi ở trạng thái cân bằng.',
     ),
-    href: `${site}${base}/projects/thesis/`,
+    href: `${base}/projects/thesis/`,
   },
   {
     title: L('Nightmare Clean — Game jam (team of 5, developer)', 'Nightmare Clean — Game jam (team 5 người, developer)'),
@@ -32,7 +33,7 @@ const projects = [
       'Casual 3D mobile game: a reusable Tap / Swipe / Drag / Focus interaction system, a mini-game framework with 4 mini-games, and event-driven progress and win flow.',
       'Game mobile 3D casual: hệ thống tương tác Tap / Swipe / Drag / Focus tái sử dụng, framework minigame với 4 minigame, luồng tiến trình và chiến thắng theo hướng event-driven.',
     ),
-    href: `${site}${base}/projects/nightmare-clean/`,
+    href: `${base}/projects/nightmare-clean/`,
   },
   { p: pick('citadel-defense'), tag: 'Unity · C#' },
   { p: pick('shooting-game'), tag: 'Unity · C#' },
@@ -42,7 +43,7 @@ const projects = [
   title: x.p.title,
   tag: x.tag,
   text: tr(x.p.category, lang) + ' — ' + tr(x.p.short, lang) + '.',
-  href: `${site}${base}/projects/${x.p.slug}/`,
+  href: `${base}/projects/${x.p.slug}/`,
 } : x);
 
 const ICON: Record<string, string> = {
@@ -87,7 +88,7 @@ const contacts = [
         <div class="item">
           <div class="row"><h3>{e.company} <span class="muted">· {tr(e.title, lang)}</span></h3><span class="date">{tr(e.time, lang)}</span></div>
           <p>{tr(e.desc, lang)}</p>
-          <p class="games"><strong>{L('Games', 'Game')}:</strong> {e.games.join(' · ')}</p>
+          <p class="games"><strong>{L('Games', 'Game')}:</strong> {e.games.map((g, i) => <>{i > 0 && ' · '}{GAME_PAGES[g] ? <a class="glink" href={`${base}/projects/${GAME_PAGES[g]}/`}>{g} ↗</a> : g}</>)}</p>
         </div>
       ))}
     </section>
@@ -97,8 +98,8 @@ const contacts = [
       <ul class="projects">
         {projects.map((p) => (
           <li>
-            <div class="row"><h3>{p.title}</h3><span class="date tag">{p.tag}</span></div>
-            <p>{p.text} <a class="plink" href={`https://${p.href}`}>{L('Details', 'Chi tiết')} ↗</a></p>
+            <div class="row"><h3><a class="tlink" href={p.href}>{p.title}</a></h3><span class="date tag">{p.tag}</span></div>
+            <p>{p.text} <a class="plink" href={p.href}>{L('Details', 'Chi tiết')} ↗</a></p>
           </li>
         ))}
       </ul>
@@ -159,6 +160,9 @@ const contacts = [
   .games strong { color: var(--navy); }
   .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
   .projects p { font-size: 9.3pt; color: var(--ink); }
+  .tlink { color: inherit; text-decoration: none; }
+  .tlink:hover { color: var(--cobalt); }
+  .glink { color: var(--cobalt); font-weight: 600; text-decoration: none; }
   .plink { color: var(--cobalt); font-weight: 700; text-decoration: none; font-size: 8.8pt; white-space: nowrap; }
   .two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; }
   .chips { list-style: none; padding: 0; margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 5px; }

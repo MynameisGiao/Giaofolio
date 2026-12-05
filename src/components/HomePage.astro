@@ -5,7 +5,7 @@ import ProjectCard from './ProjectCard.astro';
 import { UI, EXPERIENCE, GAMES, TOOLS, STACK, LINKS, tr, type Lang } from '../data/site';
 import gmCover from '../assets/goodsmatch/screen-1.jpg';
 import citadelCover from '../assets/citadel/formation-1.jpg';
-import shootCover from '../assets/shooting/screen-1.jpg';
+import ncCover from '../assets/nightmare/banner-16x10.jpg';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const base = lang === 'en' ? '' : '/vi';
@@ -29,9 +29,9 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
       <div class="frame"><Image src={citadelCover} alt="Citadel Defense" widths={[360, 560, 800]} sizes="(max-width: 700px) 70vw, 400px" loading="eager" /></div>
       <div class="hc-cap"><div><strong>Citadel Defense</strong><span>Mobile · Tower Defense</span></div><span class="tag tone-orange tag-tone">+ Thesis</span></div>
     </a>
-    <a href={p('shooting-game')} class="hc hc-left glass float" style="--delay:.9s" data-react>
-      <div class="frame"><Image src={shootCover} alt="Shooting Game" widths={[260, 400]} sizes="(max-width: 700px) 45vw, 270px" loading="eager" /></div>
-      <strong>Shooting Game</strong>
+    <a href={p('nightmare-clean')} class="hc hc-left glass float" style="--delay:.9s" data-react>
+      <div class="frame"><Image src={ncCover} alt="Nightmare Clean" widths={[260, 400]} sizes="(max-width: 700px) 45vw, 270px" loading="eager" /></div>
+      <strong>Nightmare Clean</strong>
     </a>
     <a href={p('goods-match')} class="hc hc-right glass float" style="--delay:1.7s" data-react>
       <div class="frame"><Image src={gmCover} alt="Goods Match: Sort n Ship" widths={[260, 400]} sizes="(max-width: 700px) 45vw, 250px" loading="eager" /></div>
