@@ -25,11 +25,19 @@ const projects = [
     ),
     href: `${site}${base}/projects/thesis/`,
   },
+  {
+    title: L('Nightmare Clean — Game jam (team of 5, developer)', 'Nightmare Clean — Game jam (team 5 người, developer)'),
+    tag: 'Unity 6 · C#',
+    text: L(
+      'Casual 3D mobile game: a reusable Tap / Swipe / Drag / Focus interaction system, a mini-game framework with 4 mini-games, and event-driven progress and win flow.',
+      'Game mobile 3D casual: hệ thống tương tác Tap / Swipe / Drag / Focus tái sử dụng, framework minigame với 4 minigame, luồng tiến trình và chiến thắng theo hướng event-driven.',
+    ),
+    href: `${site}${base}/projects/nightmare-clean/`,
+  },
   { p: pick('citadel-defense'), tag: 'Unity · C#' },
   { p: pick('shooting-game'), tag: 'Unity · C#' },
   { p: pick('production-planner'), tag: 'Web · Node.js · Codex' },
   { p: pick('midi-parser'), tag: 'Unity · C# · DryWetMIDI' },
-  { p: pick('prompt-enhancer'), tag: 'Next.js · LLM' },
 ].map((x: any) => x.p ? {
   title: x.p.title,
   tag: x.tag,

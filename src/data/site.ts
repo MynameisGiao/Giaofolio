@@ -14,6 +14,12 @@ import shootS1 from '../assets/shooting/screen-1.jpg';
 import shootS2 from '../assets/shooting/screen-2.jpg';
 import shootS3 from '../assets/shooting/screen-3.jpg';
 import shootS4 from '../assets/shooting/screen-4.jpg';
+import ncRoom from '../assets/nightmare/gameplay-room.jpg';
+import ncBeforeAfter from '../assets/nightmare/before-after.jpg';
+import ncMinigames from '../assets/nightmare/minigames.jpg';
+import ncKeyArt from '../assets/nightmare/key-art.jpg';
+import ncStory from '../assets/nightmare/story.jpg';
+import ncBanner from '../assets/nightmare/banner.jpg';
 import gmS1 from '../assets/goodsmatch/screen-1.jpg';
 import gmIcon from '../assets/goodsmatch/icon.png';
 import ppIntro from '../assets/tools/planner-intro.jpg';
@@ -55,8 +61,8 @@ export const UI = {
   pickCard: { en: 'Pick a card!', vi: 'Chọn một thẻ nhé!' },
   aboutTitle: { en: 'About me', vi: 'Về mình' },
   about: {
-    en: "I'm Giao, a Game Developer working mainly in Unity and C# for mobile. I build playable ads and UA creatives — turning concepts into interactive scenes and tuning game feel through fast iterations — as well as complete mobile games, from core systems to release. I enjoy spotting the steps a team keeps repeating and turning them into tools that make production faster and more consistent. I'm currently studying for a Master's in Computer Science.",
-    vi: 'Mình là Giao, Game Developer làm việc chủ yếu với Unity và C# trên nền tảng mobile. Mình làm playable ads và UA creatives — biến concept thành scene tương tác, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh — và cả game mobile hoàn chỉnh, từ hệ thống core đến lúc phát hành. Mình thích nhìn ra những bước team hay phải lặp lại và biến chúng thành công cụ, giúp việc sản xuất nhanh và ổn định hơn. Hiện mình đang học Thạc sĩ Khoa học Máy tính.',
+    en: "I'm Giao, a Game Developer working mainly in Unity and C# for mobile. I build playable ads and UA creatives — turning concepts into interactive scenes and tuning game feel through fast iterations — as well as complete mobile games, from core systems to release. I enjoy spotting the steps a team keeps repeating and turning them into tools that make production faster and more consistent.",
+    vi: 'Mình là Giao, Game Developer làm việc chủ yếu với Unity và C# trên nền tảng mobile. Mình làm playable ads và UA creatives — biến concept thành scene tương tác, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh — và cả game mobile hoàn chỉnh, từ hệ thống core đến lúc phát hành. Mình thích nhìn ra những bước team hay phải lặp lại và biến chúng thành công cụ, giúp việc sản xuất nhanh và ổn định hơn.',
   },
   experienceTitle: { en: 'Experience', vi: 'Kinh nghiệm' },
   now: { en: 'NOW', vi: 'HIỆN TẠI' },
@@ -195,6 +201,52 @@ export const PROJECTS: Project[] = [
       { img: citadelS4, alt: { en: 'Gameplay screen', vi: 'Màn hình gameplay' } },
     ],
     credits: ['Modular RPG Heroes PolyArt', 'Toony Tiny RTS Set', 'Polygon Knights', 'All Sky Free', 'GUI Pro – Fantasy RPG'],
+  },
+  {
+    slug: 'nightmare-clean',
+    kind: 'game',
+    title: 'Nightmare Clean',
+    category: { en: 'Mobile Game · Casual 3D', vi: 'Game Mobile · Casual 3D' },
+    short: { en: 'Game jam · Team of 5 · Developer', vi: 'Game jam · Team 5 người · Developer' },
+    cover: ncBanner,
+    coverAlt: { en: 'Nightmare Clean banner: the little character runs from the nightmare', vi: 'Banner Nightmare Clean: nhân vật nhỏ chạy trốn cơn ác mộng' },
+    tone: 'purple',
+    meta: [
+      { label: UI.role, value: { en: 'Game developer in a team of 5 (Girls Got Game)', vi: 'Game developer trong team 5 người (Girls Got Game)' } },
+      { label: UI.engine, value: 'Unity 6 · C#' },
+      { label: { en: 'Event', vi: 'Sự kiện' }, value: { en: 'Game jam', vi: 'Game jam' } },
+    ],
+    links: [],
+    overview: {
+      en: 'A casual 3D mobile game made for a game jam with the team Girls Got Game. A little character is kept awake by nightmares: players spot odd objects in the bedroom, finish quick mini-games to lower the nightmare meter, and help them finally sleep. It keeps the familiar clean-up and room-restoration loop of decor and makeover games, but turns it into a playful light-horror world with ASMR touches. I handled the game development.',
+      vi: 'Game mobile 3D thể loại casual, làm trong một cuộc thi game jam cùng team Girls Got Game. Nhân vật nhỏ bị ác mộng làm mất ngủ: người chơi tìm những đồ vật bất thường trong phòng, hoàn thành các minigame ngắn để hạ thanh ác mộng và giúp nhân vật ngủ ngon. Game giữ vòng lặp dọn dẹp, khôi phục căn phòng quen thuộc của dòng game decor/makeover, nhưng đổi sang thế giới kinh dị nhẹ nhàng, vui nhộn kèm chút ASMR. Mình phụ trách phần phát triển game.',
+    },
+    steps: [
+      { title: { en: 'Find a clue', vi: 'Tìm manh mối' }, text: { en: 'Tap an unusual object in the room', vi: 'Chạm vào đồ vật bất thường trong phòng' } },
+      { title: { en: 'Play the mini-game', vi: 'Chơi minigame' }, text: { en: 'Swipe, drag, sort, colour or stitch', vi: 'Vuốt, kéo, sắp xếp, tô màu hoặc khâu' } },
+      { title: { en: 'Clear the nightmare', vi: 'Xua tan ác mộng' }, text: { en: 'Finish each task to lower the meter', vi: 'Hoàn thành từng việc để hạ thanh ác mộng' } },
+    ],
+    lists: [
+      { title: { en: 'What I built', vi: 'Phần mình xây dựng' }, items: [
+        { en: 'A reusable interaction system — Tap, Swipe, Drag and camera Focus — where each object triggers small response components (animation, SFX, VFX, snap, start a mini-game…)', vi: 'Hệ thống tương tác tái sử dụng — Tap, Swipe, Drag và Focus camera — mỗi đồ vật kích hoạt các response nhỏ (animation, âm thanh, VFX, snap, mở minigame…)' },
+        { en: 'A mini-game framework built on an interface, with one controller managing every mini-game’s lifecycle', vi: 'Framework minigame dùng interface, một controller quản lý vòng đời của mọi minigame' },
+        { en: 'Four mini-games with different mechanics: drawing (stitching the teddy), image reveal, colour selection and a cube puzzle', vi: '4 minigame với cơ chế khác nhau: vẽ (khâu gấu bông), hé lộ hình ảnh, chọn màu và giải đố khối lập phương' },
+        { en: 'Event-driven gameplay progress: objectives, the nightmare meter and win conditions', vi: 'Quản lý tiến trình gameplay theo hướng event-driven: objective, thanh ác mộng và điều kiện chiến thắng' },
+      ] },
+      { title: UI.tech, items: [
+        { en: 'UI, contextual hints and tutorial hand, feedback animations and the win sequence', vi: 'UI, gợi ý theo ngữ cảnh và bàn tay hướng dẫn, animation phản hồi và chuỗi hiệu ứng chiến thắng' },
+        { en: 'Sound and visual effects wired into gameplay feedback', vi: 'Tích hợp âm thanh và hiệu ứng hình ảnh vào phản hồi gameplay' },
+        { en: 'Mobile-ready: touch input handling and UI that adapts to phone screens', vi: 'Sẵn sàng cho mobile: xử lý touch input và UI thích ứng màn hình điện thoại' },
+      ] },
+    ],
+    gallery: [
+      { img: ncRoom, alt: { en: 'Gameplay: a haunted bedroom with a tap hint on the window', vi: 'Gameplay: căn phòng bị ác mộng ám, có gợi ý chạm vào cửa sổ' } },
+      { img: ncBeforeAfter, alt: { en: 'Before and after: the nightmare room restored', vi: 'Trước và sau: căn phòng ác mộng được dọn sạch' } },
+      { img: ncMinigames, alt: { en: 'Mini-games: stitching the teddy, crayon drawing, nail colours', vi: 'Các minigame: khâu gấu bông, vẽ sáp màu, sơn móng' } },
+      { img: ncKeyArt, alt: { en: 'Key art', vi: 'Key art' } },
+      { img: ncStory, alt: { en: 'Story art: the nightmare at the bedside', vi: 'Hình cốt truyện: ác mộng bên giường ngủ' } },
+    ],
+    note: { en: 'A team project: art and branding by my teammates; I was the developer.', vi: 'Dự án làm theo team: hình ảnh và branding do các bạn trong team thực hiện, mình là developer.' },
   },
   {
     slug: 'goods-match',

@@ -26,7 +26,7 @@ const WIDE: Level = {
   ],
   cards: [
     { x: 167, y: 415 }, { x: 437, y: 325 }, { x: 607, y: 195 }, { x: 272, y: 155 },
-    { x: 1147, y: 225 }, { x: 932, y: 105 }, { x: 937, y: 315 },
+    { x: 1147, y: 225 }, { x: 932, y: 105 }, { x: 937, y: 315 }, { x: 760, y: 525 },
   ],
   bugs: [
     { x: 900, y: 620, min: 40, max: 1240, speed: 120 },
@@ -41,7 +41,7 @@ const TALL: Level = {
   ],
   cards: [
     { x: 67, y: 555 }, { x: 297, y: 465 }, { x: 72, y: 375 }, { x: 297, y: 285 },
-    { x: 62, y: 195 }, { x: 292, y: 105 }, { x: 330, y: 665 },
+    { x: 62, y: 195 }, { x: 292, y: 105 }, { x: 270, y: 665 }, { x: 352, y: 665 },
   ],
   bugs: [{ x: 70, y: 760, min: 20, max: 400, speed: 85 }],
 };
@@ -187,7 +187,7 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
     stage.append(g);
     cardEls = L.cards.map((c, i) => {
       const d = el('div', 'pm-card', '<span>?</span>') as HTMLDivElement;
-      Object.assign(d.style, { left: c.x + 'px', top: c.y + 'px', '--r': `${[-6, 5, -4, 7, -5, 4, -3][i]}deg`, '--d': `${i * 0.37}s` } as any);
+      Object.assign(d.style, { left: c.x + 'px', top: c.y + 'px', '--r': `${[-6, 5, -4, 7, -5, 4, -3, 6][i]}deg`, '--d': `${i * 0.37}s` } as any);
       if (got.has(i)) d.classList.add('got');
       stage.append(d);
       return d;
@@ -411,7 +411,7 @@ export function startGame(data: PlayData, opener?: HTMLElement | null) {
   }
 
   function renderWin(first: boolean) {
-    const minis = data.cards.map((c, i) => `<button type="button" class="pm-m" data-i="${i}" style="--r:${[-4, 3, -2, 4, -3, 2, -4][i]}deg" title="${esc(c.title)}"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy"></button>`).join('');
+    const minis = data.cards.map((c, i) => `<button type="button" class="pm-m" data-i="${i}" style="--r:${[-4, 3, -2, 4, -3, 2, -4, 3][i]}deg" title="${esc(c.title)}"><img src="${c.img}" alt="${esc(c.title)}" loading="lazy"></button>`).join('');
     const confetti = reduce || !first ? '' : Array.from({ length: 26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.12}s;--c:${['#FF9A3C', '#2457F5', '#7B6BFF', '#FFD45C'][i % 4]}"></i>`).join('');
     openModal(`
       <div class="pm-confetti" aria-hidden="true">${confetti}</div>
