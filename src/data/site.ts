@@ -22,6 +22,8 @@ import ppFeatures from '../assets/tools/planner-features.jpg';
 import ppQa from '../assets/tools/planner-qa.jpg';
 import peMain from '../assets/tools/prompt-enhancer.jpg';
 import peInput from '../assets/tools/prompt-enhancer-input.jpg';
+import peTextResult from '../assets/tools/pe-text-result.jpg';
+import peImageResult from '../assets/tools/pe-image-result.jpg';
 import midiSelector from '../assets/tools/midi-track-selector.png';
 import midiBytes from '../assets/tools/midi-bytes-converter.png';
 
@@ -41,20 +43,20 @@ export const LINKS = {
 export const UI = {
   nav: { about: { en: 'About', vi: 'Giới thiệu' }, experience: { en: 'Experience', vi: 'Kinh nghiệm' }, projects: { en: 'Projects', vi: 'Dự án' }, tools: { en: 'Tools', vi: 'Công cụ' }, talk: { en: "Let's talk", vi: 'Liên hệ' }, menu: { en: 'Menu', vi: 'Menu' } },
   hello: { en: "Hi! I'm Giao", vi: 'Xin chào, mình là Giao' },
-  heroTitleA: { en: 'Game Developer &', vi: 'Game Developer &' },
-  heroTitleB: { en: 'Creative', vi: 'Creative' },
-  heroTitleC: { en: 'Builder', vi: 'Builder' },
+  heroTitleA: { en: 'Game', vi: 'Game' },
+  heroTitleB: { en: 'Developer', vi: 'Developer' },
+  heroTitleC: { en: '', vi: '' },
   heroSub: {
-    en: 'Playable Developer at Supercent Vietnam. I build playable ads, ad creatives, mobile games and the small tools that make production faster.',
-    vi: 'Playable Developer tại Supercent Việt Nam. Mình làm playable ads, creative, game mobile và những công cụ nhỏ giúp việc sản xuất nhanh hơn.',
+    en: 'I make mobile games, playable ads, UA creatives and the tools that help teams produce faster.',
+    vi: 'Mình làm game mobile, playable ads, UA creatives và những công cụ giúp team sản xuất nhanh hơn.',
   },
   explore: { en: 'Explore my work', vi: 'Xem dự án' },
   aboutMe: { en: 'About me', vi: 'Về mình' },
   pickCard: { en: 'Pick a card!', vi: 'Chọn một thẻ nhé!' },
   aboutTitle: { en: 'About me', vi: 'Về mình' },
   about: {
-    en: "I'm Giao, a Playable Developer at Supercent Vietnam, building playable ads and creatives for titles like Pizza Ready, Snake Clash! and XP Hero. Before that, I made rhythm-driven playables at Uplive (Amanotes) and worked on Goods Match: Sort n Ship with Mopa Games. I like building small tools that speed up production.",
-    vi: 'Mình là Giao – Playable Developer tại Supercent Việt Nam, nơi mình làm playable ads và creative cho các tựa game như Pizza Ready, Snake Clash! và XP Hero. Trước đó, mình phát triển các playable theo nhịp nhạc tại Uplive (Amanotes) và tham gia làm Goods Match: Sort n Ship cùng Mopa Games. Mình thích tự làm những công cụ nhỏ giúp việc sản xuất nhanh hơn.',
+    en: "I'm Giao, a Game Developer working mainly in Unity and C# for mobile. I build playable ads and UA creatives — turning concepts into interactive scenes and tuning game feel through fast iterations — as well as complete mobile games, from core systems to release. I enjoy spotting the steps a team keeps repeating and turning them into tools that make production faster and more consistent. I'm currently studying for a Master's in Computer Science.",
+    vi: 'Mình là Giao, Game Developer làm việc chủ yếu với Unity và C# trên nền tảng mobile. Mình làm playable ads và UA creatives — biến concept thành scene tương tác, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh — và cả game mobile hoàn chỉnh, từ hệ thống core đến lúc phát hành. Mình thích nhìn ra những bước team hay phải lặp lại và biến chúng thành công cụ, giúp việc sản xuất nhanh và ổn định hơn. Hiện mình đang học Thạc sĩ Khoa học Máy tính.',
   },
   experienceTitle: { en: 'Experience', vi: 'Kinh nghiệm' },
   now: { en: 'NOW', vi: 'HIỆN TẠI' },
@@ -107,8 +109,8 @@ export const EXPERIENCE = [
     time: { en: '04/2025 — 01/2026', vi: '04/2025 — 01/2026' },
     title: { en: 'Playable Developer', vi: 'Playable Developer' },
     desc: {
-      en: 'High-volume playables in Unity and Luna Playworks with music- and rhythm-based mechanics, including MIDI-driven timing. Worked closely with artists, tuned game feel through fast iteration, and built internal tools to speed up production.',
-      vi: 'Làm số lượng lớn playable bằng Unity và Luna Playworks với cơ chế theo nhạc và nhịp điệu, gồm timing chạy bằng MIDI. Phối hợp chặt với artist, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh, và tự làm tool nội bộ để tăng tốc sản xuất.',
+      en: 'High-volume playables in Unity and Luna Playworks with music- and rhythm-based mechanics, including MIDI-driven timing. Worked closely with artists, tuned game feel through fast iteration, and built reusable tools to speed up production.',
+      vi: 'Làm số lượng lớn playable bằng Unity và Luna Playworks với cơ chế theo nhạc và nhịp điệu, gồm timing chạy bằng MIDI. Phối hợp chặt với artist, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh, và tự xây dựng công cụ dùng chung để tăng tốc sản xuất.',
     },
     games: ['KPOP Piano Beat', 'Piano 7: Tiles Music Games', 'Tiles Hop: EDM Rush'],
     tone: 'blue',
@@ -127,7 +129,7 @@ export const EXPERIENCE = [
   },
 ];
 
-export type Link = { label: T; href: string; primary?: boolean };
+export type Link = { label: T; href: string; primary?: boolean; download?: boolean };
 export type Project = {
   slug: string;
   kind: 'game' | 'tool';
@@ -154,12 +156,12 @@ export const PROJECTS: Project[] = [
     kind: 'game',
     title: 'Citadel Defense',
     category: { en: 'Mobile Game · Tower Defense', vi: 'Game Mobile · Tower Defense' },
-    short: { en: 'Card-based tower defense · Solo', vi: 'Tower defense thẻ bài · Làm một mình' },
+    short: { en: 'Card-based tower defense · Solo', vi: 'Tower defense thẻ bài · Tự phát triển' },
     cover: citadelCover,
     coverAlt: { en: 'Citadel Defense hero cards formation', vi: 'Đội hình thẻ anh hùng trong Citadel Defense' },
     tone: 'orange',
     meta: [
-      { label: UI.role, value: { en: 'Solo game developer', vi: 'Game developer (một mình)' } },
+      { label: UI.role, value: { en: 'Solo developer — design, code, playtest', vi: 'Tự phát triển toàn bộ — thiết kế, lập trình, playtest' } },
       { label: UI.engine, value: 'Unity · C#' },
       { label: UI.duration, value: { en: 'Mar – Apr 2024', vi: '03 – 04/2024' } },
     ],
@@ -234,7 +236,7 @@ export const PROJECTS: Project[] = [
     coverAlt: { en: 'Shooting Game first-person view', vi: 'Góc nhìn thứ nhất trong Shooting Game' },
     tone: 'purple',
     meta: [
-      { label: UI.role, value: { en: 'Solo game developer', vi: 'Game developer (một mình)' } },
+      { label: UI.role, value: { en: 'Solo developer — design, code, playtest', vi: 'Tự phát triển toàn bộ — thiết kế, lập trình, playtest' } },
       { label: UI.engine, value: 'Unity · C#' },
       { label: UI.duration, value: { en: 'Nov 2023 – Feb 2024', vi: '11/2023 – 02/2024' } },
     ],
@@ -276,11 +278,14 @@ export const PROJECTS: Project[] = [
     coverAlt: { en: 'Production Planner project overview', vi: 'Màn hình tổng quan dự án trong Production Planner' },
     tone: 'blue',
     meta: [
-      { label: UI.role, value: { en: 'Solo — design & build', vi: 'Một mình — thiết kế & xây dựng' } },
+      { label: UI.role, value: { en: 'Solo — design & build', vi: 'Tự thiết kế & phát triển' } },
       { label: UI.builtWith, value: { en: 'Web app · Node.js local bridge · Codex', vi: 'Web app · Node.js local bridge · Codex' } },
       { label: { en: 'Runs', vi: 'Chạy' }, value: { en: 'On your computer', vi: 'Trên máy của bạn' } },
     ],
-    links: [],
+    links: [
+      { label: { en: 'Try the demo', vi: 'Dùng thử bản demo' }, href: '/production-planner/app/', primary: true },
+      { label: { en: 'Download source (.zip · 0.9 MB)', vi: 'Tải mã nguồn (.zip · 0,9 MB)' }, href: '/downloads/ProductionPlanner.zip', download: true },
+    ],
     overview: {
       en: 'An AI-powered production workspace for playable ads. It turns a creative brief into a feature plan with dependencies, then reads each QA round against everything the project already knows and writes a structured Fix Brief per issue. Nothing is applied automatically — people accept, edit or reject every suggestion.',
       vi: 'Workspace sản xuất playable ads có AI hỗ trợ. Công cụ biến creative brief thành danh sách tính năng và quan hệ phụ thuộc, rồi đọc từng vòng QA dựa trên toàn bộ thông tin dự án để viết Fix Brief cho mỗi lỗi. Không có gì được áp dụng tự động — con người duyệt, sửa hoặc từ chối mọi đề xuất.',
@@ -319,14 +324,16 @@ export const PROJECTS: Project[] = [
     coverAlt: { en: 'MIDI Track Selector editor window: config, parsed tracks and note details', vi: 'Cửa sổ MIDI Track Selector: config, danh sách track và chi tiết note' },
     tone: 'orange',
     meta: [
-      { label: UI.role, value: { en: 'Solo — internal tool', vi: 'Một mình — tool nội bộ' } },
+      { label: UI.role, value: { en: 'Personal initiative — design & build', vi: 'Sáng kiến cá nhân — tự đề xuất & phát triển' } },
       { label: UI.builtWith, value: 'Unity · C# · DryWetMIDI' },
       { label: { en: 'Used for', vi: 'Dùng cho' }, value: { en: 'Music-based playables', vi: 'Playable theo nhạc' } },
     ],
-    links: [],
+    links: [
+      { label: { en: 'Download .unitypackage (0.3 MB)', vi: 'Tải .unitypackage (0,3 MB)' }, href: '/downloads/MidiParserTool.unitypackage', download: true, primary: true },
+    ],
     overview: {
-      en: 'A Unity package that reads MIDI (.mid) files and turns them into structured, gameplay-ready data for music and rhythm games — note pitch, timing, duration and velocity per track, plus tempo changes. Built to make music-based playable ads faster to produce and more accurate to the beat.',
-      vi: 'Package Unity đọc file MIDI (.mid) và chuyển thành dữ liệu có cấu trúc dùng ngay cho game nhạc và nhịp điệu — cao độ, thời điểm, độ dài và velocity của từng note theo track, cùng các thay đổi tempo. Làm ra để sản xuất playable theo nhạc nhanh hơn và khớp nhịp chính xác hơn.',
+      en: 'At Uplive, every new music game meant rebuilding the system that turns MIDI into gameplay data. I noticed those rebuilds shared a common core and very similar output parameters, so I proposed and built MIDI Parser on my own: a reusable Unity package that reads .mid files into structured note data — pitch, timing, duration and velocity per track, plus tempo changes. It is designed to be shared: each game’s developer picks the tracks and the output their game needs.',
+      vi: 'Ở Uplive, mỗi game nhạc mới lại phải dựng lại hệ thống chuyển MIDI thành dữ liệu gameplay. Mình nhận thấy các lần dựng lại đều có phần lõi chung và thông số output khá giống nhau, nên tự đề xuất và xây dựng MIDI Parser: một package Unity dùng lại được, đọc file .mid thành dữ liệu note có cấu trúc — cao độ, thời điểm, độ dài, velocity theo từng track, cùng các thay đổi tempo. Tool được thiết kế để dùng chung: dev của từng game tự chọn track và kiểu output mà game mình cần.',
     },
     steps: [
       { title: { en: 'Configure', vi: 'Cấu hình' }, text: { en: 'Pick tracks by exact name or regex in a ScriptableObject', vi: 'Chọn track theo tên chính xác hoặc regex trong một ScriptableObject' } },
@@ -361,7 +368,7 @@ export const PROJECTS: Project[] = [
     coverAlt: { en: 'Prompt Enhancer with a generated prompt', vi: 'Prompt Enhancer với một prompt đã tạo' },
     tone: 'purple',
     meta: [
-      { label: UI.role, value: { en: 'Solo — design & build', vi: 'Một mình — thiết kế & xây dựng' } },
+      { label: UI.role, value: { en: 'Solo — design & build', vi: 'Tự thiết kế & phát triển' } },
       { label: UI.builtWith, value: { en: 'Next.js · LLM prompt logic', vi: 'Next.js · logic tạo prompt bằng LLM' } },
       { label: { en: 'Status', vi: 'Trạng thái' }, value: { en: 'Live on Vercel', vi: 'Đang chạy trên Vercel' } },
     ],
@@ -383,7 +390,11 @@ export const PROJECTS: Project[] = [
         { en: 'Prompts as visual blueprints keep a team consistent', vi: 'Prompt là bản thiết kế giúp cả team đồng nhất' },
       ] },
     ],
-    gallery: [{ img: peInput, alt: { en: 'Choosing a Chibi preset', vi: 'Chọn preset Chibi' } }],
+    gallery: [
+      { img: peTextResult, alt: { en: 'Text → Prompt: a rough idea with the Chibi preset, turned into a detailed prompt', vi: 'Text → Prompt: ý tưởng thô với preset Chibi, thành prompt chi tiết' } },
+      { img: peImageResult, alt: { en: 'Image → Prompt: a reference image recreated as a prompt', vi: 'Image → Prompt: tạo lại prompt từ một ảnh tham chiếu' } },
+      { img: peInput, alt: { en: 'Choosing a Chibi preset', vi: 'Chọn preset Chibi' } },
+    ],
     note: { en: 'Built when image models still struggled to follow beginners’ prompts — today it’s more of a time capsule than a necessity.', vi: 'Làm ra khi các model AI chưa tạo ảnh đúng ý người mới — giờ thì nó giống một kỷ niệm hơn là một nhu cầu.' },
   },
 ];

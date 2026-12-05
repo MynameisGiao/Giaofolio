@@ -18,7 +18,9 @@ const kindLabel = tr(p.category, lang);
       <p class="lead">{tr(p.overview, lang)}</p>
       {p.links.length > 0 && (
         <div class="links">
-          {p.links.map((l) => <a class:list={['btn', l.primary ? 'btn-primary' : 'btn-ghost']} href={l.href} target="_blank" rel="noopener">{l.primary ? '▶ ' : ''}{tr(l.label, lang)} ↗</a>)}
+          {p.links.map((l) => l.download
+            ? <a class:list={['btn', l.primary ? 'btn-primary' : 'btn-ghost']} href={l.href} download>⬇ {tr(l.label, lang)}</a>
+            : <a class:list={['btn', l.primary ? 'btn-primary' : 'btn-ghost']} href={l.href} target="_blank" rel="noopener">{l.primary ? '▶ ' : ''}{tr(l.label, lang)} ↗</a>)}
         </div>
       )}
     </div>

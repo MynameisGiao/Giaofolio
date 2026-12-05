@@ -59,7 +59,8 @@ p { margin: 0; }
 .btn-ghost:hover { transform: translateY(-2px); }
 .btn-light { background: #fff; color: #1c3fcc; }
 .btn-glass { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
-.btn-glass:hover, .btn-light:hover { color: inherit; transform: translateY(-2px); }
+.btn-glass:hover { color: inherit; transform: translateY(-2px); }
+.btn-light:hover, a:hover .btn-light { color: #1c3fcc; background: #fff; transform: translateY(-2px); }
 .chip { display: inline-block; background: var(--sky); color: var(--navy); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
 .tag { display: inline-block; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
 .tone-orange { --tone-bg: linear-gradient(135deg, #ffd9b8, #ffe9d6); --tone-chip: #ffe8d2; --tone-ink: var(--orange-ink); }

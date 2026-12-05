@@ -10,8 +10,8 @@ const pdf = lang === 'en' ? '/cv/Duong-Phuong-Giao-CV-EN.pdf' : '/cv/Duong-Phuon
 const strip = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const summary = L(
-  'Game Developer working as a Playable Developer at Supercent Vietnam, building playable ads and ad creatives in Unity for mobile titles such as Pizza Ready, Snake Clash! and XP Hero. Previously built rhythm-based playables at Uplive (Amanotes) and developed Goods Match: Sort n Ship end to end with Mopa Games. I like building small tools that speed up production.',
-  'Game Developer, hiện là Playable Developer tại Supercent Việt Nam, làm playable ads và creative bằng Unity cho các game mobile như Pizza Ready, Snake Clash! và XP Hero. Trước đó làm playable theo nhịp nhạc tại Uplive (Amanotes) và phát triển trọn vẹn Goods Match: Sort n Ship cùng Mopa Games. Mình thích tự làm những công cụ nhỏ giúp việc sản xuất nhanh hơn.',
+  'Game Developer working mainly in Unity and C# for mobile. I build playable ads and UA creatives — turning concepts into interactive scenes and tuning game feel through fast iterations — as well as complete mobile games, from core systems to release. I enjoy turning repeated production steps into tools that make teams faster and more consistent.',
+  'Game Developer làm việc chủ yếu với Unity và C# trên nền tảng mobile. Mình làm playable ads và UA creatives — biến concept thành scene tương tác, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh — và cả game mobile hoàn chỉnh, từ hệ thống core đến lúc phát hành. Mình thích biến những bước sản xuất hay lặp lại thành công cụ, giúp team làm nhanh và ổn định hơn.',
 );
 
 const pick = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;

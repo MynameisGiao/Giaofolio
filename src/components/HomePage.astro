@@ -22,7 +22,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
       <a class="btn btn-primary" href="#projects">▶ {tr(UI.explore, lang)} ↗</a>
       <a class="btn btn-ghost" href="#about">{tr(UI.aboutMe, lang)}</a>
     </div>
-    <a class="cv-link" href={`${base}/cv/`}><span aria-hidden="true">📄</span> {lang === 'en' ? 'View my CV' : 'Xem CV của mình'} <span aria-hidden="true">→</span></a>
+    <a class="cv-link" href={`${base}/cv/`}><svg class="cv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z" fill="currentColor" opacity=".16"/><path d="M6 2.8h8.2L19 7.6V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.9V7a.8.8 0 0 0 .8.8H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.6" cy="11" r="1.7" fill="#FF9A3C"/><path d="M8 16.2h8M8 18.6h5.2M12.6 10.4h3.6M12.6 12.4h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> {lang === 'en' ? 'View my CV' : 'Xem CV của mình'} <span aria-hidden="true">→</span></a>
   </div>
   <div class="hero-visual">
     <a href={p('citadel-defense')} class="hc hc-main glass float" style="--delay:0s" data-react>
@@ -147,6 +147,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
   .sub { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink); max-width: 520px; margin-bottom: 28px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .cv-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 700; font-size: 15px; color: var(--cobalt-dark); text-decoration: none; padding: 6px 14px 6px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); transition: transform .2s ease, background .2s ease; }
+  .cv-ic { width: 20px; height: 20px; flex: none; }
   .cv-link:hover { background: var(--surface-solid); transform: translateX(3px); color: var(--cobalt-dark); }
   .hero-visual { position: relative; width: 100%; aspect-ratio: 1; max-width: 600px; justify-self: center; }
   .hc { position: absolute; border-radius: 26px; padding: 2%; text-decoration: none; color: var(--navy); transition: transform .3s ease, box-shadow .3s ease; }
@@ -199,7 +200,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
   .pill { display: inline-block; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 13px; }
   .thesis h3 { font-size: clamp(26px, 3.4vw, 40px); margin: 16px 0 10px; }
   .thesis p { color: #dce4ff; margin-bottom: 22px; }
-  .thesis .btn-light { color: var(--cobalt-dark); }
+  .thesis .btn-light { color: #1c3fcc; }
   .thesis-diagram { position: relative; flex: 1 1 280px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); border-radius: 22px; padding: 18px; font-size: 13px; font-weight: 700; text-align: center; }
   .thesis-diagram .cap { font-size: 12px; letter-spacing: .06em; color: #dce4ff; text-align: left; margin-bottom: 10px; text-transform: uppercase; }
   .row3, .row2 { display: grid; gap: 8px; }
@@ -230,7 +231,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
   }
   @media (max-width: 520px) {
     .cta .btn { flex: 1 1 100%; }
-    .cv-link { margin-bottom: 18px; }
+    .cv-link { margin-bottom: 44px; }
     .contact-links .btn { flex: 1 1 100%; font-size: 15px; }
     .bubble { font-size: 11px; padding: 4px 8px; }
     .play-btn { padding: 4px; top: 30%; left: 4%; } .play-btn .pb-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
