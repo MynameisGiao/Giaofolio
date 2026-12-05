@@ -94,7 +94,7 @@ const p = (slug: string) => `${base}/projects/${slug}/`;
       </div>
     </a>
     <div class="grid-cards games">
-      {GAMES.map((g, i) => <ProjectCard project={g} lang={lang} href={p(g.slug)} rot={[-1, 1, -0.6][i]} />)}
+      {GAMES.map((g, i) => <ProjectCard project={g} lang={lang} href={p(g.slug)} rot={[-1, 1, 0.8, -0.6][i % 4]} />)}
     </div>
   </div>
 </section>

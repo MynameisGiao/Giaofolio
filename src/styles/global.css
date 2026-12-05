@@ -130,6 +130,8 @@ html.dark {
 
 .arrow { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--bg); display: grid; place-items: center; color: var(--cobalt); font-weight: 800; }
 .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 3vw, 28px); }
+.grid-cards.games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .grid-cards.games { grid-template-columns: 1fr; } }
 .list { margin: 0; padding-left: 20px; line-height: 1.75; color: var(--ink); }
 .list li + li { margin-top: 4px; }
 .bip{animation:bip-bob 2.6s ease-in-out infinite}
