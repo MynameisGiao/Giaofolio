@@ -101,7 +101,7 @@ export const EXPERIENCE = [
     company: 'Supercent Vietnam',
     current: true,
     time: { en: '04/2026 — Present', vi: '04/2026 — Hiện tại' },
-    title: { en: 'Playable Developer · Playables & Creatives', vi: 'Playable Developer · Playable & Creative' },
+    title: { en: 'Game Developer (Playable Developer)', vi: 'Game Developer (Playable Developer)' },
     desc: {
       en: 'Build playable ads and ad creatives — scenario-driven Unity scenes set up from a concept and script, with hooks, effects and multiple variants that become the source for UA videos.',
       vi: 'Làm playable ads và creative — dựng scene Unity theo concept và kịch bản, với hook, hiệu ứng và nhiều biến thể kịch bản, dùng làm nguồn quay video chạy UA.',
@@ -113,7 +113,7 @@ export const EXPERIENCE = [
     company: 'Uplive (Amanotes)',
     current: false,
     time: { en: '04/2025 — 01/2026', vi: '04/2025 — 01/2026' },
-    title: { en: 'Playable Developer', vi: 'Playable Developer' },
+    title: { en: 'Game Developer (Playable Developer)', vi: 'Game Developer (Playable Developer)' },
     desc: {
       en: 'High-volume playables in Unity and Luna Playworks with music- and rhythm-based mechanics, including MIDI-driven timing. Worked closely with artists, tuned game feel through fast iteration, and built reusable tools to speed up production.',
       vi: 'Làm số lượng lớn playable bằng Unity và Luna Playworks với cơ chế theo nhạc và nhịp điệu, gồm timing chạy bằng MIDI. Phối hợp chặt với artist, tinh chỉnh cảm giác chơi qua nhiều vòng lặp nhanh, và tự xây dựng công cụ dùng chung để tăng tốc sản xuất.',
@@ -125,7 +125,7 @@ export const EXPERIENCE = [
     company: 'Mopa Games',
     current: false,
     time: { en: '05/2024 — 01/2025', vi: '05/2024 — 01/2025' },
-    title: { en: 'Partner Developer', vi: 'Partner Developer' },
+    title: { en: 'Game Developer (Partner)', vi: 'Game Developer (Partner)' },
     desc: {
       en: 'Developed a mobile puzzle game end to end — from core systems and gameplay to publishing — with support from a mentor.',
       vi: 'Phát triển trọn vẹn một game puzzle mobile — từ hệ thống core, gameplay đến publish — với sự hỗ trợ của mentor.',
