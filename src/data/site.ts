@@ -384,7 +384,7 @@ export const PROJECTS: Project[] = [
     meta: [
       { label: UI.role, value: { en: 'Personal initiative — design & build', vi: 'Sáng kiến cá nhân — tự đề xuất & phát triển' } },
       { label: UI.builtWith, value: 'Unity · C# · DryWetMIDI' },
-      { label: { en: 'Used for', vi: 'Dùng cho' }, value: { en: 'Music-based playables', vi: 'Playable theo nhạc' } },
+      { label: { en: 'Used for', vi: 'Dùng cho' }, value: { en: 'Music-based playables & games', vi: 'Playable & game theo nhạc' } },
     ],
     links: [
       { label: { en: 'Download .unitypackage (0.3 MB)', vi: 'Tải .unitypackage (0,3 MB)' }, href: '/downloads/MidiParserTool.unitypackage', download: true, primary: true },
